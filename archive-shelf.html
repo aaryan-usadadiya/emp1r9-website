@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMP1R9 — Design 02: Big-Print 3D Archive Shelf</title>
+  <meta
+    name="description"
+    content="Alternate EMP1R9 hero concept: a large-format tactile 3D contact-sleeve archive shelf with unobstructed photography and darkroom shutter opening."
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/shelf.css" />
+</head>
+<body class="shelf-page-body">
+  <!-- Cinematic Darkroom Shutter Preloader (plays once per load/refresh) -->
+  <div class="shutter-loader" id="shutter-loader" aria-hidden="true">
+    <div class="shutter-blade top"></div>
+    <div class="shutter-blade bottom"></div>
+    <div class="shutter-core">
+      <svg class="shutter-mark" width="58" height="58" viewBox="0 0 120 120" fill="none">
+        <rect x="14" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
+        <rect x="34" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
+        <rect x="54" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
+        <rect x="74" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
+        <rect x="94" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
+        <rect x="14" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
+        <rect x="34" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
+        <rect x="54" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
+        <rect x="74" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
+        <rect x="94" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
+        <path d="M14 27H40V36.5H24V55H37V64.5H24V83.5H40V93H14Z" fill="#F2EFE9"/>
+        <path d="M46 37L55.5 27H64V93H53.5V40.5L46 46.5Z" fill="#F2EFE9"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M89.5 27C100.5 27 106 34.5 106 46.5V72C106 85.5 98 93.5 84.5 93.5H73V83.5H84C91.8 83.5 95.5 79.2 95.5 71V60.2C92.5 63.4 88.2 65.2 83 65.2C73.8 65.2 69.5 58 69.5 46.2C69.5 34.2 76.2 27 89.5 27ZM87.8 36.8C82.4 36.8 79.8 40 79.8 46.2C79.8 52.4 82.4 55.6 87.8 55.6C93.2 55.6 95.8 52.4 95.8 46.2C95.8 40 93.2 36.8 87.8 36.8Z" fill="#F2EFE9"/>
+        <circle cx="87.8" cy="46.2" r="4.6" fill="#D63A1F"/>
+      </svg>
+      <div class="shutter-readout">
+        <span class="shutter-kicker">OPENING ARCHIVE</span>
+        <span class="shutter-count" id="shutter-count">00</span>
+      </div>
+      <div class="shutter-bar"><span id="shutter-bar-fill"></span></div>
+    </div>
+  </div>
+
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Viewfinder Reticle Cursor -->
+  <div class="cursor-reticle" id="cursor-reticle" aria-hidden="true">
+    <div class="cursor-ring"></div>
+    <div class="cursor-dot"></div>
+    <span class="cursor-label" id="cursor-label">VIEW</span>
+  </div>
+
+  <!-- Clean Header with Instant Design Switcher -->
+  <header class="shelf-header">
+    <div class="shelf-header-inner">
+      <a href="index.html" class="brand-link" aria-label="EMP1R9 Home">
+        <svg class="brand-mark-svg" width="28" height="28" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect x="14" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="34" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="54" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="74" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="94" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="14" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="34" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="54" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="74" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="94" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <path d="M14 27H40V36.5H24V55H37V64.5H24V83.5H40V93H14Z" fill="currentColor"/>
+          <path d="M46 37L55.5 27H64V93H53.5V40.5L46 46.5Z" fill="currentColor"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M89.5 27C100.5 27 106 34.5 106 46.5V72C106 85.5 98 93.5 84.5 93.5H73V83.5H84C91.8 83.5 95.5 79.2 95.5 71V60.2C92.5 63.4 88.2 65.2 83 65.2C73.8 65.2 69.5 58 69.5 46.2C69.5 34.2 76.2 27 89.5 27ZM87.8 36.8C82.4 36.8 79.8 40 79.8 46.2C79.8 52.4 82.4 55.6 87.8 55.6C93.2 55.6 95.8 52.4 95.8 46.2C95.8 40 93.2 36.8 87.8 36.8Z" fill="currentColor"/>
+          <circle cx="87.8" cy="46.2" r="4.6" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-word">EMP1R9<span class="brand-dot" aria-hidden="true"></span></span>
+      </a>
+
+      <nav class="shelf-switcher" aria-label="Switch hero design concept">
+        <a href="index.html">Design 01 · Cinema</a>
+        <a href="archive-shelf.html" class="is-current" aria-current="page">Design 02 · 3D Shelf</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="mode-btn" id="safelight-toggle" aria-pressed="false" aria-label="Toggle Safelight mode">
+          <span class="mode-btn-dot" aria-hidden="true"></span>
+          <span id="safelight-label">Safelight</span>
+        </button>
+        <a href="index.html#inquire" class="btn-ink header-book" style="display:inline-flex;">Book ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Upgraded Big-Print 3D Contact-Sleeve Shelf Hero -->
+    <section class="big-shelf-hero" aria-label="Large-format 3D archive shelf">
+      <div class="big-shelf-ghost" aria-hidden="true">EMP1R9</div>
+
+      <div class="bs-top">
+        <div class="bs-tabs" id="bs-tabs" role="tablist" aria-label="Jump to category">
+          <span class="bs-tab-ind" id="bs-tab-ind" aria-hidden="true"></span>
+          <button type="button" class="bs-tab" data-world="weddings" role="tab" aria-selected="true">Their Story</button>
+          <button type="button" class="bs-tab" data-world="her" role="tab" aria-selected="false">Her</button>
+          <button type="button" class="bs-tab" data-world="scenes" role="tab" aria-selected="false">Scenes</button>
+          <button type="button" class="bs-tab" data-world="faces" role="tab" aria-selected="false">Faces</button>
+        </div>
+      </div>
+
+      <div class="bs-stage-wrap" id="bs-stage-wrap" tabindex="0" aria-label="Drag horizontally, click any spine, or use arrow keys">
+        <div class="bs-stage" id="bs-stage"></div>
+      </div>
+
+      <div class="bs-bottom-bar">
+        <div class="bs-roll-info mono-lbl">
+          <span>Series Roll</span>
+          <strong id="bs-count">01 / 08</strong>
+        </div>
+
+        <div class="bs-center-info">
+          <div class="bs-title-mask" id="bs-title">
+            <h1 class="bs-title"><span class="bs-slide-txt">Udaipur Dusk Arches</span></h1>
+          </div>
+          <div class="bs-meta-mask" id="bs-meta">
+            <span class="bs-slide-txt is-meta">Their Story · Destination Wedding</span>
+          </div>
+        </div>
+
+        <div class="bs-actions-right">
+          <button type="button" class="bs-arrow-btn" id="bs-prev" aria-label="Previous print">←</button>
+          <button type="button" class="bs-arrow-btn" id="bs-next" aria-label="Next print">→</button>
+          <button type="button" class="btn-ink bs-inspect-btn" id="bs-inspect">Inspect ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Roll Index Preview Grid -->
+    <section class="bs-gallery-band surface-paper">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-index">Index · All 08 Prints</div>
+            <h2 class="sec-title">Quick Sheet</h2>
+          </div>
+          <p class="sec-lead">
+            Tap any frame below to jump straight to it on the large-format 3D shelf, or switch back to <a href="index.html" style="color:var(--accent);text-decoration:underline;">Design 01 · Full-Bleed Cinema</a>.
+          </p>
+        </div>
+        <div class="bs-gallery-grid" id="bs-gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top-cols">
+        <div>
+          <p class="footer-blurb">
+            Alternate large-format 3D archive shelf showcase for <strong>EMP1R9</strong> by Dhaval Mayavanshi.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Compare Designs</h4>
+          <div class="footer-col-links">
+            <a href="index.html">Design 01 · Full-Bleed Cinema ↗</a>
+            <a href="archive-shelf.html">Design 02 · 3D Archive Shelf</a>
+            <a href="brand-kit.html">Logo &amp; Brand Kit ↗</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Contact</h4>
+          <div class="footer-col-links">
+            <a href="index.html#inquire">Open Call Sheet ↗</a>
+            <a href="https://www.instagram.com/emp1r9.in/" target="_blank" rel="noopener noreferrer">@emp1r9.in ↗</a>
+            <a href="https://www.instagram.com/emp1r9/" target="_blank" rel="noopener noreferrer">@emp1r9 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-mega-mark" aria-hidden="true">EMP1R9<span>.</span></div>
+      <div class="footer-meta-bar">
+        <span>© 2026 EMP1R9 — All Rights Reserved</span>
+        <span>Design Concept 02 · 3D Shelf</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Full frame preview">
+    <div class="modal-bar">
+      <span class="modal-counter" id="modal-counter">PRINT 01 / 08</span>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close preview">
+        Close
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-stage">
+      <button type="button" class="modal-nav prev" id="modal-prev" aria-label="Previous frame">←</button>
+      <div class="modal-frame" id="modal-frame"></div>
+      <button type="button" class="modal-nav next" id="modal-next" aria-label="Next frame">→</button>
+    </div>
+    <div class="modal-bottom">
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-cap" id="modal-cap"></p>
+      <div class="modal-rail" id="modal-rail"></div>
+    </div>
+  </div>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/shelf.js"></script>
+</body>
+</html>
