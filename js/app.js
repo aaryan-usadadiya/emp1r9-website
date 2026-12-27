@@ -38,9 +38,13 @@
     const drawer = document.getElementById('mobile-drawer');
     const drawerHandles = document.getElementById('drawer-handles');
 
-    // Sticky scroll state
+    // Sticky adaptive header state (bone over full-bleed hero -> crisp paper when scrolled)
+    const heroSec = document.getElementById('shelf');
     const onScroll = () => {
-      header?.classList.toggle('scrolled', window.scrollY > 36);
+      const heroBottom = heroSec ? heroSec.offsetHeight - 86 : 600;
+      const onHero = window.scrollY < heroBottom;
+      header?.classList.toggle('over-hero', onHero);
+      header?.classList.toggle('scrolled', !onHero);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -193,352 +197,219 @@
   }
 
   /* ------------------------------------------------------------------
-     2. 3D Contact-Sleeve Archive Shelf (Endless, Drag, Keys, Tilt)
+     1B. Darkroom Shutter Preloader (Plays smoothly on load / refresh)
   ------------------------------------------------------------------ */
-  function initHeroShelf() {
-    const viewport = document.getElementById('shelf-viewport');
-    const stage = document.getElementById('shelf-stage');
-    const tabsWrap = document.getElementById('shelf-tabs');
-    const tabInd = document.getElementById('shelf-tabs-indicator');
-    const prevBtn = document.getElementById('shelf-prev');
-    const nextBtn = document.getElementById('shelf-next');
-    const rollLbl = document.getElementById('shelf-roll-label');
-    const titleMask = document.getElementById('shelf-title');
-    const metaMask = document.getElementById('shelf-meta');
+  function initShutterLoader() {
+    const loader = document.getElementById('shutter-loader');
+    const countEl = document.getElementById('shutter-count');
+    const fillEl = document.getElementById('shutter-bar-fill');
 
-    const items = cfg.shelf || [];
-    if (!viewport || !stage || items.length === 0) return;
-
-    const N = items.length;
-    const COPIES = 3;
-    const TOTAL = N * COPIES;
-
-    // Render 3× virtual copies for seamless infinite shelf wrapping
-    const tapes = [];
-    for (let v = 0; v < TOTAL; v++) {
-      const idx = v % N;
-      const item = items[idx];
-      const el = document.createElement('div');
-      el.className = 'shelf-tape';
-      el.dataset.v = String(v);
-      el.dataset.idx = String(idx);
-      el.innerHTML = `
-        <div class="shelf-face shelf-spine" role="button" tabindex="-1" aria-label="Select ${esc(item.title)}">
-          <img class="spine-thumb" src="${esc(item.src)}" alt="" loading="eager" />
-          <span class="spine-title">${esc(item.title)}</span>
-          <span class="spine-num">${esc(item.id)}</span>
-        </div>
-        <div class="shelf-face shelf-cover" data-cursor="INSPECT" role="button" tabindex="-1" aria-label="Inspect ${esc(item.title)}">
-          <img src="${esc(item.src)}" alt="${esc(item.title)}" loading="eager" />
-          <div class="shelf-cover-frame">
-            <div class="cover-top">
-              <span class="cover-rec"><i></i>REC · ${esc(item.id)}</span>
-              <span>EMP1R9</span>
-            </div>
-            <div class="cover-bottom">
-              <span class="cover-stock">${esc(item.stock)}</span>
-              <span class="cover-stock">↗</span>
-            </div>
-          </div>
-        </div>
-      `;
-      stage.appendChild(el);
-
-      const tapeObj = { el, v, idx, hover: 0, hoverTarget: 0 };
-      el.addEventListener('pointerenter', () => {
-        tapeObj.hoverTarget = 1;
-      });
-      el.addEventListener('pointerleave', () => {
-        tapeObj.hoverTarget = 0;
-      });
-      el.addEventListener('click', (e) => {
-        if (didDrag) return;
-        e.stopPropagation();
-        const r = wrapRel(v - s);
-        if (Math.abs(r) < 0.38) {
-          openShelfLightbox(idx);
-        } else {
-          targetS = s + r;
-          syncActive(Math.sign(r) || 1);
-        }
-      });
-      tapes.push(tapeObj);
+    if (!loader || prefersReduced) {
+      loader?.classList.add('is-done');
+      document.body.classList.add('hero-ready');
+      return;
     }
 
-    // Geometry sizing from CSS --shelf-h
-    let H = 340;
-    let ws = 60;
-    let d = 240;
-    let gap = 12;
+    const duration = 680;
+    const t0 = performance.now();
 
-    function measure() {
-      const probe = document.createElement('div');
-      probe.style.cssText = 'position:fixed;height:var(--shelf-h);visibility:hidden;pointer-events:none;';
-      document.body.appendChild(probe);
-      H = Math.max(190, probe.getBoundingClientRect().height || 320);
-      probe.remove();
+    function tick(now) {
+      const p = Math.min(1, (now - t0) / duration);
+      const eased = 1 - Math.pow(1 - p, 2.2);
+      const frame = Math.round(eased * 19);
+      if (countEl) countEl.textContent = String(frame).padStart(2, '0');
+      if (fillEl) fillEl.style.transform = `scaleX(${eased.toFixed(3)})`;
 
-      ws = H * 0.165;
-      d = H * 0.78;
-      if (window.innerWidth < 580) {
-        d = Math.min(d, window.innerWidth * 0.64);
-        ws = Math.max(38, H * 0.17);
+      if (p < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        window.setTimeout(() => {
+          loader.classList.add('is-opening');
+          document.body.classList.add('hero-ready');
+          window.setTimeout(() => {
+            loader.classList.add('is-done');
+          }, 760);
+        }, 120);
       }
-      gap = H * 0.035;
-
-      stage.style.setProperty('--tape-h', `${H}px`);
-      stage.style.setProperty('--tape-ws', `${ws}px`);
-      stage.style.setProperty('--tape-d', `${d}px`);
     }
 
-    measure();
-    window.addEventListener('resize', measure, { passive: true });
+    requestAnimationFrame(tick);
+  }
 
-    const wrapRel = (diff) => {
-      let r = ((diff + TOTAL / 2) % TOTAL + TOTAL) % TOTAL - TOTAL / 2;
-      return r;
-    };
+  /* ------------------------------------------------------------------
+     2. Full-Bleed Cinema Hero + Mechanical Aperture Wipe + Film Strip
+  ------------------------------------------------------------------ */
+  function initHeroCinema() {
+    const slidesWrap = document.getElementById('hero-slides');
+    const stripWrap = document.getElementById('hero-thumb-strip');
+    const indexLbl = document.getElementById('hero-index-label');
+    const stockLbl = document.getElementById('hero-stock-label');
+    const titleEl = document.getElementById('hero-title');
+    const prevBtn = document.getElementById('hero-prev');
+    const nextBtn = document.getElementById('hero-next');
+    const inspectBtn = document.getElementById('hero-inspect-btn');
+    const heroSection = document.getElementById('shelf');
 
-    const smoothstep = (x) => {
-      const t = Math.max(0, Math.min(1, x));
-      return t * t * (3 - 2 * t);
-    };
+    const items = (cfg.shelf || []).slice(0, 6);
+    if (!slidesWrap || !stripWrap || items.length === 0) return;
 
-    // Continuous spacing curve (open cover pushes neighbors aside seamlessly)
-    const B = (r) => {
-      if (Math.abs(r) < 1) return (r + Math.sin(Math.PI * r) / Math.PI) * 0.5;
-      return r > 0 ? 0.5 : -0.5;
-    };
+    // Build full-bleed slide layers
+    slidesWrap.innerHTML = items
+      .map(
+        (item, i) => `
+      <div class="hero-slide-layer ${i === 0 ? 'is-active' : ''}" data-slide="${i}">
+        <img src="${esc(item.src)}" alt="${esc(item.title)}" loading="eager" />
+      </div>`
+      )
+      .join('');
 
-    let s = N; // start cleanly on copy 1, item 0
-    let targetS = N;
+    // Build clean contact-strip thumbnail selectors
+    stripWrap.innerHTML = items
+      .map(
+        (item, i) => `
+      <button type="button" class="hero-thumb ${i === 0 ? 'active' : ''}" data-thumb="${i}" role="tab" aria-selected="${i === 0}" aria-label="Show ${esc(item.title)}">
+        <img src="${esc(item.src)}" alt="" loading="eager" />
+        <span class="hero-thumb-num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="hero-thumb-prog"><span></span></span>
+      </button>`
+      )
+      .join('');
+
+    const layers = Array.from(slidesWrap.querySelectorAll('.hero-slide-layer'));
+    const thumbs = Array.from(stripWrap.querySelectorAll('.hero-thumb'));
     let activeIdx = 0;
-    let mx = window.innerWidth / 2;
-    let my = window.innerHeight / 2;
-    let tiltX = 0;
-    let tiltY = 0;
+    let timer = null;
+    let hovered = false;
 
-    // Tab indicator helper
-    const tabs = tabsWrap ? Array.from(tabsWrap.querySelectorAll('.shelf-tab')) : [];
-    function updateTabIndicator(world) {
-      if (!tabInd || tabs.length === 0) return;
-      const targetTab = tabs.find((t) => t.dataset.world === world) || tabs[0];
-      tabs.forEach((t) => {
-        const active = t === targetTab;
-        t.classList.toggle('active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      tabInd.style.width = `${targetTab.offsetWidth}px`;
-      tabInd.style.transform = `translateX(${targetTab.offsetLeft}px)`;
+    function animateTitle(newText) {
+      if (!titleEl) return;
+      titleEl.innerHTML = `<span class="hero-line">${esc(newText)}.</span>`;
+      const line = titleEl.querySelector('.hero-line');
+      if (!prefersReduced && line && line.animate) {
+        line.animate(
+          [
+            { transform: 'translateY(108%)', opacity: 0.15 },
+            { transform: 'translateY(0%)', opacity: 1 }
+          ],
+          { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' }
+        );
+      }
     }
 
-    // Masked slide caption swap
-    function swapMaskText(container, text, dir, extraClass = '') {
-      if (!container) return;
-      const prev = Array.from(container.children);
-      const next = document.createElement('span');
-      next.className = `caption-slide ${extraClass}`.trim();
-      next.textContent = text;
-      next.style.position = 'relative';
-      container.appendChild(next);
-
-      if (prefersReduced || prev.length === 0) {
-        prev.forEach((p) => p.remove());
+    function goTo(nextIdx) {
+      const target = ((nextIdx % items.length) + items.length) % items.length;
+      if (target === activeIdx) {
+        restartAuto();
         return;
       }
 
-      prev.forEach((old) => {
-        old.style.position = 'absolute';
-        old.style.left = '0';
-        old.style.right = '0';
-        old.animate(
-          [
-            { transform: 'translateY(0%)' },
-            { transform: `translateY(${-dir * 108}%)` }
-          ],
-          { duration: 560, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'forwards' }
-        ).onfinish = () => old.remove();
+      const prevLayer = layers[activeIdx];
+      const nextLayer = layers[target];
+
+      layers.forEach((l) => l.classList.remove('is-prev', 'is-active'));
+      prevLayer?.classList.add('is-prev');
+      // Force clean reflow so clip-path aperture wipe triggers smoothly every time
+      if (nextLayer) {
+        void nextLayer.offsetWidth;
+        nextLayer.classList.add('is-active');
+      }
+
+      thumbs.forEach((t, i) => {
+        const isAct = i === target;
+        t.classList.toggle('active', isAct);
+        t.setAttribute('aria-selected', String(isAct));
+        // Restart CSS progress bar animation cleanly
+        const bar = t.querySelector('.hero-thumb-prog span');
+        if (bar && isAct) {
+          bar.style.animation = 'none';
+          void bar.offsetWidth;
+          bar.style.animation = '';
+        }
       });
 
-      next.animate(
-        [
-          { transform: `translateY(${dir * 108}%)` },
-          { transform: 'translateY(0%)' }
-        ],
-        { duration: 580, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'both' }
-      );
+      activeIdx = target;
+      const item = items[activeIdx];
+      if (indexLbl) {
+        indexLbl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+      }
+      if (stockLbl) {
+        stockLbl.textContent = item.meta.toUpperCase();
+      }
+      animateTitle(item.title);
+      restartAuto();
     }
 
-    function syncActive(dir = 1) {
-      const idx = ((Math.round(targetS) % N) + N) % N;
-      if (idx === activeIdx) return;
-      activeIdx = idx;
-      const item = items[idx];
-      if (rollLbl) {
-        rollLbl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')} · 35MM`;
-      }
-      swapMaskText(titleMask, item.title, dir);
-      swapMaskText(metaMask, item.meta, dir, 'meta');
-      updateTabIndicator(item.world);
+    function restartAuto() {
+      window.clearInterval(timer);
+      if (prefersReduced || hovered) return;
+      timer = window.setInterval(() => {
+        if (!document.body.classList.contains('modal-open')) {
+          goTo(activeIdx + 1);
+        }
+      }, 6000);
     }
 
-    updateTabIndicator('all');
-    window.setTimeout(() => updateTabIndicator(items[activeIdx].world), 120);
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const w = tab.dataset.world;
-        const foundIdx = w === 'all' ? 0 : items.findIndex((i) => i.world === w);
-        if (foundIdx === -1) return;
-        let diff = foundIdx - (((Math.round(targetS) % N) + N) % N);
-        if (diff > N / 2) diff -= N;
-        if (diff < -N / 2) diff += N;
-        targetS += diff;
-        syncActive(diff >= 0 ? 1 : -1);
-      });
+    thumbs.forEach((t) => {
+      t.addEventListener('click', () => goTo(Number(t.dataset.thumb)));
     });
 
-    const stepBy = (delta) => {
-      targetS = Math.round(targetS) + delta;
-      syncActive(delta >= 0 ? 1 : -1);
-    };
+    prevBtn?.addEventListener('click', () => goTo(activeIdx - 1));
+    nextBtn?.addEventListener('click', () => goTo(activeIdx + 1));
+    inspectBtn?.addEventListener('click', () => openShelfLightbox(activeIdx));
 
-    prevBtn?.addEventListener('click', () => stepBy(-1));
-    nextBtn?.addEventListener('click', () => stepBy(1));
-
-    // Keyboard support on viewport
-    viewport.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        stepBy(1);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        stepBy(-1);
-      } else if (e.key === 'Enter') {
-        openShelfLightbox(activeIdx);
-      }
+    stripWrap.addEventListener('mouseenter', () => {
+      hovered = true;
+      window.clearInterval(timer);
+    });
+    stripWrap.addEventListener('mouseleave', () => {
+      hovered = false;
+      restartAuto();
     });
 
-    // Pointer drag / touch swipe on shelf
-    let dragging = false;
-    let didDrag = false;
-    let startX = 0;
-    let startTarget = 0;
-
-    viewport.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.shelf-arrow')) return;
-      dragging = true;
-      didDrag = false;
-      startX = e.clientX;
-      startTarget = targetS;
-    });
-
-    window.addEventListener(
-      'pointermove',
+    // Mobile swipe support on hero
+    let touchX = 0;
+    heroSection?.addEventListener(
+      'touchstart',
       (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        if (!dragging) return;
-        const dx = e.clientX - startX;
-        if (Math.abs(dx) > 6) didDrag = true;
-        targetS = startTarget - dx / Math.max(120, d * 0.85);
+        touchX = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    heroSection?.addEventListener(
+      'touchend',
+      (e) => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 52) {
+          goTo(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+        }
       },
       { passive: true }
     );
 
-    window.addEventListener('pointerup', () => {
-      if (!dragging) return;
-      dragging = false;
-      if (didDrag) {
-        const dir = targetS > s ? 1 : -1;
-        targetS = Math.round(targetS);
-        syncActive(dir);
-        window.setTimeout(() => {
-          didDrag = false;
-        }, 40);
-      }
+    // Keyboard navigation when hero is visible & modal closed
+    document.addEventListener('keydown', (e) => {
+      if (document.body.classList.contains('modal-open')) return;
+      if (window.scrollY > (heroSection?.offsetHeight || 600) * 0.65) return;
+      if (e.key === 'ArrowRight') goTo(activeIdx + 1);
+      if (e.key === 'ArrowLeft') goTo(activeIdx - 1);
     });
 
-    // Main 60fps animation loop (drives BOTH 3D shelf and custom cursor!)
-    let lastT = performance.now();
-    function frame(now) {
-      const dt = Math.min(0.05, (now - lastT) / 1000);
-      lastT = now;
-
-      // Custom cursor exponential smoothing
-      if (finePointer && !prefersReduced && cursor.el) {
+    // Dedicated smooth rAF loop for desktop viewfinder reticle cursor
+    if (finePointer && !prefersReduced && cursor.el) {
+      let lastT = performance.now();
+      const cursorLoop = (now) => {
+        const dt = Math.min(0.05, (now - lastT) / 1000);
+        lastT = now;
         const ck = 1 - Math.exp(-16 * dt);
         cursor.x += (cursor.tx - cursor.x) * ck;
         cursor.y += (cursor.ty - cursor.y) * ck;
         cursor.el.style.transform = `translate3d(${cursor.x}px, ${cursor.y}px, 0)`;
-      }
-
-      // Smooth shelf motion
-      const sk = prefersReduced ? 1 : 1 - Math.exp(-8.5 * dt);
-      s += (targetS - s) * sk;
-
-      // Gentle cursor-responsive 3D tilt on active cover
-      const rect = viewport.getBoundingClientRect();
-      const cy = rect.top + rect.height / 2;
-      const onCover =
-        finePointer &&
-        !prefersReduced &&
-        Math.abs(mx - window.innerWidth / 2) < d * 0.58 &&
-        Math.abs(my - cy) < H * 0.55 &&
-        Math.abs(targetS - s) < 0.35;
-
-      const tYTarget = onCover
-        ? ((mx - window.innerWidth / 2) / (d * 0.55)) * 10
-        : finePointer && !prefersReduced
-        ? ((mx - window.innerWidth / 2) / window.innerWidth) * 4.5
-        : 0;
-      const tXTarget = onCover ? -((my - cy) / (H * 0.55)) * 6.5 : 0;
-      const tk = 1 - Math.exp(-7 * dt);
-      tiltY += (tYTarget - tiltY) * tk;
-      tiltX += (tXTarget - tiltX) * tk;
-
-      const halfW = window.innerWidth * 0.5 + d * 1.45;
-      const hk = 1 - Math.exp(-12 * dt);
-
-      for (let i = 0; i < tapes.length; i++) {
-        const t = tapes[i];
-        const r = wrapRel(t.v - s);
-        const x = r * (ws + gap) + (d - ws + 1.55 * gap) * B(r);
-
-        if (Math.abs(x) > halfW) {
-          t.el.style.visibility = 'hidden';
-          continue;
-        }
-        t.el.style.visibility = 'visible';
-
-        const o = smoothstep(Math.max(0, 1 - Math.abs(r)));
-        const isSpine = Math.abs(r) > 0.48;
-        t.hover += ((isSpine ? t.hoverTarget : 0) - t.hover) * hk;
-
-        const rotY = -90 * o + tiltY * o;
-        const rotX = tiltX * o;
-        const rotZ = -3.2 * o;
-        const tz = o * H * 0.19;
-        const ty = -o * H * 0.02 - t.hover * H * 0.05;
-
-        t.el.style.zIndex = String(Math.round(100 - Math.abs(r) * 4));
-        t.el.style.transform = `translate3d(${x.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(
-          1
-        )}px) rotateZ(${rotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-
-        const sp = t.el.querySelector('.shelf-spine');
-        const cv = t.el.querySelector('.shelf-cover');
-        if (sp) sp.style.setProperty('--shade', (o * 0.52).toFixed(2));
-        if (cv) {
-          cv.style.setProperty('--shade', ((1 - o) * 0.48).toFixed(2));
-          cv.style.setProperty('--shadow-a', (o * 0.55).toFixed(2));
-        }
-      }
-
-      requestAnimationFrame(frame);
+        requestAnimationFrame(cursorLoop);
+      };
+      requestAnimationFrame(cursorLoop);
     }
 
-    requestAnimationFrame(frame);
+    restartAuto();
   }
 
   /* ------------------------------------------------------------------
@@ -631,13 +502,15 @@
   ------------------------------------------------------------------ */
   const selects = new Set();
 
+  let inCallSheet = false;
+
   function syncShortlistUI() {
     const tray = document.getElementById('shortlist-tray');
     const trayCount = document.getElementById('tray-count-text');
     const csBox = document.getElementById('cs-shortlist-box');
 
     const count = selects.size;
-    tray?.classList.toggle('show', count > 0);
+    tray?.classList.toggle('show', count > 0 && !inCallSheet);
     if (trayCount) {
       trayCount.textContent = `${String(count).padStart(2, '0')} ${count === 1 ? 'Select' : 'Selects'} Marked`;
     }
@@ -1052,10 +925,27 @@
         .join('\n');
 
       const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(brief)}`;
+      const mailUrl = `mailto:${cfg.contact.email}?subject=${encodeURIComponent('EMP1R9 Booking Brief — ' + name)}&body=${encodeURIComponent(brief)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       if (status) {
-        status.innerHTML = `CALL SHEET READY — Opening WhatsApp. <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);text-decoration:underline;">Tap here if blocked ↗</a>`;
+        status.innerHTML = `
+          <div>CALL SHEET DISPATCHED — Choose a gateway if WhatsApp didn't open:</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;margin-top:0.6rem;align-items:center;">
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);text-decoration:underline;">Open WhatsApp ↗</a>
+            <a href="${mailUrl}" style="color:var(--bone);text-decoration:underline;">Send via Email ↗</a>
+            <button type="button" id="copy-brief-btn" style="color:var(--bone);border:1px solid var(--rule-dark-strong);padding:0.25rem 0.65rem;font-family:var(--font-mono);font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;">Copy Brief</button>
+          </div>
+        `;
         status.classList.add('show');
+        document.getElementById('copy-brief-btn')?.addEventListener('click', async () => {
+          const btn = document.getElementById('copy-brief-btn');
+          try {
+            await navigator.clipboard.writeText(brief);
+            if (btn) btn.textContent = 'Copied ✓';
+          } catch (_) {
+            if (btn) btn.textContent = 'Select & Copy';
+          }
+        });
       }
     });
   }
@@ -1210,6 +1100,17 @@
   ------------------------------------------------------------------ */
   function initReveals() {
     const els = document.querySelectorAll('.reveal-in');
+    const csZone = document.getElementById('inquire');
+    if (csZone && 'IntersectionObserver' in window) {
+      const trayIo = new IntersectionObserver(
+        (entries) => {
+          inCallSheet = entries.some((en) => en.isIntersecting);
+          syncShortlistUI();
+        },
+        { threshold: 0.1 }
+      );
+      trayIo.observe(csZone);
+    }
     if (prefersReduced || !('IntersectionObserver' in window)) {
       els.forEach((e) => e.classList.add('is-in'));
       return;
@@ -1231,7 +1132,8 @@
   /* Boot everything */
   initChrome();
   initCursor();
-  initHeroShelf();
+  initShutterLoader();
+  initHeroCinema();
   initManifesto();
   initChapters();
   initArchive();
