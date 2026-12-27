@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" fill="none" role="img" aria-label="EMP1R9 Visuals">
+  <g transform="translate(8, 8) scale(0.666)">
+    <rect x="8" y="8" width="104" height="104" stroke="#8A6C39" stroke-width="1.4" opacity="0.85"/>
+    <path d="M8 24V8H24M96 8H112V24M112 96V112H96M24 112H8V96" stroke="#181614" stroke-width="2"/>
+    <path d="M27 36H49M27 36V84M27 60H45M27 84H49" stroke="#181614" stroke-width="2.6" stroke-linecap="square"/>
+    <path d="M55 41L61 36V84M55 84H67" stroke="#8A6C39" stroke-width="2.8" stroke-linecap="square"/>
+    <path d="M93 52C93 61 86.2 66.5 79.5 66.5C72.2 66.5 67 61 67 52C67 42.5 72.5 36 80 36C87.5 36 93 42.5 93 52Z" stroke="#181614" stroke-width="2.6"/>
+    <path d="M93 52C93 70 86.5 84 72 84" stroke="#181614" stroke-width="2.6" stroke-linecap="square"/>
+    <circle cx="61" cy="24.5" r="2" fill="#8A6C39"/>
+  </g>
+  <line x1="104" y1="22" x2="104" y2="74" stroke="#8A6C39" stroke-width="0.9" opacity="0.45"/>
+  <text x="122" y="54" fill="#181614" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="400" letter-spacing="11">EMP1R9</text>
+  <text x="124" y="72" fill="#8A6C39" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" letter-spacing="4.6">PHOTOGRAPHY · FILMS</text>
+</svg>

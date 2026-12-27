@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="EMP1R9 Monogram Obsidian">
+  <rect x="8" y="8" width="104" height="104" stroke="#181614" stroke-width="1.2" opacity="0.88"/>
+  <rect x="13" y="13" width="94" height="94" stroke="#181614" stroke-width="0.6" opacity="0.32"/>
+  <path d="M8 22V8H22M98 8H112V22M112 98V112H98M22 112H8V98" stroke="#8A6C39" stroke-width="1.8"/>
+  <path d="M27 36H49M27 36V84M27 60H45M27 84H49" stroke="#181614" stroke-width="2.4" stroke-linecap="square"/>
+  <path d="M23 36H27M23 84H27" stroke="#181614" stroke-width="1.4"/>
+  <path d="M55 41L61 36V84M55 84H67" stroke="#8A6C39" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M93 52C93 61 86.2 66.5 79.5 66.5C72.2 66.5 67 61 67 52C67 42.5 72.5 36 80 36C87.5 36 93 42.5 93 52Z" stroke="#181614" stroke-width="2.4"/>
+  <path d="M93 52C93 70 86.5 84 72 84" stroke="#181614" stroke-width="2.4" stroke-linecap="square"/>
+  <circle cx="61" cy="24.5" r="1.8" fill="#8A6C39"/>
+</svg>

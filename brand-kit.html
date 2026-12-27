@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMP1R9 — Logo Suite &amp; Brand Kit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .kit-hero {
+      padding: 6.5rem 0 3.5rem;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+      padding-block: 3.5rem;
+    }
+    .kit-card {
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      min-height: 280px;
+      border: 1px solid var(--line-light);
+    }
+    .kit-card.dark {
+      background: #0d0c0b;
+      color: var(--ink-light);
+      border-color: var(--line-dark);
+    }
+    .kit-card.ivory {
+      background: #f7f3ec;
+      color: var(--ink-dark);
+    }
+    .kit-card.span-2 {
+      grid-column: 1 / -1;
+    }
+    .kit-card img {
+      max-height: 150px;
+      width: auto;
+    }
+    .kit-card.crest img {
+      max-height: 240px;
+    }
+    .kit-meta {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      padding-top: 1rem;
+      border-top: 1px solid currentColor;
+      border-color: rgba(197, 164, 109, 0.25);
+    }
+    .kit-meta a {
+      text-decoration: underline;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+      padding-bottom: 4.5rem;
+    }
+    .swatch-tile {
+      height: 110px;
+      border: 1px solid var(--line-light);
+      margin-bottom: 0.65rem;
+    }
+    .swatch-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+    }
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-dark-subtle);
+      letter-spacing: 0.08em;
+    }
+    @media (max-width: 780px) {
+      .kit-grid,
+      .swatches {
+        grid-template-columns: 1fr;
+      }
+      .kit-card.span-2 {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body class="surface-ivory">
+  <header class="site-header scrolled">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark">
+        <img src="assets/brand/emp1r9-lockup-light.svg" alt="EMP1R9" />
+      </a>
+      <a href="index.html" class="btn btn-outline-light" style="min-height:38px;padding:0.45rem 1.15rem;">← Back to Site</a>
+    </div>
+  </header>
+
+  <section class="kit-hero surface-dark">
+    <div class="container">
+      <p class="eyebrow">Brand Identity Sheet</p>
+      <h1 class="display-title">EMP1R9 <em>logo</em> &amp; visual system.</h1>
+      <p class="section-lead">
+        Interlocking E19 architectural monogram paired with a wide-spaced editorial serif wordmark — designed in crisp vector SVGs for dark cinema, warm ivory print, Instagram profile display, and photo watermarking.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="kit-grid">
+      <div class="kit-card dark">
+        <img src="assets/brand/emp1r9-lockup-light.svg" alt="EMP1R9 Light Lockup" />
+        <div class="kit-meta">
+          <span>Primary Dark Header &amp; Footer Lockup</span>
+          <a href="assets/brand/emp1r9-lockup-light.svg" download>Download SVG</a>
+        </div>
+      </div>
+
+      <div class="kit-card ivory">
+        <img src="assets/brand/emp1r9-lockup-dark.svg" alt="EMP1R9 Dark Lockup" />
+        <div class="kit-meta">
+          <span>Editorial Light / Print Lockup</span>
+          <a href="assets/brand/emp1r9-lockup-dark.svg" download>Download SVG</a>
+        </div>
+      </div>
+
+      <div class="kit-card dark">
+        <img src="assets/brand/emp1r9-monogram-gold.svg" alt="EMP1R9 Gold Monogram" />
+        <div class="kit-meta">
+          <span>E19 Monogram — Champagne Gold</span>
+          <a href="assets/brand/emp1r9-monogram-gold.svg" download>Download SVG</a>
+        </div>
+      </div>
+
+      <div class="kit-card ivory">
+        <img src="assets/brand/emp1r9-monogram-obsidian.svg" alt="EMP1R9 Obsidian Monogram" />
+        <div class="kit-meta">
+          <span>E19 Monogram — Obsidian &amp; Gold</span>
+          <a href="assets/brand/emp1r9-monogram-obsidian.svg" download>Download SVG</a>
+        </div>
+      </div>
+
+      <div class="kit-card dark">
+        <img src="assets/brand/emp1r9-monogram-ivory.svg" alt="EMP1R9 Ivory Monogram" />
+        <div class="kit-meta">
+          <span>E19 Monogram — Ivory Watermark</span>
+          <a href="assets/brand/emp1r9-monogram-ivory.svg" download>Download SVG</a>
+        </div>
+      </div>
+
+      <div class="kit-card dark crest">
+        <img src="assets/brand/emp1r9-stacked-gold.svg" alt="EMP1R9 Stacked Crest" />
+        <div class="kit-meta">
+          <span>Stacked Crest — Instagram DP / Square Avatar</span>
+          <a href="assets/brand/emp1r9-stacked-gold.svg" download>Download SVG</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="eyebrow">Color Palette</p>
+    <div class="swatches">
+      <div>
+        <div class="swatch-tile" style="background:#0D0C0B;"></div>
+        <div class="swatch-name">Obsidian</div>
+        <div class="swatch-hex">#0D0C0B</div>
+      </div>
+      <div>
+        <div class="swatch-tile" style="background:#F7F3EC;"></div>
+        <div class="swatch-name">Warm Ivory</div>
+        <div class="swatch-hex">#F7F3EC</div>
+      </div>
+      <div>
+        <div class="swatch-tile" style="background:#EEE7DB;"></div>
+        <div class="swatch-name">Alabaster Sand</div>
+        <div class="swatch-hex">#EEE7DB</div>
+      </div>
+      <div>
+        <div class="swatch-tile" style="background:#C5A46D;"></div>
+        <div class="swatch-name">Champagne Gold</div>
+        <div class="swatch-hex">#C5A46D</div>
+      </div>
+      <div>
+        <div class="swatch-tile" style="background:#7D7265;"></div>
+        <div class="swatch-name">Stone Taupe</div>
+        <div class="swatch-hex">#7D7265</div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
