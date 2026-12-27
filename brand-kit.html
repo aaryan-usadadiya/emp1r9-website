@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EMP1R9 — Brand Identity &amp; Visual Sheet</title>
+  <title>EMP1R9 — Brand Identity &amp; E19 Logo Sheet</title>
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,20 +13,32 @@
   />
   <link rel="stylesheet" href="css/styles.css" />
   <style>
-    .kit-wrap { padding-block: clamp(5.5rem, 10vw, 7.5rem) 4rem; }
+    .kit-wrap { padding-block: clamp(5.5rem, 10vw, 7.5rem) 5rem; }
     .kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-block: 3rem 4rem; }
-    .kit-tile { padding: 3rem 2rem; border: 1px solid var(--rule-light-strong); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2rem; min-height: 270px; }
+    .kit-tile { padding: 3.25rem 2.25rem 1.75rem; border: 1px solid var(--rule-light-strong); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2.25rem; min-height: 290px; }
     .kit-tile.void { background: var(--void); color: var(--bone); border-color: var(--void); }
     .kit-tile.paper { background: var(--paper-bright); color: var(--ink); }
-    .kit-tile img { max-height: 150px; width: auto; }
-    .kit-meta { width: 100%; display: flex; justify-content: space-between; gap: 1rem; padding-top: 0.9rem; border-top: 1px solid currentColor; opacity: 0.78; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .kit-tile.span-2 { grid-column: 1 / -1; padding: 0; overflow: hidden; min-height: 0; }
+    .kit-tile img.mark-wide { width: 100%; max-width: 460px; height: auto; }
+    .kit-tile img.mark-sq { width: 148px; height: auto; }
+    .kit-meta { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1rem; padding-top: 0.9rem; border-top: 1px solid currentColor; opacity: 0.78; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
     .kit-meta a { color: var(--accent); text-decoration: underline; }
-    .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .ig-preview { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2rem; }
+    .ig-circle { width: 148px; height: 148px; border-radius: 50%; overflow: hidden; border: 2px solid var(--accent); }
+    .ig-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .fav-strip { display: flex; align-items: center; gap: 1.5rem; }
+    .wm-stage { position: relative; width: 100%; aspect-ratio: 21 / 9; overflow: hidden; background: var(--void); }
+    .wm-stage img.wm-bg { width: 100%; height: 100%; object-fit: cover; }
+    .wm-stage img.wm-logo { position: absolute; right: clamp(16px, 3vw, 36px); bottom: clamp(14px, 2.5vw, 30px); width: clamp(46px, 5vw, 72px); opacity: 0.9; filter: drop-shadow(0 2px 10px rgba(0,0,0,0.45)); }
+    .wm-foot { width: 100%; padding: 1.1rem 1.5rem; background: var(--paper-bright); border-top: 1px solid var(--rule-light); }
+    .wm-foot .kit-meta { border-top: 0; padding-top: 0; opacity: 1; }
+    .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 3.5rem; }
     .swatch-box { height: 110px; border: 1px solid var(--rule-light-strong); margin-bottom: 0.65rem; }
     .swatch-name { font-family: var(--font-serif); font-size: 1.35rem; }
     .swatch-hex { font-family: var(--font-mono); font-size: 0.64rem; color: var(--ink-muted); letter-spacing: 0.12em; }
     @media (max-width: 720px) {
       .kit-grid, .swatches { grid-template-columns: 1fr; }
+      .wm-stage { aspect-ratio: 16 / 9; }
     }
   </style>
 </head>
@@ -34,7 +46,25 @@
   <div class="film-grain" aria-hidden="true"></div>
   <header class="site-header scrolled">
     <div class="header-row" style="grid-template-columns:1fr auto;">
-      <a href="index.html" class="brand-link"><span class="brand-word">EMP1R9<span class="brand-dot"></span></span></a>
+      <a href="index.html" class="brand-link" aria-label="EMP1R9 Home">
+        <svg width="28" height="28" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect x="14" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="34" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="54" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="74" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="94" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="14" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="34" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="54" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="74" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <rect x="94" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
+          <path d="M14 27H40V36.5H24V55H37V64.5H24V83.5H40V93H14Z" fill="currentColor"/>
+          <path d="M46 37L55.5 27H64V93H53.5V40.5L46 46.5Z" fill="currentColor"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M89.5 27C100.5 27 106 34.5 106 46.5V72C106 85.5 98 93.5 84.5 93.5H73V83.5H84C91.8 83.5 95.5 79.2 95.5 71V60.2C92.5 63.4 88.2 65.2 83 65.2C73.8 65.2 69.5 58 69.5 46.2C69.5 34.2 76.2 27 89.5 27ZM87.8 36.8C82.4 36.8 79.8 40 79.8 46.2C79.8 52.4 82.4 55.6 87.8 55.6C93.2 55.6 95.8 52.4 95.8 46.2C95.8 40 93.2 36.8 87.8 36.8Z" fill="currentColor"/>
+          <circle cx="87.8" cy="46.2" r="4.6" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-word">EMP1R9<span class="brand-dot"></span></span>
+      </a>
       <a href="index.html" class="btn-ink header-book" style="display:inline-flex;">← Back to Archive</a>
     </div>
   </header>
@@ -42,60 +72,83 @@
   <main class="wrap kit-wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-index">Identity Sheet · 2026</div>
+        <div class="sec-index">Identity Sheet · 35mm System</div>
         <h1 class="sec-title">Brand Kit</h1>
       </div>
       <p class="sec-lead">
-        Modernist viewfinder-aperture marks and condensed poster typography engineered for archival bone paper, darkroom charcoal, and safelight vermilion accents.
+        Pure-vector <strong>E19 Film-Gate Monogram</strong> framed by 35mm sprocket ticks and a safelight vermilion aperture eye inside the <strong>9</strong> — paired with custom geometric condensed wordmark paths built to match the archival bone &amp; darkroom website.
       </p>
     </div>
 
     <div class="kit-grid">
       <div class="kit-tile void">
-        <img src="assets/brand/emp1r9-lockup-light.svg" alt="EMP1R9 dark lockup" />
+        <img class="mark-wide" src="assets/brand/emp1r9-lockup-light.svg" alt="EMP1R9 darkroom lockup" />
         <div class="kit-meta">
-          <span>Lockup · Darkroom</span>
+          <span>Primary Lockup · Darkroom Void</span>
           <a href="assets/brand/emp1r9-lockup-light.svg" download>Download SVG</a>
         </div>
       </div>
 
       <div class="kit-tile paper">
-        <img src="assets/brand/emp1r9-lockup-dark.svg" alt="EMP1R9 paper lockup" />
+        <img class="mark-wide" src="assets/brand/emp1r9-lockup-dark.svg" alt="EMP1R9 paper lockup" />
         <div class="kit-meta">
-          <span>Lockup · Archival Paper</span>
+          <span>Primary Lockup · Archival Paper</span>
           <a href="assets/brand/emp1r9-lockup-dark.svg" download>Download SVG</a>
         </div>
       </div>
 
       <div class="kit-tile void">
-        <img src="assets/brand/emp1r9-monogram-gold.svg" alt="EMP1R9 aperture mark dark" />
+        <img class="mark-sq" src="assets/brand/emp1r9-monogram-gold.svg" alt="E19 film-gate monogram dark" />
         <div class="kit-meta">
-          <span>Reticle Aperture · Dark</span>
+          <span>E19 Film-Gate Mark · Dark</span>
           <a href="assets/brand/emp1r9-monogram-gold.svg" download>Download SVG</a>
         </div>
       </div>
 
       <div class="kit-tile paper">
-        <img src="assets/brand/emp1r9-monogram-obsidian.svg" alt="EMP1R9 aperture mark light" />
+        <img class="mark-sq" src="assets/brand/emp1r9-monogram-obsidian.svg" alt="E19 film-gate monogram print" />
         <div class="kit-meta">
-          <span>Reticle Aperture · Print</span>
+          <span>E19 Film-Gate Mark · Print</span>
           <a href="assets/brand/emp1r9-monogram-obsidian.svg" download>Download SVG</a>
         </div>
       </div>
 
       <div class="kit-tile void">
-        <img src="assets/brand/emp1r9-stacked-gold.svg" alt="EMP1R9 stacked avatar" />
+        <div class="ig-preview">
+          <img class="mark-sq" src="assets/brand/emp1r9-stacked-gold.svg" alt="EMP1R9 Instagram square mark" />
+          <div class="ig-circle">
+            <img src="assets/brand/emp1r9-stacked-gold.svg" alt="EMP1R9 circular Instagram DP preview" />
+          </div>
+        </div>
         <div class="kit-meta">
-          <span>Square Stamp · Instagram DP</span>
+          <span>Instagram DP · Square &amp; Circular Crop</span>
           <a href="assets/brand/emp1r9-stacked-gold.svg" download>Download SVG</a>
         </div>
       </div>
 
       <div class="kit-tile paper">
-        <img src="assets/brand/favicon.svg" alt="EMP1R9 favicon" />
+        <div class="fav-strip">
+          <img src="assets/brand/favicon.svg" alt="EMP1R9 favicon 96px" style="width:92px;" />
+          <img src="assets/brand/favicon.svg" alt="EMP1R9 favicon 48px" style="width:48px;" />
+          <img src="assets/brand/favicon.svg" alt="EMP1R9 favicon 32px" style="width:32px;" />
+          <img src="assets/brand/favicon.svg" alt="EMP1R9 favicon 18px" style="width:18px;" />
+        </div>
         <div class="kit-meta">
-          <span>App Icon / Favicon</span>
+          <span>Favicon / App Icon (96 · 48 · 32 · 18px)</span>
           <a href="assets/brand/favicon.svg" download>Download SVG</a>
+        </div>
+      </div>
+
+      <div class="kit-tile span-2">
+        <div class="wm-stage">
+          <img class="wm-bg" src="media/hero/hero-01.jpg" alt="Photo watermark overlay preview" />
+          <img class="wm-logo" src="assets/brand/emp1r9-monogram-ivory.svg" alt="E19 bone photo watermark" />
+        </div>
+        <div class="wm-foot">
+          <div class="kit-meta">
+            <span>Photo Watermark Preview · E19 Pure Bone (Transparent SVG)</span>
+            <a href="assets/brand/emp1r9-monogram-ivory.svg" download>Download SVG</a>
+          </div>
         </div>
       </div>
     </div>

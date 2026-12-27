@@ -1,10 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 80" fill="none" role="img" aria-label="EMP1R9">
-  <!-- Viewfinder corner registration marks -->
-  <path d="M10 24V10H24M56 10H70V24M70 56V70H56M24 70H10V56" stroke="#F0ECE4" stroke-width="2.6" stroke-linecap="square"/>
-  <circle cx="40" cy="40" r="14" stroke="#F0ECE4" stroke-width="2.2"/>
-  <circle cx="40" cy="40" r="5" fill="#D63A1F"/>
-  <!-- Sharp condensed wordmark -->
-  <text x="92" y="54" fill="#F0ECE4" font-family="'Arial Narrow', 'Impact', 'Helvetica Neue', sans-serif" font-size="48" font-weight="800" letter-spacing="6">EMP1R9</text>
-  <rect x="336" y="42" width="12" height="12" fill="#D63A1F"/>
-  <text x="94" y="70" fill="#A29C92" font-family="'Courier New', monospace" font-size="9" letter-spacing="3.8">PHOTO · CINEMA · ARCHIVE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 100" fill="none" role="img" aria-label="EMP1R9 Photography and Cinema">
+  <g transform="translate(2,8) scale(0.7)">
+    
+  <rect x="14" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="34" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="54" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="74" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="94" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="14" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="34" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="54" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="74" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="94" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/>
+  <path d="M14 27H40V36.5H24V55H37V64.5H24V83.5H40V93H14Z" fill="#F2EFE9"/>
+  <path d="M46 37L55.5 27H64V93H53.5V40.5L46 46.5Z" fill="#F2EFE9"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M89.5 27C100.5 27 106 34.5 106 46.5V72C106 85.5 98 93.5 84.5 93.5H73V83.5H84C91.8 83.5 95.5 79.2 95.5 71V60.2C92.5 63.4 88.2 65.2 83 65.2C73.8 65.2 69.5 58 69.5 46.2C69.5 34.2 76.2 27 89.5 27ZM87.8 36.8C82.4 36.8 79.8 40 79.8 46.2C79.8 52.4 82.4 55.6 87.8 55.6C93.2 55.6 95.8 52.4 95.8 46.2C95.8 40 93.2 36.8 87.8 36.8Z" fill="#F2EFE9"/>
+  <circle cx="87.8" cy="46.2" r="4.6" fill="#D63A1F"/>
+
+  </g>
+  <line x1="99" y1="13" x2="99" y2="85" stroke="#F2EFE9" stroke-width="1.2" opacity="0.24"/>
+  
+  <g transform="translate(120,9) scale(0.9)">
+    <path d="M0 0H34V11H12.5V26.5H30.5V37.5H12.5V53H34V64H0Z" fill="#F2EFE9"/>
+    <path d="M43 0H58.5L71 38L83.5 0H99V64H87V22L75.5 56H66.5L55 22V64H43Z" fill="#F2EFE9"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M109 0H131.5C142.2 0 147 6.8 147 18.8C147 30.8 142.2 37.5 131.5 37.5H121.5V64H109V0ZM121.5 10.5V27H129.5C133.5 27 135 24.4 135 18.8C135 13.1 133.5 10.5 129.5 10.5H121.5Z" fill="#F2EFE9"/>
+    <path d="M155 11.5L166.5 0H178.5V64H166V15.5L155 22.5Z" fill="#F2EFE9"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M189 0H212C222.8 0 228 6.4 228 18C228 26.8 224.2 32.8 217 34.8L229.5 64H215.5L204.8 36.8H201.5V64H189V0ZM201.5 10.5V26.5H209.8C214 26.5 215.8 24 215.8 18.5C215.8 13 214 10.5 209.8 10.5H201.5Z" fill="#F2EFE9"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M256.5 0C268.2 0 274.5 7.5 274.5 19.5V43.8C274.5 56.8 266.2 64.8 252.5 64.8H240V54H251.5C258.8 54 262.2 50 262.2 42.5V33C259.2 36.2 255 37.8 249.8 37.8C241 37.8 236.5 30.8 236.5 19.2C236.5 7.2 243.5 0 256.5 0ZM255.2 10.5C250.2 10.5 247.8 13.8 247.8 19.2C247.8 24.8 250.2 28 255.2 28C260.2 28 262.6 24.8 262.6 19.2C262.6 13.8 260.2 10.5 255.2 10.5Z" fill="#F2EFE9"/>
+    <circle cx="255.2" cy="19.2" r="4.3" fill="#D63A1F"/>
+    <rect x="284" y="49" width="15" height="15" fill="#D63A1F"/>
+  </g>
+
+  <g transform="translate(120,84)">
+    <rect x="0" y="0" width="9" height="2" fill="#D63A1F"/>
+    <text x="16" y="4" fill="#A6A096" font-family="'IBM Plex Mono', 'Courier New', ui-monospace, monospace" font-size="8.2" font-weight="500" letter-spacing="3.7">PHOTOGRAPHY · CINEMA · INDIA</text>
+  </g>
 </svg>

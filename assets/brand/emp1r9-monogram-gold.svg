@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="EMP1R9 Aperture Mark">
-  <path d="M10 34V10H34M86 10H110V34M110 86V110H86M34 110H10V86" stroke="#F0ECE4" stroke-width="3" stroke-linecap="square"/>
-  <circle cx="60" cy="60" r="30" stroke="#F0ECE4" stroke-width="2.4"/>
-  <line x1="60" y1="20" x2="60" y2="38" stroke="#D63A1F" stroke-width="2.2"/>
-  <line x1="60" y1="82" x2="60" y2="100" stroke="#D63A1F" stroke-width="2.2"/>
-  <line x1="20" y1="60" x2="38" y2="60" stroke="#D63A1F" stroke-width="2.2"/>
-  <line x1="82" y1="60" x2="100" y2="60" stroke="#D63A1F" stroke-width="2.2"/>
-  <circle cx="60" cy="60" r="10" fill="#D63A1F"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="EMP1R9 E19 Monogram Dark">
+  
+  <rect x="14" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.28"/><rect x="34" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.28"/><rect x="54" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.28"/><rect x="74" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.28"/><rect x="94" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.28"/><rect x="14" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.28"/><rect x="34" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.28"/><rect x="54" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.28"/><rect x="74" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.28"/><rect x="94" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.28"/>
+  <!-- E -->
+  <path d="M14 27H40V36.5H24V55H37V64.5H24V83.5H40V93H14Z" fill="#F2EFE9"/>
+  <!-- 1 -->
+  <path d="M46 37L55.5 27H64V93H53.5V40.5L46 46.5Z" fill="#F2EFE9"/>
+  <!-- 9 with Safelight Vermilion Aperture Eye -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M89.5 27C100.5 27 106 34.5 106 46.5V72C106 85.5 98 93.5 84.5 93.5H73V83.5H84C91.8 83.5 95.5 79.2 95.5 71V60.2C92.5 63.4 88.2 65.2 83 65.2C73.8 65.2 69.5 58 69.5 46.2C69.5 34.2 76.2 27 89.5 27ZM87.8 36.8C82.4 36.8 79.8 40 79.8 46.2C79.8 52.4 82.4 55.6 87.8 55.6C93.2 55.6 95.8 52.4 95.8 46.2C95.8 40 93.2 36.8 87.8 36.8Z" fill="#F2EFE9"/>
+  <circle cx="87.8" cy="46.2" r="4.6" fill="#D63A1F"/>
+
 </svg>
