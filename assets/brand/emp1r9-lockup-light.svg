@@ -1,14 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" fill="none" role="img" aria-label="EMP1R9 Visuals">
-  <g transform="translate(8, 8) scale(0.666)">
-    <rect x="8" y="8" width="104" height="104" stroke="#C5A46D" stroke-width="1.4" opacity="0.85"/>
-    <path d="M8 24V8H24M96 8H112V24M112 96V112H96M24 112H8V96" stroke="#D8BE8F" stroke-width="2"/>
-    <path d="M27 36H49M27 36V84M27 60H45M27 84H49" stroke="#F7F3EC" stroke-width="2.6" stroke-linecap="square"/>
-    <path d="M55 41L61 36V84M55 84H67" stroke="#C5A46D" stroke-width="2.8" stroke-linecap="square"/>
-    <path d="M93 52C93 61 86.2 66.5 79.5 66.5C72.2 66.5 67 61 67 52C67 42.5 72.5 36 80 36C87.5 36 93 42.5 93 52Z" stroke="#F7F3EC" stroke-width="2.6"/>
-    <path d="M93 52C93 70 86.5 84 72 84" stroke="#F7F3EC" stroke-width="2.6" stroke-linecap="square"/>
-    <circle cx="61" cy="24.5" r="2" fill="#D8BE8F"/>
-  </g>
-  <line x1="104" y1="22" x2="104" y2="74" stroke="#C5A46D" stroke-width="0.9" opacity="0.5"/>
-  <text x="122" y="54" fill="#F7F3EC" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="400" letter-spacing="11">EMP1R9</text>
-  <text x="124" y="72" fill="#C5A46D" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" letter-spacing="4.6">PHOTOGRAPHY · FILMS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 80" fill="none" role="img" aria-label="EMP1R9">
+  <!-- Viewfinder corner registration marks -->
+  <path d="M10 24V10H24M56 10H70V24M70 56V70H56M24 70H10V56" stroke="#F0ECE4" stroke-width="2.6" stroke-linecap="square"/>
+  <circle cx="40" cy="40" r="14" stroke="#F0ECE4" stroke-width="2.2"/>
+  <circle cx="40" cy="40" r="5" fill="#D63A1F"/>
+  <!-- Sharp condensed wordmark -->
+  <text x="92" y="54" fill="#F0ECE4" font-family="'Arial Narrow', 'Impact', 'Helvetica Neue', sans-serif" font-size="48" font-weight="800" letter-spacing="6">EMP1R9</text>
+  <rect x="336" y="42" width="12" height="12" fill="#D63A1F"/>
+  <text x="94" y="70" fill="#A29C92" font-family="'Courier New', monospace" font-size="9" letter-spacing="3.8">PHOTO · CINEMA · ARCHIVE</text>
 </svg>

@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="10" fill="#0D0C0B"/>
-  <rect x="6" y="6" width="52" height="52" rx="4" stroke="#C5A46D" stroke-width="1.2" opacity="0.65"/>
-  <path d="M16 19H28M16 19V45M16 32H25.5M16 45H28" stroke="#F7F3EC" stroke-width="2.2" stroke-linecap="square"/>
-  <path d="M31 22.5L34.5 19V45M31 45H38" stroke="#C5A46D" stroke-width="2.4" stroke-linecap="square"/>
-  <path d="M48 27.5C48 32.5 44.5 35.5 41 35.5C37.2 35.5 34.5 32.5 34.5 27.5C34.5 22.3 37.4 19 41.2 19C45 19 48 22.3 48 27.5Z" stroke="#F7F3EC" stroke-width="2.1"/>
-  <path d="M48 27.5C48 37.5 44.6 45 36.8 45" stroke="#F7F3EC" stroke-width="2.1" stroke-linecap="square"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="EMP1R9 Icon">
+  <rect width="120" height="120" fill="#0E0E0D"/>
+  <path d="M16 32V16H32M88 16H104V32M104 88V104H88M32 104H16V88" stroke="#F0ECE4" stroke-width="4" stroke-linecap="square"/>
+  <circle cx="60" cy="60" r="24" fill="#D63A1F"/>
+  <text x="60" y="68" text-anchor="middle" fill="#F0ECE4" font-family="Arial Narrow, Impact, sans-serif" font-weight="800" font-size="22" letter-spacing="1">E19</text>
 </svg>

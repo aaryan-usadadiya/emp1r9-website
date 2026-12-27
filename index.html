@@ -3,429 +3,494 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EMP1R9 — Photography &amp; Films | India &amp; Worldwide</title>
+  <title>EMP1R9 — Photography, Stories &amp; Cinema | India</title>
   <meta
     name="description"
-    content="EMP1R9 is an Indian photography and filmmaking studio specializing in luxury weddings, pre-weddings, editorial portraits, live events, and cinematic films worldwide."
+    content="EMP1R9 by Dhaval Mayavanshi — honest, raw &amp; timeless wedding photography, editorial portraits, live concerts, and cinematic films across India and worldwide."
   />
-  <meta property="og:title" content="EMP1R9 — Photography &amp; Films" />
+  <meta property="og:title" content="EMP1R9 — Photography, Stories &amp; Cinema" />
   <meta
     property="og:description"
-    content="Stories held in light and silence. Weddings, editorial portraiture, live events &amp; cinema from @emp1r9.in and @emp1r9."
+    content="Interactive 3D contact-sleeve archive, screening room, and call sheet for @emp1r9.in and @emp1r9."
   />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0D0C0B" />
+  <meta name="theme-color" content="#EDEBE5" />
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
 
-  <!-- Curated Editorial Typography -->
+  <!-- Editorial Poster Typography: Anton + Instrument Serif + Space Grotesk + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Sticky Transparent-to-Solid Header -->
+  <!-- Subtle Analog 35mm Grain Layer -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Viewfinder Reticle Cursor (Desktop fine pointers only) -->
+  <div class="cursor-reticle" id="cursor-reticle" aria-hidden="true">
+    <div class="cursor-ring"></div>
+    <div class="cursor-dot"></div>
+    <span class="cursor-label" id="cursor-label">OPEN</span>
+  </div>
+
+  <!-- Minimal Architectural Top Bar -->
   <header class="site-header" id="site-header">
-    <div class="header-inner">
-      <a href="#hero" class="brand-mark" aria-label="EMP1R9 Home">
-        <img src="assets/brand/emp1r9-lockup-light.svg" alt="EMP1R9 Photography & Films" />
+    <div class="header-row">
+      <a href="#shelf" class="brand-link" aria-label="EMP1R9 Home">
+        <span class="brand-word">EMP1R9<span class="brand-dot" aria-hidden="true"></span></span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Primary navigation">
-        <a href="#stories" class="nav-link">Stories</a>
-        <a href="#portfolio" class="nav-link">Portfolio</a>
-        <a href="#films" class="nav-link">Films</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#faq" class="nav-link">FAQ</a>
-        <a href="#inquire" class="btn btn-gold nav-cta">Inquire</a>
+      <nav class="nav-pill" id="nav-pill" aria-label="Primary navigation">
+        <span class="nav-pill-slider" id="nav-pill-slider" aria-hidden="true"></span>
+        <a href="#stories">Stories</a>
+        <a href="#archive">Sheet</a>
+        <a href="#films">Cinema</a>
+        <a href="#about">Monograph</a>
       </nav>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        id="menu-toggle"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="mobile-drawer"
-      >
-        <span></span>
-        <span></span>
-      </button>
+      <div class="header-actions">
+        <span class="ist-clock" id="ist-clock" title="India Standard Time">IST --:--</span>
+        <button
+          type="button"
+          class="mode-btn"
+          id="safelight-toggle"
+          aria-pressed="false"
+          aria-label="Toggle Darkroom Safelight mode"
+        >
+          <span class="mode-btn-dot" aria-hidden="true"></span>
+          <span id="safelight-label">Safelight</span>
+        </button>
+        <a href="#inquire" class="btn-ink header-book">Book 2027 ↗</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Full-Screen Mobile Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <nav class="mobile-drawer-links" aria-label="Mobile navigation">
-      <a href="#stories">Stories</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#films">Films &amp; Reels</a>
-      <a href="#about">About</a>
-      <a href="#faq">Process &amp; FAQ</a>
-      <a href="#inquire">Inquire</a>
+    <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
+      <a href="#stories">Stories <span>01</span></a>
+      <a href="#archive">Contact Sheet <span>02</span></a>
+      <a href="#films">Screening Room <span>03</span></a>
+      <a href="#about">Monograph <span>04</span></a>
+      <a href="#inquire">Call Sheet <span>05</span></a>
     </nav>
-    <div class="mobile-drawer-meta">
-      <div>India · Worldwide Destinations</div>
-      <div id="drawer-ig-links"></div>
+    <div class="mobile-drawer-foot">
+      <div class="mono-lbl">Dhaval Mayavanshi · India &amp; Worldwide</div>
+      <div class="mono-lbl" id="drawer-handles"></div>
     </div>
   </div>
 
   <main>
-    <!-- 1. Full-Bleed Dark Cinematic Hero -->
-    <section class="hero surface-dark" id="hero" aria-label="Hero showcase">
-      <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
-      <div class="hero-scrim" aria-hidden="true"></div>
+    <!-- 1. HERO — Tactile 3D Contact-Sleeve Archive Shelf -->
+    <section class="hero-shelf" id="shelf" aria-label="EMP1R9 3D photography archive">
+      <div class="hero-ghost-word" aria-hidden="true">EMP1R9</div>
 
-      <div class="hero-viewfinder" aria-hidden="true">
-        <div class="hero-vf-bottom"></div>
-      </div>
-
-      <img
-        src="assets/brand/emp1r9-monogram-gold.svg"
-        alt=""
-        class="hero-watermark"
-        aria-hidden="true"
-      />
-
-      <div class="hero-slot-tag" id="hero-slot-tag">
-        <span>HERO-01</span>
-        <span>16:9 · Swap IG Photo / Video</span>
-      </div>
-
-      <div class="hero-content">
-        <p class="hero-kicker" id="hero-kicker">Weddings · Stories · Films</p>
-        <h1 class="hero-title" id="hero-title">Documenting <em>honest</em>, raw &amp; timeless stories.</h1>
-        <p class="hero-subtitle" id="hero-subtitle">
-          By Dhaval Mayavanshi — crafting candid wedding narratives, expressive portraits, atmospheric scenes, and timeless films from India for destinations worldwide.
-        </p>
-        <div class="hero-actions">
-          <a href="#portfolio" class="btn btn-gold" id="hero-primary-cta">Explore Portfolio</a>
-          <a href="#inquire" class="btn btn-outline-light" id="hero-secondary-cta">Check Availability</a>
+      <div class="hero-top-strip">
+        <p class="hero-premise">By Dhaval Mayavanshi · Weddings, Stories &amp; Films · India → Worldwide</p>
+        <div class="shelf-tabs" id="shelf-tabs" role="tablist" aria-label="Jump to story world">
+          <span class="shelf-tabs-indicator" id="shelf-tabs-indicator" aria-hidden="true"></span>
+          <button type="button" class="shelf-tab" data-world="weddings" role="tab" aria-selected="true">Their Story</button>
+          <button type="button" class="shelf-tab" data-world="her" role="tab" aria-selected="false">Her</button>
+          <button type="button" class="shelf-tab" data-world="scenes" role="tab" aria-selected="false">Scenes</button>
+          <button type="button" class="shelf-tab" data-world="faces" role="tab" aria-selected="false">Faces</button>
         </div>
       </div>
 
-      <div class="hero-bottom-bar">
-        <div class="hero-handles" id="hero-handles" aria-label="Instagram accounts"></div>
-        <a href="#manifesto" class="hero-scroll">
-          <span>Scroll</span>
-          <span class="hero-scroll-line" aria-hidden="true"></span>
-        </a>
-      </div>
-    </section>
+      <div class="shelf-viewport" id="shelf-viewport" tabindex="0" aria-label="Interactive 3D film print shelf. Drag horizontally or use arrow keys.">
+        <button type="button" class="shelf-arrow prev" id="shelf-prev" aria-label="Previous frame">
+          <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M5 1L1 5l4 4M1 5h16"/>
+          </svg>
+        </button>
 
-    <!-- 2. Editorial Studio Manifesto (Warm Ivory) -->
-    <section class="manifesto surface-ivory" id="manifesto">
-      <div class="container">
-        <div class="manifesto-grid">
-          <div class="manifesto-plate-side reveal" id="manifesto-left"></div>
-          <div class="manifesto-copy reveal">
-            <p class="eyebrow" id="manifesto-eyebrow">The Studio</p>
-            <h2 id="manifesto-heading">Honest storytelling,<br />framed with <em>editorial</em> poise.</h2>
-            <div id="manifesto-paragraphs"></div>
-            <div class="manifesto-disciplines" id="manifesto-disciplines"></div>
+        <div class="shelf-stage" id="shelf-stage"></div>
+
+        <button type="button" class="shelf-arrow next" id="shelf-next" aria-label="Next frame">
+          <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M13 1l4 4-4 4M17 5H1"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="hero-caption-wrap">
+        <div class="hero-left-meta mono-lbl">
+          <span>Archive Roll</span>
+          <strong id="shelf-roll-label">01 / 08 · 35MM</strong>
+        </div>
+
+        <div class="hero-center-caption">
+          <div class="caption-mask title-mask">
+            <h1 class="hero-h1" id="shelf-title">
+              <span class="caption-slide">Udaipur Dusk Arches</span>
+            </h1>
           </div>
-          <div class="manifesto-plate-side offset reveal" id="manifesto-right"></div>
+          <div class="caption-mask meta-mask" id="shelf-meta">
+            <span class="caption-slide meta">Their Story · Portra 400</span>
+          </div>
+          <p class="hero-hint">Drag · Click Spine · Arrows · Click Print to Inspect</p>
+        </div>
+
+        <div class="hero-right-cta">
+          <a href="#archive" class="btn-wire">Contact Sheet ↓</a>
         </div>
       </div>
     </section>
 
-    <!-- 3. Curated Featured Stories (Multi-Slide IG Carousels) -->
-    <section class="stories-section surface-ivory" id="stories">
-      <div class="container">
-        <div class="section-head reveal">
+    <!-- Kinetic Editorial Marquee Tape -->
+    <div class="marquee-rail" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item">Honest <span class="marquee-slash">/</span> Raw <span class="marquee-slash">/</span> Timeless <span class="marquee-slash">/</span> Weddings <span class="marquee-slash">/</span> Portraits <span class="marquee-slash">/</span> Scenes <span class="marquee-slash">/</span> Cinema <span class="marquee-slash">/</span> @EMP1R9.IN <span class="marquee-slash">/</span> @EMP1R9 <span class="marquee-slash">/</span></div>
+        <div class="marquee-item">Honest <span class="marquee-slash">/</span> Raw <span class="marquee-slash">/</span> Timeless <span class="marquee-slash">/</span> Weddings <span class="marquee-slash">/</span> Portraits <span class="marquee-slash">/</span> Scenes <span class="marquee-slash">/</span> Cinema <span class="marquee-slash">/</span> @EMP1R9.IN <span class="marquee-slash">/</span> @EMP1R9 <span class="marquee-slash">/</span></div>
+        <div class="marquee-item">Honest <span class="marquee-slash">/</span> Raw <span class="marquee-slash">/</span> Timeless <span class="marquee-slash">/</span> Weddings <span class="marquee-slash">/</span> Portraits <span class="marquee-slash">/</span> Scenes <span class="marquee-slash">/</span> Cinema <span class="marquee-slash">/</span> @EMP1R9.IN <span class="marquee-slash">/</span> @EMP1R9 <span class="marquee-slash">/</span></div>
+        <div class="marquee-item">Honest <span class="marquee-slash">/</span> Raw <span class="marquee-slash">/</span> Timeless <span class="marquee-slash">/</span> Weddings <span class="marquee-slash">/</span> Portraits <span class="marquee-slash">/</span> Scenes <span class="marquee-slash">/</span> Cinema <span class="marquee-slash">/</span> @EMP1R9.IN <span class="marquee-slash">/</span> @EMP1R9 <span class="marquee-slash">/</span></div>
+      </div>
+    </div>
+
+    <!-- 2. SCROLL-ILLUMINATED MANIFESTO (Words light up ash → bone on scroll) -->
+    <section class="manifesto-band surface-void" id="manifesto" aria-label="Studio manifesto">
+      <div class="wrap">
+        <div class="manifesto-topbar mono-lbl">
+          <span>[ 01 ] Manifesto</span>
+          <span>@emp1r9.in · @emp1r9</span>
+          <span>India → Worldwide</span>
+        </div>
+
+        <p class="manifesto-statement" id="manifesto-statement"></p>
+
+        <div class="manifesto-foot">
+          <p class="manifesto-note" id="manifesto-note"></p>
+          <div class="manifesto-stats">
+            <div>
+              <div class="m-stat-val">02</div>
+              <div class="m-stat-lbl">IG Worlds</div>
+            </div>
+            <div>
+              <div class="m-stat-val">35mm</div>
+              <div class="m-stat-lbl">Cinema Ethos</div>
+            </div>
+            <div>
+              <div class="m-stat-val">26–27</div>
+              <div class="m-stat-lbl">Booking Open</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED STORIES — 4 Alternating Magazine Spreads (Hover to Fan Prints) -->
+    <section class="stories-band surface-paper" id="stories">
+      <div class="wrap">
+        <div class="sec-head reveal-in">
           <div>
-            <p class="eyebrow">Featured Stories</p>
-            <h2 class="display-title">Curated <em>series</em> &amp; carousels.</h2>
+            <div class="sec-index">[ 02 ] Four Worlds</div>
+            <h2 class="sec-title">Featured Stories</h2>
           </div>
-          <p class="section-lead">
-            Designed to showcase multi-slide Instagram carousels in full magazine scale. Select any story below to step through its frames.
+          <p class="sec-lead">
+            Multi-slide narratives drawn from @emp1r9.in and @emp1r9. Hover any print stack to fan the roll — click to open the full darkroom carousel.
           </p>
         </div>
 
-        <div class="stories-grid" id="stories-grid"></div>
+        <div class="chapters-list" id="chapters-list"></div>
       </div>
     </section>
 
-    <!-- 4. Filterable Portfolio Gallery -->
-    <section class="portfolio-section surface-ivory" id="portfolio">
-      <div class="container">
-        <div class="section-head reveal">
+    <!-- 4. PORTFOLIO ARCHIVE — 35mm Contact Sheet / Open Spread + Wax-Pencil Shortlist -->
+    <section class="archive-band surface-paper" id="archive">
+      <div class="wrap">
+        <div class="sec-head reveal-in">
           <div>
-            <p class="eyebrow">Selected Works</p>
-            <h2 class="display-title">The <em>portfolio</em> archive.</h2>
+            <div class="sec-index">[ 03 ] Proof Archive</div>
+            <h2 class="sec-title">Contact Sheet</h2>
           </div>
-          <p class="section-lead">
-            One unified showcase bringing together standout stills from @emp1r9.in and @emp1r9 across weddings, editorial portraiture, and live events.
+          <p class="sec-lead">
+            Switch between the sprocketed 35mm proof sheet and open editorial spread. Tap <strong>Mark</strong> on any frame to build a shortlist and attach it straight to your booking call sheet.
           </p>
         </div>
 
-        <div class="filter-tabs" id="portfolio-filters" role="tablist" aria-label="Filter portfolio by category">
-          <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Work</button>
-          <button type="button" class="filter-tab" data-filter="weddings" role="tab" aria-selected="false">Weddings &amp; Pre-Weddings</button>
-          <button type="button" class="filter-tab" data-filter="editorial" role="tab" aria-selected="false">Editorial &amp; Portraits</button>
-          <button type="button" class="filter-tab" data-filter="events" role="tab" aria-selected="false">Events &amp; Concerts</button>
+        <div class="archive-controls">
+          <div class="filter-rail" id="archive-filters" role="tablist" aria-label="Filter archive"></div>
+
+          <div class="view-switch" role="group" aria-label="Switch archive layout">
+            <button type="button" class="view-btn active" id="view-sheet" data-view="sheet" aria-pressed="true">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="1" y="1" width="5.5" height="5.5"/><rect x="9.5" y="1" width="5.5" height="5.5"/>
+                <rect x="1" y="9.5" width="5.5" height="5.5"/><rect x="9.5" y="9.5" width="5.5" height="5.5"/>
+              </svg>
+              Sheet
+            </button>
+            <button type="button" class="view-btn" id="view-spread" data-view="spread" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="1" y="2" width="6" height="12"/><rect x="9" y="4" width="6" height="9"/>
+              </svg>
+              Spread
+            </button>
+          </div>
         </div>
 
-        <div class="portfolio-grid" id="portfolio-grid"></div>
+        <div class="archive-grid mode-sheet" id="archive-grid"></div>
       </div>
     </section>
 
-    <!-- 5. Dedicated Films & Reels Showcase (Dark Obsidian Cinema) -->
-    <section class="films-section surface-dark" id="films">
-      <div class="container">
-        <div class="section-head reveal">
+    <!-- 5. SCREENING ROOM — Anamorphic Films & Hanging Darkroom Reels -->
+    <section class="screening-band surface-void" id="films">
+      <div class="wrap">
+        <div class="sec-head reveal-in">
           <div>
-            <p class="eyebrow">Soul &amp; Cinema</p>
-            <h2 class="display-title">Films &amp; <em>motion</em> stories.</h2>
+            <div class="sec-index">[ 04 ] Motion &amp; Sound</div>
+            <h2 class="sec-title">Screening Room</h2>
           </div>
-          <p class="section-lead">
-            Full-length wedding films, event aftermovies, and vertical Instagram reels — ready to play MP4 files, YouTube, or Vimeo links straight from one config file.
+          <p class="sec-lead">
+            Anamorphic highlight films and vertical 9:16 cuts hung to dry in the darkroom. Supports local MP4, YouTube, and Vimeo directly from one config file.
           </p>
         </div>
 
-        <div class="featured-film-card reveal" id="featured-film"></div>
-        <div class="secondary-films-grid reveal" id="secondary-films"></div>
+        <div class="featured-cinema reveal-in" id="featured-cinema"></div>
+        <div class="secondary-reels-row reveal-in" id="secondary-films"></div>
 
-        <div class="reels-head reveal">
-          <div>
-            <p class="eyebrow">Vertical Cuts · 9:16</p>
-            <h3>Instagram Reels</h3>
-          </div>
-          <a href="#inquire" class="btn-link">Commission a Film <span aria-hidden="true">→</span></a>
+        <div class="wire-head reveal-in">
+          <h3 class="wire-title">Hanging Cuts · 9:16</h3>
+          <span class="mono-lbl" style="color:var(--accent-soft);">Hover to steady · Click to screen</span>
         </div>
-        <div class="reels-grid reveal" id="reels-grid"></div>
+
+        <div class="drying-line">
+          <div class="drying-wire-bar" aria-hidden="true"></div>
+          <div class="reels-hanging-grid" id="reels-grid"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 6. About EMP1R9 / Founder Story -->
-    <section class="about-section surface-ivory" id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div class="reveal" id="about-portrait"></div>
-          <div class="about-bio reveal">
-            <p class="eyebrow" id="about-eyebrow">About EMP1R9</p>
-            <h2 class="display-title" id="about-heading">Driven by emotion.<br />Guided by <em>cinema</em>.</h2>
+    <!-- 6. MONOGRAPH ABOUT, DUAL WORLDS, TIMELINE & FAQ LEDGER -->
+    <section class="monograph-band surface-paper" id="about">
+      <div class="wrap">
+        <div class="sec-head reveal-in">
+          <div>
+            <div class="sec-index">[ 05 ] The Director</div>
+            <h2 class="sec-title">Monograph</h2>
+          </div>
+          <p class="sec-lead">
+            Quiet observation over stiff choreography — holding weddings, portraits, atmospheric scenes, and films inside one honest visual voice.
+          </p>
+        </div>
+
+        <div class="monograph-grid reveal-in">
+          <div class="portrait-frame">
+            <img id="about-img" src="media/about/founder.jpg" alt="Dhaval Mayavanshi holding a 35mm rangefinder camera" loading="lazy" />
+            <div class="portrait-caption">
+              <span>Roll 00 · Self</span>
+              <span>Tri-X 400 · India</span>
+            </div>
+          </div>
+
+          <div class="monograph-body">
             <div id="about-paragraphs"></div>
-            <div class="founder-sign">
-              <div class="founder-name" id="founder-name">Founder Name</div>
-              <div class="founder-role" id="founder-role">Founder &amp; Creative Director · EMP1R9</div>
+
+            <div class="founder-sig">
+              <div class="founder-sig-name" id="founder-name">Dhaval Mayavanshi</div>
+              <div class="founder-sig-role" id="founder-role">Founder &amp; Creative Director · EMP1R9</div>
             </div>
-            <div class="pillars-grid" id="about-pillars"></div>
+
+            <div class="worlds-pair" id="worlds-pair"></div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 7. Client Testimonials / Love Notes -->
-    <section class="testimonials-section surface-sand" id="testimonials" aria-label="Client testimonials">
-      <div class="container">
-        <div class="quote-stage reveal">
-          <p class="eyebrow" style="justify-content:center;">Love Notes</p>
-          <div class="quote-mark" aria-hidden="true">“</div>
-          <blockquote class="quote-text" id="quote-text"></blockquote>
-          <div class="quote-author" id="quote-author"></div>
-          <div class="quote-context" id="quote-context"></div>
-          <div class="quote-controls">
-            <button type="button" class="circle-btn" id="quote-prev" aria-label="Previous testimonial">←</button>
-            <div class="quote-dots" id="quote-dots"></div>
-            <button type="button" class="circle-btn" id="quote-next" aria-label="Next testimonial">→</button>
-          </div>
-          <span class="draft-note">Editable quote slots · update in js/site-config.js</span>
+        <div class="timeline-block reveal-in">
+          <div class="sec-index" style="margin-bottom:1.1rem;">Process · 01 to 04</div>
+          <div class="timeline-rail" id="timeline-rail"></div>
         </div>
-      </div>
-    </section>
 
-    <!-- 8. Booking Process & FAQ -->
-    <section class="process-faq-section surface-ivory" id="faq">
-      <div class="container">
-        <div class="section-head reveal">
+        <div class="faq-block reveal-in" id="faq">
           <div>
-            <p class="eyebrow">The Experience</p>
-            <h2 class="display-title">How we <em>work</em> together.</h2>
-          </div>
-          <p class="section-lead">
-            A calm, transparent process from your first inquiry to the day your gallery and films are delivered.
-          </p>
-        </div>
-
-        <div class="process-grid" id="process-grid"></div>
-
-        <div class="faq-layout">
-          <div class="reveal">
-            <p class="eyebrow">Good to Know</p>
-            <h2 class="display-title">Frequently asked <em>questions</em>.</h2>
-            <p class="section-lead">
-              Have a destination timeline, multi-day celebration, or custom campaign brief? Reach out directly for a tailored answer.
+            <div class="sec-index">Index · FAQ</div>
+            <h2 class="sec-title" style="font-size:clamp(2.2rem,5vw,4rem);">Good to Know</h2>
+            <p class="sec-lead" style="margin-top:0.85rem;">
+              Planning a multi-day celebration, destination wedding, or editorial campaign? Straight answers below.
             </p>
           </div>
-          <div class="faq-list reveal" id="faq-list"></div>
+          <div class="faq-ledger" id="faq-ledger"></div>
         </div>
       </div>
     </section>
 
-    <!-- 9. Inquiry & Booking Section (Hybrid Obsidian) -->
-    <section class="inquire-section surface-dark" id="inquire">
-      <div class="container">
-        <div class="inquire-grid">
-          <div class="reveal">
-            <p class="eyebrow">Bookings &amp; Inquiries</p>
-            <h2 class="display-title">Let's frame your <em>story</em>.</h2>
-            <p class="section-lead" id="booking-window">
-              Now booking 2027 &amp; select 2026 dates
+    <!-- 7. PRODUCTION CALL SHEET (WhatsApp Booking Terminal) -->
+    <section class="callsheet-band surface-void" id="inquire">
+      <div class="wrap">
+        <div class="slate-bar">
+          <span><strong>PROD.</strong> EMP1R9 STUDIO</span>
+          <span><strong>SEASON</strong> 2026 / 2027</span>
+          <span><strong>BASE</strong> INDIA · WORLDWIDE</span>
+          <span><strong>STATUS</strong> ACCEPTING BRIEFS</span>
+        </div>
+
+        <div class="callsheet-grid">
+          <div>
+            <div class="sec-index">[ 06 ] Commission</div>
+            <h2 class="sec-title">Call Sheet</h2>
+            <p class="sec-lead" style="margin-top:1rem;">
+              Share your dates, venue, and vision. Submitting formats a crisp director's brief ready to dispatch directly on WhatsApp.
             </p>
 
-            <div class="contact-detail-list">
+            <div class="cs-contacts">
               <div>
-                <div class="contact-detail-label">WhatsApp / Phone</div>
-                <div class="contact-detail-val" id="contact-phone"></div>
+                <div class="cs-c-lbl">WhatsApp / Direct Line</div>
+                <div class="cs-c-val" id="cs-phone"></div>
               </div>
               <div>
-                <div class="contact-detail-label">Email</div>
-                <div class="contact-detail-val" id="contact-email"></div>
+                <div class="cs-c-lbl">Email</div>
+                <div class="cs-c-val" id="cs-email"></div>
               </div>
               <div>
-                <div class="contact-detail-label">Studio Base</div>
-                <div class="contact-detail-val" id="contact-city"></div>
-              </div>
-              <div>
-                <div class="contact-detail-label">Instagram Worlds</div>
-                <div class="ig-pair" id="contact-ig-pair"></div>
+                <div class="cs-c-lbl">Coverage</div>
+                <div class="cs-c-val" id="cs-city">India · Worldwide</div>
               </div>
             </div>
           </div>
 
-          <form class="inquiry-form reveal" id="inquiry-form" novalidate>
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="inq-name">Your Name *</label>
-                <input type="text" id="inq-name" name="name" placeholder="Full name" required />
-                <span class="form-error" id="err-name"></span>
-              </div>
-              <div class="form-group">
-                <label for="inq-phone">WhatsApp / Phone *</label>
-                <input type="tel" id="inq-phone" name="phone" placeholder="+91 ..." required />
-                <span class="form-error" id="err-phone"></span>
-              </div>
-              <div class="form-group">
-                <label for="inq-email">Email</label>
-                <input type="email" id="inq-email" name="email" placeholder="you@example.com" />
-                <span class="form-error" id="err-email"></span>
-              </div>
-              <div class="form-group">
-                <label for="inq-service">Commission Type *</label>
-                <select id="inq-service" name="service" required>
-                  <option value="">Select a service</option>
-                  <option value="Wedding / Pre-Wedding">Wedding / Pre-Wedding</option>
-                  <option value="Editorial, Fashion & Portraits">Editorial, Fashion &amp; Portraits</option>
-                  <option value="Wedding Film / Videography / Reels">Wedding Film / Videography / Reels</option>
-                  <option value="Events, Concerts & Lifestyle">Events, Concerts &amp; Lifestyle</option>
-                  <option value="Full Photo + Film Package">Full Photo + Film Package</option>
-                </select>
-                <span class="form-error" id="err-service"></span>
-              </div>
-              <div class="form-group">
-                <label for="inq-dates">Event Date(s)</label>
-                <input type="text" id="inq-dates" name="dates" placeholder="e.g., 14–16 Nov 2027" />
-              </div>
-              <div class="form-group">
-                <label for="inq-location">City / Venue</label>
-                <input type="text" id="inq-location" name="location" placeholder="e.g., Udaipur / Mumbai / Dubai" />
-              </div>
-              <div class="form-group full">
-                <label for="inq-message">Tell Us About Your Vision</label>
-                <textarea
-                  id="inq-message"
-                  name="message"
-                  placeholder="Share the vibe, number of events, or deliverables you have in mind..."
-                ></textarea>
+          <form class="callsheet-form" id="inquiry-form" novalidate>
+            <div class="cs-field">
+              <label for="inq-name"><em>01</em> Your Name *</label>
+              <input type="text" id="inq-name" name="name" placeholder="Full name" required />
+              <span class="cs-err" id="err-name"></span>
+            </div>
+
+            <div class="cs-field">
+              <label for="inq-phone"><em>02</em> WhatsApp *</label>
+              <input type="tel" id="inq-phone" name="phone" placeholder="+91 00000 00000" required />
+              <span class="cs-err" id="err-phone"></span>
+            </div>
+
+            <div class="cs-field">
+              <label for="inq-email"><em>03</em> Email</label>
+              <input type="email" id="inq-email" name="email" placeholder="you@domain.com" />
+              <span class="cs-err" id="err-email"></span>
+            </div>
+
+            <div class="cs-field">
+              <label for="inq-service"><em>04</em> Discipline *</label>
+              <select id="inq-service" name="service" required>
+                <option value="">Select commission type</option>
+                <option value="Wedding / Pre-Wedding">Wedding / Pre-Wedding</option>
+                <option value="Editorial, Fashion & Portraits">Editorial, Fashion &amp; Portraits</option>
+                <option value="Wedding Film / Videography / Reels">Wedding Film / Videography / Reels</option>
+                <option value="Events, Concerts & Lifestyle">Events, Concerts &amp; Lifestyle</option>
+                <option value="Full Photo + Film Commission">Full Photo + Film Commission</option>
+              </select>
+              <span class="cs-err" id="err-service"></span>
+            </div>
+
+            <div class="cs-field">
+              <label for="inq-dates"><em>05</em> Date(s)</label>
+              <input type="text" id="inq-dates" name="dates" placeholder="e.g., 14–16 Nov 2027" />
+            </div>
+
+            <div class="cs-field">
+              <label for="inq-location"><em>06</em> City / Venue</label>
+              <input type="text" id="inq-location" name="location" placeholder="Udaipur, Mumbai, Goa, Abroad..." />
+            </div>
+
+            <div class="cs-field align-top">
+              <label><em>07</em> Selects</label>
+              <div class="cs-shortlist-box" id="cs-shortlist-box">
+                <span class="cs-empty-hint">Mark frames on the Contact Sheet above to attach style references.</span>
               </div>
             </div>
 
-            <div class="form-actions">
-              <p class="form-note">
-                Submitting formats your brief into a ready-to-send WhatsApp message for instant date confirmation.
-              </p>
-              <button type="submit" class="btn btn-gold">Send via WhatsApp</button>
+            <div class="cs-field align-top">
+              <label for="inq-message"><em>08</em> Vision Notes</label>
+              <textarea id="inq-message" name="message" placeholder="Tell us about the energy, mood, events, or films you want..."></textarea>
             </div>
-            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+
+            <div class="cs-submit-row">
+              <p class="cs-submit-note">Formats a clean brief directly for WhatsApp instant date confirmation.</p>
+              <button type="submit" class="btn-accent">Dispatch Call Sheet ↗</button>
+            </div>
+            <div class="cs-status" id="form-status" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Luxury Minimal Footer -->
+  <!-- Monumental Poster Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
+    <div class="wrap">
+      <div class="footer-top-cols">
         <div>
-          <img
-            src="assets/brand/emp1r9-lockup-light.svg"
-            alt="EMP1R9"
-            class="footer-logo"
-          />
-          <p class="footer-desc">
-            India-based photography and filmmaking studio crafting candid wedding stories, editorial portraiture, live events, and timeless cinema worldwide.
+          <p class="footer-blurb">
+            EMP1R9 is the photography &amp; filmmaking practice of Dhaval Mayavanshi — documenting honest, raw, and timeless weddings, portraits, scenes, and live cinema from India worldwide.
           </p>
         </div>
-        <div class="footer-col">
-          <h4>Navigate</h4>
-          <div class="footer-links">
+        <div>
+          <h4 class="footer-col-title">Directory</h4>
+          <div class="footer-col-links">
+            <a href="#shelf">3D Archive</a>
             <a href="#stories">Featured Stories</a>
-            <a href="#portfolio">Portfolio Archive</a>
-            <a href="#films">Films &amp; Reels</a>
-            <a href="#about">About the Studio</a>
-            <a href="#inquire">Book / Inquire</a>
+            <a href="#archive">Contact Sheet</a>
+            <a href="#films">Screening Room</a>
+            <a href="#inquire">Call Sheet</a>
           </div>
         </div>
-        <div class="footer-col">
-          <h4>Follow &amp; Brand</h4>
-          <div class="footer-links" id="footer-ig-links"></div>
-          <div class="footer-links" style="margin-top:0.85rem;">
-            <a href="brand-kit.html" style="color:var(--gold-soft);">Logo &amp; Brand Kit ↗</a>
+        <div>
+          <h4 class="footer-col-title">Worlds &amp; Brand</h4>
+          <div class="footer-col-links" id="footer-ig-links"></div>
+          <div class="footer-col-links" style="margin-top:0.55rem;">
+            <a href="brand-kit.html" style="color:var(--accent);">Logo &amp; Brand Kit ↗</a>
           </div>
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <span>© <span id="footer-year">2026</span> EMP1R9. All rights reserved.</span>
-        <span>Photography · Cinema · Worldwide</span>
+      <div class="footer-mega-mark" aria-hidden="true">EMP1R9<span>.</span></div>
+
+      <div class="footer-meta-bar">
+        <span>© <span id="footer-year">2026</span> EMP1R9 — All Rights Reserved</span>
+        <span>Photography · Cinema · Editorial</span>
       </div>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Quick Button -->
-  <a href="#inquire" class="whatsapp-fab" id="whatsapp-fab" aria-label="Chat on WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.2.2-.3.2-.6.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2 0-.1-.2-.2-.4-.3z"/>
-    </svg>
-    <span>WhatsApp</span>
-  </a>
+  <!-- Floating Light-Table Shortlist Bar (shows only when frames are marked!) -->
+  <div class="shortlist-tray" id="shortlist-tray" role="region" aria-label="Marked reference frames">
+    <span class="tray-count"><span class="tray-dot" aria-hidden="true"></span><span id="tray-count-text">0 Selects</span></span>
+    <button type="button" class="tray-clear" id="tray-clear">Clear</button>
+    <a href="#inquire" class="btn-accent tray-go" id="tray-go">Attach to Call Sheet ↗</a>
+  </div>
 
-  <!-- Unified Lightbox / Carousel / Video Modal -->
-  <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Media preview">
-    <div class="modal-header">
-      <span class="modal-counter" id="modal-counter">PREVIEW</span>
+  <!-- Darkroom Lightbox / Carousel / Cinema Modal -->
+  <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Darkroom preview">
+    <div class="modal-bar">
+      <span class="modal-counter" id="modal-counter">FRAME 01</span>
       <button type="button" class="modal-close" id="modal-close" aria-label="Close preview">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        Close
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M18 6L6 18M6 6l12 12"/>
         </svg>
       </button>
     </div>
 
     <div class="modal-stage" id="modal-stage">
-      <button type="button" class="modal-nav-btn prev" id="modal-prev" aria-label="Previous slide">←</button>
-      <div class="modal-media-frame" id="modal-media-frame"></div>
-      <button type="button" class="modal-nav-btn next" id="modal-next" aria-label="Next slide">→</button>
+      <button type="button" class="modal-nav prev" id="modal-prev" aria-label="Previous frame">←</button>
+      <div class="modal-frame" id="modal-frame"></div>
+      <button type="button" class="modal-nav next" id="modal-next" aria-label="Next frame">→</button>
     </div>
 
-    <div class="modal-footer">
+    <div class="modal-bottom">
       <h3 class="modal-title" id="modal-title"></h3>
-      <p class="modal-caption" id="modal-caption"></p>
-      <div class="modal-dots" id="modal-dots"></div>
+      <p class="modal-cap" id="modal-cap"></p>
+      <div class="modal-rail" id="modal-rail"></div>
     </div>
   </div>
 

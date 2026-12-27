@@ -1,30 +1,19 @@
-# EMP1R9 — Photography & Films Portfolio Website
+# EMP1R9 — Photography, Stories & Cinema
 
-A luxury, responsive portfolio website for **EMP1R9** (`@emp1r9.in` & `@emp1r9`), designed with a hybrid **obsidian cinema + warm ivory editorial** aesthetic, bespoke **`E19` / `EMP1R9` SVG logo suite**, multi-slide Instagram carousel lightboxes, films & vertical reels player, booking process, FAQ, and WhatsApp-ready inquiry form.
+Editorial monograph portfolio for **EMP1R9** (`@emp1r9.in` & `@emp1r9`) by **Dhaval Mayavanshi**, built with vanilla HTML, CSS, and JavaScript — no framework or build step required.
 
-## Quick Customization (No Coding Needed)
+## Highlights
+- **Interactive 3D Contact-Sleeve Hero Shelf**: Drag horizontally, click spines, use keyboard arrows, or switch story worlds (`Their Story`, `Her`, `Scenes`, `Faces`) to physically turn frames forward in 3D space with cursor-responsive tilt.
+- **Scroll-Illuminated Manifesto**: Statement words light up strictly with scroll progress from dark ash to luminous bone and vermilion highlights.
+- **Featured Story Print Decks**: Four alternating editorial chapters whose layered frames fan open on hover and launch a darkroom carousel lightbox.
+- **35mm Contact Sheet / Open Spread Archive**: Switch between a sprocketed contact sheet and staggered editorial spread, filter by discipline, and **Mark** keeper frames with a hand-drawn red china-marker ring to attach style references directly into your booking Call Sheet.
+- **Screening Room & Hanging Cuts**: Anamorphic widescreen film theater + vertical `9:16` reels hung from darkroom clips (supports local MP4, YouTube, or Vimeo).
+- **Safelight Darkroom Mode**: Header toggle shifts the entire site into an authentic red-amber darkroom inspection mode.
+- **Custom Viewfinder Reticle Cursor**: Smooth desktop reticle cursor that morphs with contextual action labels (`INSPECT`, `FLIP`, `VIEW`, `PLAY ▸`).
 
+## Swap in Real Instagram Media
 All text, contact details, and media paths live in **one file**: [`js/site-config.js`](js/site-config.js).
+Drop exported photos/videos into `media/` (`hero/`, `stories/`, `portfolio/`, `films/`, `reels/`, `about/`), update the matching paths in `js/site-config.js`, and push to GitHub Pages.
 
-### 1. Update Client Details
-Open `js/site-config.js` and edit:
-- `brand.city` — e.g. `"Mumbai, India"`
-- `contact.whatsappNumber` — digits only with country code, e.g. `"919876543210"`
-- `contact.whatsappDisplay` — formatted number shown on the page
-- `contact.email` — studio email address
-- `about.founderName`, `about.paragraphs`, and `testimonials`
-
-### 2. Swap in Real Instagram Photos, Carousels & Videos
-1. Export your favorite posts, carousel slides, and reels from `@emp1r9.in` and `@emp1r9`.
-2. Drop them into the matching folder inside `media/`:
-   - `media/hero/` — hero background image(s) or short MP4 reel
-   - `media/stories/` — carousel story cover images & slide images
-   - `media/portfolio/` — weddings, editorial & event stills
-   - `media/films/` — widescreen film posters / MP4 files
-   - `media/reels/` — vertical `9:16` reel posters / MP4 files
-   - `media/about/` — founder / studio portrait
-3. Paste each relative path into the matching `src`, `coverSrc`, `posterSrc`, or `videoSrc` field in `js/site-config.js` (YouTube & Vimeo URLs also work automatically for films).
-4. Commit and push to GitHub — GitHub Pages updates the live site automatically.
-
-## Logo Suite & Brand Kit
-Open [`brand-kit.html`](brand-kit.html) (also linked in the site footer) to review and download every `EMP1R9` vector SVG logo variant (`assets/brand/`).
+## Brand Assets
+Open [`brand-kit.html`](brand-kit.html) to preview and download every vector SVG mark in `assets/brand/`.
