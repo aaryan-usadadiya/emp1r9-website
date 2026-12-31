@@ -1,10 +1,13 @@
 /**
  * ============================================================================
- * EMP1R9 — CENTRAL SITE & MEDIA CONFIGURATION
+ * EMP1R9 — CENTRAL SITE & EDITORIAL STORY CONFIGURATION
  * ============================================================================
- * All text, contact details, photos, films, and reels are managed here.
- * When real client folders arrive (Pre-Wedding / Wedding / Events -> Destination),
- * drop the photos inside `media/` and update the paths below.
+ * Ready for client Google Drive folders (Pre-Wedding / Wedding / Events -> Destination).
+ * Each story supports full-page scrolling magazine blocks:
+ *   { type: "full", src, caption }
+ *   { type: "wide", src, caption }
+ *   { type: "pair", items: [{ src, caption }, { src, caption }] }
+ *   { type: "quote", text }
  * ============================================================================
  */
 
@@ -38,7 +41,7 @@ window.EMP1R9_CONFIG = {
 
   hero: {
     kicker: "Weddings · Stories · Films",
-    title: "Honest, raw & timeless stories.",
+    titleHtml: "Honest, raw &amp;<br /><em>timeless</em> stories.",
     subtitle:
       "By Dhaval Mayavanshi — capturing candid weddings, portraits, celebrations, and films from India for destinations worldwide.",
     slides: [
@@ -49,68 +52,114 @@ window.EMP1R9_CONFIG = {
   },
 
   intro: {
-    quote:
-      "Documenting moments as they naturally unfold — quiet pauses, genuine laughter, and light that lasts beyond the day.",
+    quoteHtml:
+      "Documenting moments as they <em>naturally</em> unfold — quiet pauses, genuine laughter, and light that lasts beyond the day.",
     note:
-      "Uniting @emp1r9.in and @emp1r9 into one calm portfolio of weddings, pre-weddings, editorial portraits, events, and films."
+      "Uniting @emp1r9.in and @emp1r9 into one calm portfolio of weddings, pre-weddings, editorial portraits, events, and films.",
+    pillars: [
+      {
+        roman: "I.",
+        title: "Observation",
+        desc: "We step back and let the day breathe — honoring real emotion over stiff poses or scripted checklists."
+      },
+      {
+        roman: "II.",
+        title: "Composition",
+        desc: "Natural light, thoughtful framing, and timeless tones designed to age gracefully decades from now."
+      },
+      {
+        roman: "III.",
+        title: "Continuity",
+        desc: "Photography and filmmaking directed together so stills, highlight films, and reels share one cohesive voice."
+      }
+    ]
   },
 
+  /**
+   * Full-Page Editorial Stories — URL-shareable via #story/<slug>
+   */
   stories: [
     {
-      id: "STORY-01",
+      slug: "their-story",
       category: "Weddings & Pre-Weddings",
       location: "Destination · India",
       title: "Their Story",
       description:
-        "Intimate couple narratives and multi-day celebrations — unscripted emotion, architecture, and warm evening light.",
+        "Intimate couple narratives and multi-day celebrations — unscripted emotion, heritage architecture, and warm evening light.",
       coverSrc: "media/stories/story-01-their-story.jpg",
-      slides: [
-        { src: "media/stories/story-01-their-story.jpg", title: "Reception Exit", caption: "Candid celebration moment under evening sparklers." },
-        { src: "media/hero/hero-01.jpg", title: "Courtyard Dusk", caption: "Quiet portrait beneath sandstone arches." },
-        { src: "media/portfolio/wed-01-mandap.jpg", title: "The Ceremony", caption: "Open-air marigold canopy reflected in twilight water." },
-        { src: "media/portfolio/wed-02-detail.jpg", title: "Quiet Details", caption: "Henna, silk, and embroidery in afternoon light." }
+      blocks: [
+        { type: "full", src: "media/hero/hero-01.jpg", caption: "A quiet pause beneath sandstone arches at dusk." },
+        { type: "quote", text: "“The moments we treasure most are the ones we didn’t realize were being photographed.”" },
+        {
+          type: "pair",
+          items: [
+            { src: "media/portfolio/wed-02-detail.jpg", caption: "Traditional details in late afternoon light." },
+            { src: "media/stories/story-02-her.jpg", caption: "Calm before the evening festivities begin." }
+          ]
+        },
+        { type: "wide", src: "media/portfolio/wed-01-mandap.jpg", caption: "The ceremony canopy reflected over courtyard water." },
+        { type: "full", src: "media/stories/story-01-their-story.jpg", caption: "Night exit surrounded by sparklers and laughter." }
       ]
     },
     {
-      id: "STORY-02",
+      slug: "her",
       category: "Bridal & Editorial",
       location: "Heritage & Studio",
       title: "Her",
       description:
         "Poised bridal portraits and editorial studies shaped by natural window light, rich textiles, and understated grace.",
       coverSrc: "media/stories/story-02-her.jpg",
-      slides: [
-        { src: "media/stories/story-02-her.jpg", title: "Window Light Study", caption: "Calm portrait beside carved wooden shutters." },
-        { src: "media/hero/hero-02.jpg", title: "Golden Hour Walk", caption: "Movement and soft sunlight against textured stone." },
-        { src: "media/portfolio/wed-02-detail.jpg", title: "Heirloom Craft", caption: "Intimate close-up of traditional bridal details." }
+      blocks: [
+        { type: "wide", src: "media/hero/hero-02.jpg", caption: "Movement and golden afternoon light along weathered stone." },
+        {
+          type: "pair",
+          items: [
+            { src: "media/stories/story-02-her.jpg", caption: "Portrait shaped by carved timber shutters." },
+            { src: "media/portfolio/edt-01-mono.jpg", caption: "Directional shadow study against raw concrete." }
+          ]
+        },
+        { type: "wide", src: "media/portfolio/wed-02-detail.jpg", caption: "Craftsmanship held quietly in soft sunlight." }
       ]
     },
     {
-      id: "STORY-03",
+      slug: "scenes",
       category: "Atmosphere & Spaces",
       location: "India",
       title: "Scenes",
       description:
         "Quiet courtyards, dusk skies, reflections, and the stillness between the main celebrations.",
       coverSrc: "media/stories/story-03-scenes.jpg",
-      slides: [
-        { src: "media/stories/story-03-scenes.jpg", title: "Courtyard Stillness", caption: "Brass lamps glowing across wet stone at dusk." },
-        { src: "media/films/film-01-showreel.jpg", title: "Evening Drive", caption: "Vintage car crossing an open highway at sunset." },
-        { src: "media/portfolio/scn-01-diyas.jpg", title: "Colonnade Light", caption: "Solitary walk beneath heritage arches." }
+      blocks: [
+        { type: "full", src: "media/stories/story-03-scenes.jpg", caption: "Evening lamps glowing across rain-darkened stone." },
+        { type: "quote", text: "“Space and silence give a celebration its sense of place.”" },
+        {
+          type: "pair",
+          items: [
+            { src: "media/portfolio/scn-01-diyas.jpg", caption: "Along the colonnade after sunset." },
+            { src: "media/portfolio/wed-03-arch.jpg", caption: "Warm lanterns beneath heritage arches." }
+          ]
+        },
+        { type: "wide", src: "media/films/film-01-showreel.jpg", caption: "An open highway crossing into twilight." }
       ]
     },
     {
-      id: "STORY-04",
+      slug: "faces",
       category: "Portraits & Events",
       location: "Live & Unposed",
       title: "Faces",
       description:
         "Expressive portraits, candid smiles, and live music moments photographed closely without stiff posing.",
       coverSrc: "media/stories/story-04-faces.jpg",
-      slides: [
-        { src: "media/stories/story-04-faces.jpg", title: "Backstage Portrait", caption: "Unposed monochrome moment behind the stage." },
-        { src: "media/portfolio/edt-01-mono.jpg", title: "Shadow & Silk", caption: "Editorial portrait shaped by afternoon shadows." },
-        { src: "media/portfolio/evt-01-stage.jpg", title: "Live Performance", caption: "Concert stage lit by warm beams and crowd energy." }
+      blocks: [
+        { type: "full", src: "media/portfolio/evt-01-stage.jpg", caption: "Warm stage beams cutting across an intimate crowd." },
+        {
+          type: "pair",
+          items: [
+            { src: "media/stories/story-04-faces.jpg", caption: "Unposed laughter backstage." },
+            { src: "media/portfolio/edt-01-mono.jpg", caption: "Quiet character study in monochrome." }
+          ]
+        },
+        { type: "wide", src: "media/portfolio/evt-02-backstage.jpg", caption: "A breath before returning to the spotlight." }
       ]
     }
   ],
@@ -205,14 +254,14 @@ window.EMP1R9_CONFIG = {
         duration: "02:30",
         posterSrc: "media/films/film-02-mandap.jpg",
         videoSrc: "",
-        caption: "Wedding film preview — supports MP4, YouTube, or Vimeo."
+        caption: "Wedding highlight film preview."
       },
       {
         title: "Event Highlight Film",
         duration: "01:45",
         posterSrc: "media/films/film-03-concert.jpg",
         videoSrc: "",
-        caption: "Event highlight preview — supports MP4, YouTube, or Vimeo."
+        caption: "Live event highlight preview."
       }
     ]
   },
@@ -257,6 +306,29 @@ window.EMP1R9_CONFIG = {
       "Working calmly alongside couples, families, and creative teams, the aim is simple — preserve how each moment genuinely felt so the photographs remain meaningful years from now."
     ]
   },
+
+  process: [
+    {
+      roman: "I.",
+      title: "Inquiry",
+      desc: "Share your event dates, city, and vision through the form below or directly on WhatsApp."
+    },
+    {
+      roman: "II.",
+      title: "Conversation",
+      desc: "A quiet call to understand your schedule, style, and team needs before preparing a custom proposal."
+    },
+    {
+      roman: "III.",
+      title: "Celebration",
+      desc: "Unobtrusive documentary coverage paired with gentle, natural direction during portraits."
+    },
+    {
+      roman: "IV.",
+      title: "Delivery",
+      desc: "Curated high-resolution online gallery, highlight films, and social cuts delivered thoughtfully."
+    }
+  ],
 
   faqs: [
     {

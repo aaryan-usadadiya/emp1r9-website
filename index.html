@@ -17,7 +17,6 @@
   <meta name="theme-color" content="#FAF9F6" />
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
 
-  <!-- Refined Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -27,12 +26,21 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- Quiet Cotton-Rag Paper Texture -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Whisper-Quiet Reading Progress Hairline -->
+  <div class="scroll-rail" aria-hidden="true"><span id="scroll-rail-fill"></span></div>
+
+  <!-- Serene Linen Opening Veil (no counters, no gaming HUD) -->
+  <div class="opening-veil" id="opening-veil" aria-hidden="true">
+    <span class="opening-veil-word">EMP1R9</span>
+  </div>
+
   <!-- Minimal Sticky Header -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a href="#top" class="brand" aria-label="EMP1R9 Home">
-        <span class="brand-word">EMP1R9</span>
-      </a>
+      <a href="#top" class="brand-word" aria-label="EMP1R9 Home">EMP1R9</a>
 
       <nav class="nav" aria-label="Primary navigation">
         <a href="#stories">Stories</a>
@@ -63,6 +71,7 @@
       <a href="#portfolio">Portfolio</a>
       <a href="#films">Films &amp; Reels</a>
       <a href="#about">About</a>
+      <a href="#process">Experience</a>
       <a href="#faq">FAQ</a>
       <a href="#inquire">Inquire</a>
     </nav>
@@ -81,21 +90,26 @@
       <div class="hero-inner wrap">
         <div class="hero-copy">
           <p class="hero-kicker" id="hero-kicker">Weddings · Stories · Films</p>
-          <h1 class="hero-title" id="hero-title">Honest, raw &amp; timeless stories.</h1>
+          <div class="hero-title-mask">
+            <h1 class="hero-title" id="hero-title">Honest, raw &amp;<br /><em>timeless</em> stories.</h1>
+          </div>
           <p class="hero-sub" id="hero-sub">
             By Dhaval Mayavanshi — capturing candid weddings, portraits, celebrations, and films from India for destinations worldwide.
           </p>
           <div class="hero-actions">
-            <a href="#portfolio" class="btn btn-light">View Portfolio</a>
+            <a href="#stories" class="btn btn-light">Explore Stories</a>
             <a href="#inquire" class="text-link">Check Availability</a>
           </div>
         </div>
 
-        <div class="hero-pager" id="hero-pager" aria-label="Hero slides"></div>
+        <div class="hero-pager-col">
+          <span class="hero-counter" id="hero-counter">01 / 03</span>
+          <div class="hero-pager" id="hero-pager" aria-label="Hero slides"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 2. Quiet Editorial Intro -->
+    <!-- 2. Quiet Editorial Statement & Triad -->
     <section class="intro-section surface-bg">
       <div class="wrap">
         <div class="intro-inner reveal">
@@ -103,51 +117,60 @@
           <p class="intro-quote" id="intro-quote"></p>
           <p class="intro-note" id="intro-note"></p>
         </div>
+        <div class="pillars-row reveal" id="pillars-row"></div>
       </div>
     </section>
 
-    <!-- 3. Featured Stories (Clean 2x2 Grid) -->
+    <!-- 3. Featured Stories — Asymmetrical Magazine Spreads -->
     <section class="stories-section surface-soft" id="stories">
       <div class="wrap">
         <div class="section-header reveal">
           <div>
             <p class="label">Featured Stories</p>
-            <h2 class="heading">Curated series</h2>
+            <h2 class="heading">Curated <em>stories</em></h2>
           </div>
           <p class="lead">
-            Multi-frame visual stories bringing together weddings, portraits, travel scenes, and candid moments. Select any series to browse.
+            Open any story to read the full scrolling editorial spread — designed to grow effortlessly with every destination wedding and celebration.
           </p>
         </div>
 
-        <div class="stories-grid" id="stories-grid"></div>
+        <div class="editorial-stories" id="editorial-stories"></div>
       </div>
     </section>
 
-    <!-- 4. Portfolio Archive (Simple Filter + Airy Grid) -->
+    <!-- 4. Selected Works — Asymmetrical Gallery + Hover-Preview Index -->
     <section class="portfolio-section surface-bg" id="portfolio">
       <div class="wrap">
         <div class="section-header reveal">
           <div>
             <p class="label">Portfolio</p>
-            <h2 class="heading">Selected works</h2>
+            <h2 class="heading">Selected <em>works</em></h2>
           </div>
           <p class="lead">
-            A unified showcase featuring photography from @emp1r9.in and @emp1r9 across weddings, portraits, and events.
+            Bringing together @emp1r9.in and @emp1r9 across weddings, editorial portraiture, and live celebrations.
           </p>
         </div>
 
-        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter portfolio"></div>
+        <div class="portfolio-controls">
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter portfolio"></div>
+          <div class="view-links" role="group" aria-label="Portfolio layout">
+            <button type="button" class="mode-link active" id="mode-gallery" aria-pressed="true">Gallery</button>
+            <button type="button" class="mode-link" id="mode-index" aria-pressed="false">Index</button>
+          </div>
+        </div>
+
         <div class="portfolio-grid" id="portfolio-grid"></div>
+        <div class="portfolio-index is-hidden" id="portfolio-index"></div>
       </div>
     </section>
 
-    <!-- 5. Films & Reels (Calm Charcoal Cinema Band) -->
+    <!-- 5. Films & Reels (Soft Charcoal Cinema Band) -->
     <section class="films-section surface-dark" id="films">
       <div class="wrap">
         <div class="section-header reveal">
           <div>
             <p class="label">Films &amp; Motion</p>
-            <h2 class="heading">Stories in motion</h2>
+            <h2 class="heading">Stories in <em>motion</em></h2>
           </div>
           <p class="lead">
             Wedding films, event highlights, and vertical reels crafted to preserve the sound, rhythm, and emotion of the day.
@@ -179,7 +202,7 @@
 
           <div class="about-copy">
             <p class="label">About</p>
-            <h2 class="heading">Quiet observation,<br />timeless frames.</h2>
+            <h2 class="heading">Quiet observation,<br /><em>timeless</em> frames.</h2>
             <div id="about-paragraphs"></div>
 
             <div class="founder-line">
@@ -193,15 +216,31 @@
       </div>
     </section>
 
-    <!-- 7. Simple Hairline FAQ -->
+    <!-- 7. Roman-Numeral Process -->
+    <section class="process-section surface-bg" id="process">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <div>
+            <p class="label">The Experience</p>
+            <h2 class="heading">How we <em>work</em></h2>
+          </div>
+          <p class="lead">
+            A calm, thoughtful journey from your initial inquiry to the final curated gallery and films.
+          </p>
+        </div>
+        <div class="process-grid reveal" id="process-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. Hairline FAQ -->
     <section class="faq-section surface-bg" id="faq">
       <div class="wrap">
         <div class="faq-grid reveal">
           <div>
             <p class="label">Questions</p>
-            <h2 class="heading">Good to know</h2>
+            <h2 class="heading">Good to <em>know</em></h2>
             <p class="lead">
-              Planning a wedding, pre-wedding, portrait session, or live event? Quick answers to common questions below.
+              Planning a wedding, pre-wedding, portrait session, or live event? Clear answers below.
             </p>
           </div>
           <div class="faq-list" id="faq-list"></div>
@@ -209,13 +248,13 @@
       </div>
     </section>
 
-    <!-- 8. Calm Inquiry Section -->
+    <!-- 9. Inquiry Section -->
     <section class="inquire-section surface-soft" id="inquire">
       <div class="wrap">
         <div class="inquire-grid reveal">
           <div>
             <p class="label">Inquiries</p>
-            <h2 class="heading">Let’s work together</h2>
+            <h2 class="heading">Let’s work <em>together</em></h2>
             <p class="lead" id="booking-note">
               Share your event dates, city, and vision — we respond directly via WhatsApp or email.
             </p>
@@ -333,7 +372,41 @@
     </div>
   </footer>
 
-  <!-- Clean Gallery Lightbox / Carousel / Video Modal -->
+  <!-- Floating Hover Preview Image for Editorial Index Mode -->
+  <div class="hover-preview" id="hover-preview" aria-hidden="true">
+    <img id="hover-preview-img" src="" alt="" />
+  </div>
+
+  <!-- Full-Page Scrolling Editorial Story Reader (#story/<slug>) -->
+  <article class="story-reader" id="story-reader" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Editorial story reader">
+    <div class="sr-bar">
+      <span class="sr-bar-meta" id="sr-bar-meta">Story</span>
+      <button type="button" class="sr-close" id="sr-close" aria-label="Close story">
+        Close
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sr-hero">
+      <p class="label" id="sr-kicker"></p>
+      <h2 class="sr-title" id="sr-title"></h2>
+      <p class="sr-sub" id="sr-sub"></p>
+    </div>
+
+    <div class="sr-flow" id="sr-flow"></div>
+
+    <div class="sr-next-band">
+      <p class="label" style="margin-bottom:0.6rem;">Next Story</p>
+      <button type="button" class="sr-next-btn" id="sr-next-btn">
+        <span class="sr-next-title" id="sr-next-title"></span>
+        <span class="text-link">Read Story</span>
+      </button>
+    </div>
+  </article>
+
+  <!-- Clean Zoom Lightbox / Video Modal -->
   <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Media preview">
     <div class="modal-top">
       <span class="modal-counter" id="modal-counter">01 / 04</span>

@@ -1,12 +1,17 @@
 /**
- * EMP1R9 — Minimal Editorial Portfolio Logic
- * Smooth crossfades, clean lightbox carousel, video embeds, FAQ, and WhatsApp/Email inquiry.
+ * EMP1R9 — Fine-Art Editorial Monograph Logic
+ * Serene opening veil, top reading hairline, asymmetrical story spreads,
+ * shareable full-page Story Reader (#story/<slug>), Gallery / Hover-Preview Index,
+ * subtle scroll parallax, zoom lightbox, films modal, FAQ, and WhatsApp/Email/Copy inquiry.
  */
 (function () {
   'use strict';
 
   const cfg = window.EMP1R9_CONFIG;
   if (!cfg) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   const esc = (s = '') =>
     String(s)
@@ -22,19 +27,42 @@
   };
 
   /* ------------------------------------------------------------------
-     Header & Mobile Drawer
+     Quiet Linen Opening Veil (no counters, fast & serene)
   ------------------------------------------------------------------ */
-  function initHeader() {
+  function initOpeningVeil() {
+    const veil = document.getElementById('opening-veil');
+    if (!veil || prefersReduced) {
+      veil?.classList.add('is-done');
+      document.body.classList.add('is-entered');
+      return;
+    }
+    window.setTimeout(() => {
+      veil.classList.add('is-leaving');
+      document.body.classList.add('is-entered');
+      window.setTimeout(() => veil.classList.add('is-done'), 800);
+    }, 680);
+  }
+
+  /* ------------------------------------------------------------------
+     Header, Reading Progress Hairline & Mobile Drawer
+  ------------------------------------------------------------------ */
+  function initChrome() {
     const header = document.getElementById('site-header');
+    const rail = document.getElementById('scroll-rail-fill');
     const menuBtn = document.getElementById('menu-btn');
     const drawer = document.getElementById('mobile-drawer');
     const drawerIg = document.getElementById('drawer-ig');
 
-    const updateHeader = () => {
-      header?.classList.toggle('scrolled', window.scrollY > 48);
+    const onScroll = () => {
+      const y = window.scrollY;
+      header?.classList.toggle('scrolled', y > 48);
+      if (rail) {
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        rail.style.transform = `scaleX(${Math.min(1, y / docH).toFixed(4)})`;
+      }
     };
-    window.addEventListener('scroll', updateHeader, { passive: true });
-    updateHeader();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     if (drawerIg) {
       drawerIg.innerHTML = cfg.contact.instagram
@@ -53,33 +81,26 @@
       document.body.classList.toggle('modal-open', open);
     };
 
-    menuBtn?.addEventListener('click', () => {
-      setDrawer(!drawer?.classList.contains('open'));
-    });
-
-    drawer?.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => setDrawer(false));
-    });
-
+    menuBtn?.addEventListener('click', () => setDrawer(!drawer?.classList.contains('open')));
+    drawer?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 760 && drawer?.classList.contains('open')) {
-        setDrawer(false);
-      }
+      if (window.innerWidth > 760 && drawer?.classList.contains('open')) setDrawer(false);
     });
   }
 
   /* ------------------------------------------------------------------
-     Serene Full-Bleed Hero Crossfade
+     Serene Full-Bleed Hero
   ------------------------------------------------------------------ */
   function initHero() {
     const media = document.getElementById('hero-media');
     const pager = document.getElementById('hero-pager');
+    const counter = document.getElementById('hero-counter');
     const kicker = document.getElementById('hero-kicker');
     const title = document.getElementById('hero-title');
     const sub = document.getElementById('hero-sub');
 
     if (kicker) kicker.textContent = cfg.hero.kicker;
-    if (title) title.textContent = cfg.hero.title;
+    if (title) title.innerHTML = cfg.hero.titleHtml;
     if (sub) sub.textContent = cfg.hero.subtitle;
 
     const slides = cfg.hero.slides || [];
@@ -106,79 +127,208 @@
     }
     const dots = pager ? Array.from(pager.querySelectorAll('.hero-dot')) : [];
 
-    const show = (next) => {
+    const setSlide = (next) => {
       active = (next + slides.length) % slides.length;
       imgs.forEach((im, i) => im.classList.toggle('active', i === active));
       dots.forEach((d, i) => d.classList.toggle('active', i === active));
+      if (counter) {
+        counter.textContent = `${String(active + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      }
     };
 
-    const startAuto = () => {
+    const restart = () => {
       window.clearInterval(timer);
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      timer = window.setInterval(() => show(active + 1), 6500);
+      if (prefersReduced) return;
+      timer = window.setInterval(() => {
+        if (!document.body.classList.contains('modal-open')) setSlide(active + 1);
+      }, 6800);
     };
 
-    dots.forEach((dot) => {
-      dot.addEventListener('click', () => {
-        show(Number(dot.dataset.dot));
-        startAuto();
-      });
-    });
+    dots.forEach((d) =>
+      d.addEventListener('click', () => {
+        setSlide(Number(d.dataset.dot));
+        restart();
+      })
+    );
 
-    if (slides.length > 1) startAuto();
+    if (slides.length > 1) restart();
   }
 
   /* ------------------------------------------------------------------
-     Intro Statement & Featured Stories
+     Intro Statement & Editorial Triad
   ------------------------------------------------------------------ */
   function initIntro() {
     const q = document.getElementById('intro-quote');
     const n = document.getElementById('intro-note');
-    if (q) q.textContent = cfg.intro.quote;
+    const p = document.getElementById('pillars-row');
+    if (q) q.innerHTML = cfg.intro.quoteHtml;
     if (n) n.textContent = cfg.intro.note;
-  }
-
-  function initStories() {
-    const grid = document.getElementById('stories-grid');
-    if (!grid) return;
-
-    grid.innerHTML = cfg.stories
-      .map(
-        (s, idx) => `
-      <button type="button" class="story-card reveal" data-story="${idx}" aria-label="Open ${esc(s.title)} gallery">
-        <div class="story-media">
-          <img src="${esc(s.coverSrc)}" alt="${esc(s.title)}" loading="lazy" />
-        </div>
-        <div class="story-meta">
-          <span>${esc(s.category)}</span>
-          <span>${s.slides.length} Frames</span>
-        </div>
-        <h3 class="story-title">${esc(s.title)}</h3>
-        <p class="story-desc">${esc(s.description)}</p>
-        <span class="text-link">View Series</span>
-      </button>`
-      )
-      .join('');
-
-    grid.querySelectorAll('[data-story]').forEach((card) => {
-      card.addEventListener('click', () => {
-        const story = cfg.stories[Number(card.dataset.story)];
-        if (!story) return;
-        openModal(
-          story.slides.map((sl) => ({ src: sl.src, title: sl.title, caption: sl.caption })),
-          0
-        );
-      });
-    });
+    if (p) {
+      p.innerHTML = cfg.intro.pillars
+        .map(
+          (pl) => `
+        <div>
+          <div class="pillar-roman">${esc(pl.roman)}</div>
+          <h3 class="pillar-title">${esc(pl.title)}</h3>
+          <p class="pillar-desc">${esc(pl.desc)}</p>
+        </div>`
+        )
+        .join('');
+    }
   }
 
   /* ------------------------------------------------------------------
-     Portfolio Filters & Clean Gallery Grid
+     Asymmetrical Editorial Stories + Full-Page Story Reader
+  ------------------------------------------------------------------ */
+  function renderStoryCard(s, idx, variant, offset) {
+    const ratio = variant === 'wide' ? 'ratio-wide' : 'ratio-tall';
+    const frameCount = s.blocks.reduce((acc, b) => {
+      if (b.type === 'pair') return acc + b.items.length;
+      if (b.type === 'full' || b.type === 'wide') return acc + 1;
+      return acc;
+    }, 0);
+    return `
+      <button type="button" class="story-card reveal ${offset ? 'is-offset' : ''}" data-open-story="${idx}" aria-label="Read ${esc(s.title)} story">
+        <div class="story-media ${ratio}">
+          <img src="${esc(s.coverSrc)}" alt="${esc(s.title)}" loading="lazy" />
+        </div>
+        <div class="story-meta">
+          <span>${esc(s.category)} · ${esc(s.location)}</span>
+          <span>${frameCount} Frames</span>
+        </div>
+        <h3 class="story-title">${esc(s.title)}</h3>
+        <p class="story-desc">${esc(s.description)}</p>
+        <span class="text-link">Read Story</span>
+      </button>`;
+  }
+
+  function initStories() {
+    const wrap = document.getElementById('editorial-stories');
+    if (!wrap) return;
+
+    const list = cfg.stories || [];
+    const rows = [];
+    for (let i = 0; i < list.length; i += 2) {
+      const reversed = (i / 2) % 2 === 1;
+      const a = list[i];
+      const b = list[i + 1];
+      if (b) {
+        rows.push(`
+          <div class="ed-row ${reversed ? 'is-reversed' : ''}">
+            ${renderStoryCard(a, i, reversed ? 'tall' : 'wide', reversed)}
+            ${renderStoryCard(b, i + 1, reversed ? 'wide' : 'tall', !reversed)}
+          </div>`);
+      } else {
+        rows.push(`<div class="ed-row">${renderStoryCard(a, i, 'wide', false)}</div>`);
+      }
+    }
+    wrap.innerHTML = rows.join('');
+
+    wrap.querySelectorAll('[data-open-story]').forEach((btn) => {
+      btn.addEventListener('click', () => openStoryReader(Number(btn.dataset.openStory), true));
+    });
+  }
+
+  const reader = document.getElementById('story-reader');
+  const srMeta = document.getElementById('sr-bar-meta');
+  const srKicker = document.getElementById('sr-kicker');
+  const srTitle = document.getElementById('sr-title');
+  const srSub = document.getElementById('sr-sub');
+  const srFlow = document.getElementById('sr-flow');
+  const srClose = document.getElementById('sr-close');
+  const srNextBtn = document.getElementById('sr-next-btn');
+  const srNextTitle = document.getElementById('sr-next-title');
+
+  let currentStoryIdx = 0;
+
+  function openStoryReader(index, pushHash = false) {
+    const list = cfg.stories || [];
+    const st = list[index];
+    if (!st || !reader) return;
+
+    currentStoryIdx = index;
+    srMeta.textContent = `${st.category} · ${st.location}`;
+    srKicker.textContent = `${st.category} · ${st.location}`;
+    srTitle.textContent = st.title;
+    srSub.textContent = st.description;
+
+    // Collect all image slides in this story so clicking any photo zooms into the lightbox!
+    const storyPhotos = [];
+    srFlow.innerHTML = st.blocks
+      .map((block) => {
+        if (block.type === 'quote') {
+          return `<blockquote class="sr-quote">${esc(block.text)}</blockquote>`;
+        }
+        if (block.type === 'pair') {
+          const imgsHtml = block.items
+            .map((it) => {
+              const pIdx = storyPhotos.length;
+              storyPhotos.push({ src: it.src, title: st.title, caption: it.caption || '' });
+              return `<figure style="margin:0;"><img src="${esc(it.src)}" alt="${esc(it.caption || st.title)}" data-sr-zoom="${pIdx}" loading="lazy" />${it.caption ? `<figcaption class="sr-caption">${esc(it.caption)}</figcaption>` : ''}</figure>`;
+            })
+            .join('');
+          return `<div class="sr-block-pair">${imgsHtml}</div>`;
+        }
+        const pIdx = storyPhotos.length;
+        storyPhotos.push({ src: block.src, title: st.title, caption: block.caption || '' });
+        const cls = block.type === 'wide' ? 'sr-block-wide' : 'sr-block-full';
+        return `<figure class="${cls}" style="margin-inline:auto;margin-block:0;"><img src="${esc(block.src)}" alt="${esc(block.caption || st.title)}" data-sr-zoom="${pIdx}" loading="lazy" />${block.caption ? `<figcaption class="sr-caption">${esc(block.caption)}</figcaption>` : ''}</figure>`;
+      })
+      .join('');
+
+    srFlow.querySelectorAll('[data-sr-zoom]').forEach((img) => {
+      img.addEventListener('click', () => openModal(storyPhotos, Number(img.dataset.srZoom)));
+    });
+
+    const nextIdx = (index + 1) % list.length;
+    srNextTitle.textContent = list[nextIdx].title;
+    srNextBtn.onclick = () => openStoryReader(nextIdx, true);
+
+    reader.scrollTop = 0;
+    reader.classList.add('open');
+    reader.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    srClose?.focus();
+
+    if (pushHash) {
+      history.replaceState(null, '', `#story/${st.slug}`);
+    }
+  }
+
+  function closeStoryReader() {
+    if (!reader?.classList.contains('open')) return;
+    reader.classList.remove('open');
+    reader.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (window.location.hash.startsWith('#story/')) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }
+
+  srClose?.addEventListener('click', closeStoryReader);
+
+  // Open direct shareable story URL on load (#story/their-story)
+  function checkInitialHash() {
+    const hash = window.location.hash;
+    if (hash.startsWith('#story/')) {
+      const slug = hash.replace('#story/', '').trim();
+      const idx = (cfg.stories || []).findIndex((s) => s.slug === slug);
+      if (idx !== -1) openStoryReader(idx, false);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Selected Works — Asymmetrical Gallery + Hover-Preview Index
   ------------------------------------------------------------------ */
   function initPortfolio() {
     const bar = document.getElementById('filter-bar');
     const grid = document.getElementById('portfolio-grid');
-    if (!grid) return;
+    const indexEl = document.getElementById('portfolio-index');
+    const btnGallery = document.getElementById('mode-gallery');
+    const btnIndex = document.getElementById('mode-index');
+    const preview = document.getElementById('hover-preview');
+    const previewImg = document.getElementById('hover-preview-img');
+    if (!grid || !indexEl) return;
 
     const tabs = [
       ['all', 'All'],
@@ -196,6 +346,9 @@
         .join('');
     }
 
+    const modalList = cfg.portfolio.map((p) => ({ src: p.src, title: p.title, caption: p.caption }));
+
+    // Gallery markup
     grid.innerHTML = cfg.portfolio
       .map(
         (item, idx) => `
@@ -211,15 +364,70 @@
       )
       .join('');
 
-    grid.querySelectorAll('[data-idx]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        openModal(
-          cfg.portfolio.map((p) => ({ src: p.src, title: p.title, caption: p.caption })),
-          Number(btn.dataset.idx)
-        );
-      });
-    });
+    // Editorial Index markup
+    indexEl.innerHTML = cfg.portfolio
+      .map(
+        (item, idx) => `
+      <button type="button" class="idx-row" data-cat="${esc(item.category)}" data-idx="${idx}" data-preview="${esc(item.src)}">
+        <span class="idx-num">${String(idx + 1).padStart(2, '0')}</span>
+        <span class="idx-title">${esc(item.title)}</span>
+        <span class="idx-cat">${esc(item.categoryLabel)}</span>
+        <span class="idx-arrow" aria-hidden="true">→</span>
+      </button>`
+      )
+      .join('');
 
+    grid.querySelectorAll('[data-idx]').forEach((b) =>
+      b.addEventListener('click', () => openModal(modalList, Number(b.dataset.idx)))
+    );
+    indexEl.querySelectorAll('[data-idx]').forEach((b) =>
+      b.addEventListener('click', () => openModal(modalList, Number(b.dataset.idx)))
+    );
+
+    // Smooth floating preview image on desktop hover over Index rows
+    if (finePointer && preview && previewImg) {
+      let px = 0;
+      let py = 0;
+      let tx = 0;
+      let ty = 0;
+      let rafId = null;
+
+      const animatePreview = () => {
+        px += (tx - px) * 0.16;
+        py += (ty - py) * 0.16;
+        preview.style.left = `${px}px`;
+        preview.style.top = `${py}px`;
+        if (preview.classList.contains('show')) {
+          rafId = requestAnimationFrame(animatePreview);
+        } else {
+          rafId = null;
+        }
+      };
+
+      indexEl.addEventListener('pointermove', (e) => {
+        tx = e.clientX + 18;
+        ty = e.clientY;
+        if (!rafId && preview.classList.contains('show')) {
+          px = tx;
+          py = ty;
+          rafId = requestAnimationFrame(animatePreview);
+        }
+      });
+
+      indexEl.querySelectorAll('.idx-row').forEach((row) => {
+        row.addEventListener('pointerenter', () => {
+          previewImg.src = row.dataset.preview;
+          preview.classList.add('show');
+          if (!rafId) rafId = requestAnimationFrame(animatePreview);
+        });
+      });
+
+      indexEl.addEventListener('pointerleave', () => {
+        preview.classList.remove('show');
+      });
+    }
+
+    // Category filter applies to both Gallery & Index simultaneously
     bar?.querySelectorAll('.filter-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         const f = tab.dataset.filter;
@@ -228,12 +436,25 @@
           t.classList.toggle('active', active);
           t.setAttribute('aria-selected', String(active));
         });
-        grid.querySelectorAll('.port-card').forEach((card) => {
-          const show = f === 'all' || card.dataset.cat === f;
-          card.classList.toggle('is-hidden', !show);
+        [...grid.querySelectorAll('.port-card'), ...indexEl.querySelectorAll('.idx-row')].forEach((el) => {
+          el.classList.toggle('is-hidden', f !== 'all' && el.dataset.cat !== f);
         });
       });
     });
+
+    // View mode toggle (Gallery <-> Index)
+    const setMode = (mode) => {
+      const isIdx = mode === 'index';
+      grid.style.display = isIdx ? 'none' : 'grid';
+      indexEl.classList.toggle('is-hidden', !isIdx);
+      btnGallery?.classList.toggle('active', !isIdx);
+      btnIndex?.classList.toggle('active', isIdx);
+      btnGallery?.setAttribute('aria-pressed', String(!isIdx));
+      btnIndex?.setAttribute('aria-pressed', String(isIdx));
+      preview?.classList.remove('show');
+    };
+    btnGallery?.addEventListener('click', () => setMode('gallery'));
+    btnIndex?.addEventListener('click', () => setMode('index'));
   }
 
   /* ------------------------------------------------------------------
@@ -282,13 +503,12 @@
         </button>`
         )
         .join('');
-
-      sec.querySelectorAll('[data-sec]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const f = cfg.films.secondary[Number(btn.dataset.sec)];
+      sec.querySelectorAll('[data-sec]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const f = cfg.films.secondary[Number(b.dataset.sec)];
           openModal([{ mode: 'video', title: f.title, caption: f.caption, posterSrc: f.posterSrc, videoSrc: f.videoSrc }], 0);
-        });
-      });
+        })
+      );
     }
 
     if (reels) {
@@ -307,30 +527,20 @@
         </button>`
         )
         .join('');
-
-      reels.querySelectorAll('[data-reel]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const r = cfg.reels[Number(btn.dataset.reel)];
+      reels.querySelectorAll('[data-reel]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const r = cfg.reels[Number(b.dataset.reel)];
           openModal(
-            [
-              {
-                mode: 'video',
-                title: r.title,
-                caption: `${r.tag} reel.`,
-                posterSrc: r.posterSrc,
-                videoSrc: r.videoSrc,
-                instagramUrl: r.instagramUrl
-              }
-            ],
+            [{ mode: 'video', title: r.title, caption: `${r.tag} reel.`, posterSrc: r.posterSrc, videoSrc: r.videoSrc, instagramUrl: r.instagramUrl }],
             0
           );
-        });
-      });
+        })
+      );
     }
   }
 
   /* ------------------------------------------------------------------
-     About, FAQ & Inquiry Form
+     About, Roman-Numeral Process & FAQ
   ------------------------------------------------------------------ */
   function initAboutAndFaq() {
     const photo = document.getElementById('about-photo');
@@ -338,6 +548,7 @@
     const fName = document.getElementById('founder-name');
     const fRole = document.getElementById('founder-role');
     const aboutIg = document.getElementById('about-ig');
+    const procGrid = document.getElementById('process-grid');
     const faqList = document.getElementById('faq-list');
 
     if (photo) photo.src = cfg.about.portraitSrc;
@@ -346,13 +557,21 @@
     if (paras) paras.innerHTML = cfg.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('');
     if (aboutIg) {
       aboutIg.innerHTML = cfg.contact.instagram
+        .map((ig) => `<a class="text-link" href="${safeHref(ig.url)}" target="_blank" rel="noopener noreferrer">${esc(ig.handle)}</a>`)
+        .join('');
+    }
+    if (procGrid) {
+      procGrid.innerHTML = cfg.process
         .map(
-          (ig) =>
-            `<a class="text-link" href="${safeHref(ig.url)}" target="_blank" rel="noopener noreferrer">${esc(ig.handle)}</a>`
+          (p) => `
+        <div>
+          <div class="proc-num">${esc(p.roman)}</div>
+          <h3 class="proc-title">${esc(p.title)}</h3>
+          <p class="proc-desc">${esc(p.desc)}</p>
+        </div>`
         )
         .join('');
     }
-
     if (faqList) {
       faqList.innerHTML = cfg.faqs
         .map(
@@ -368,7 +587,6 @@
         </div>`
         )
         .join('');
-
       faqList.querySelectorAll('.faq-q').forEach((btn) => {
         btn.addEventListener('click', () => {
           const item = btn.closest('.faq-item');
@@ -386,6 +604,9 @@
     }
   }
 
+  /* ------------------------------------------------------------------
+     Inquiry Form (WhatsApp + Prefilled Email + Copy Brief)
+  ------------------------------------------------------------------ */
   function initInquiry() {
     const phoneEl = document.getElementById('contact-phone');
     const emailEl = document.getElementById('contact-email');
@@ -406,10 +627,7 @@
     }
     if (footerIg) {
       footerIg.innerHTML = cfg.contact.instagram
-        .map(
-          (ig) =>
-            `<a href="${safeHref(ig.url)}" target="_blank" rel="noopener noreferrer">${esc(ig.handle)} — ${esc(ig.label)}</a>`
-        )
+        .map((ig) => `<a href="${safeHref(ig.url)}" target="_blank" rel="noopener noreferrer">${esc(ig.handle)} — ${esc(ig.label)}</a>`)
         .join('');
     }
 
@@ -418,7 +636,6 @@
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
       let valid = true;
-
       const setErr = (id, msg) => {
         const el = document.getElementById(id);
         if (el) el.textContent = msg;
@@ -479,7 +696,7 @@
   }
 
   /* ------------------------------------------------------------------
-     Lightbox / Carousel / Video Modal
+     Clean Zoom Lightbox & Video Modal
   ------------------------------------------------------------------ */
   const modal = document.getElementById('lightbox-modal');
   const mMedia = document.getElementById('modal-media');
@@ -534,19 +751,11 @@
 
     if (mDots) {
       mDots.innerHTML = multi
-        ? items
-            .map(
-              (_, i) =>
-                `<button type="button" class="modal-dot ${i === idx ? 'active' : ''}" data-md="${i}" aria-label="Slide ${i + 1}"></button>`
-            )
-            .join('')
+        ? items.map((_, i) => `<button type="button" class="modal-dot ${i === idx ? 'active' : ''}" data-md="${i}" aria-label="Slide ${i + 1}"></button>`).join('')
         : '';
-      mDots.querySelectorAll('[data-md]').forEach((d) => {
-        d.addEventListener('click', () => {
-          idx = Number(d.dataset.md);
-          renderModal();
-        });
-      });
+      mDots.querySelectorAll('[data-md]').forEach((d) =>
+        d.addEventListener('click', () => { idx = Number(d.dataset.md); renderModal(); })
+      );
     }
   }
 
@@ -564,7 +773,9 @@
   function closeModal() {
     modal?.classList.remove('open');
     modal?.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('modal-open');
+    if (!reader?.classList.contains('open')) {
+      document.body.classList.remove('modal-open');
+    }
     if (mMedia) mMedia.innerHTML = '';
     lastFocus?.focus?.();
   }
@@ -577,22 +788,25 @@
   modal?.addEventListener('touchend', (e) => {
     if (items.length <= 1) return;
     const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 48) {
-      idx = (idx + (dx < 0 ? 1 : -1) + items.length) % items.length;
-      renderModal();
-    }
+    if (Math.abs(dx) > 48) { idx = (idx + (dx < 0 ? 1 : -1) + items.length) % items.length; renderModal(); }
   }, { passive: true });
+
   document.addEventListener('keydown', (e) => {
-    if (!modal?.classList.contains('open')) return;
-    if (e.key === 'Escape') closeModal();
-    if (e.key === 'ArrowRight' && items.length > 1) { idx = (idx + 1) % items.length; renderModal(); }
-    if (e.key === 'ArrowLeft' && items.length > 1) { idx = (idx - 1 + items.length) % items.length; renderModal(); }
+    if (modal?.classList.contains('open')) {
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowRight' && items.length > 1) { idx = (idx + 1) % items.length; renderModal(); }
+      if (e.key === 'ArrowLeft' && items.length > 1) { idx = (idx - 1 + items.length) % items.length; renderModal(); }
+      return;
+    }
+    if (reader?.classList.contains('open') && e.key === 'Escape') {
+      closeStoryReader();
+    }
   });
 
-  /* Subtle Scroll Reveal */
+  /* Subtle Scroll Reveals */
   function initReveals() {
     const els = document.querySelectorAll('.reveal');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    if (prefersReduced || !('IntersectionObserver' in window)) {
       els.forEach((e) => e.classList.add('is-in'));
       return;
     }
@@ -605,12 +819,13 @@
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     els.forEach((e) => io.observe(e));
   }
 
-  initHeader();
+  initOpeningVeil();
+  initChrome();
   initHero();
   initIntro();
   initStories();
@@ -619,4 +834,5 @@
   initAboutAndFaq();
   initInquiry();
   initReveals();
+  checkInitialHash();
 })();
