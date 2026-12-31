@@ -3,536 +3,358 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EMP1R9 — Photography, Stories &amp; Cinema | India</title>
+  <title>EMP1R9 — Photography &amp; Films | India &amp; Worldwide</title>
   <meta
     name="description"
-    content="EMP1R9 by Dhaval Mayavanshi — honest, raw &amp; timeless wedding photography, editorial portraits, live concerts, and cinematic films across India and worldwide."
+    content="EMP1R9 by Dhaval Mayavanshi — honest, timeless wedding photography, pre-weddings, editorial portraits, events, and films across India and destinations worldwide."
   />
-  <meta property="og:title" content="EMP1R9 — Photography, Stories &amp; Cinema" />
+  <meta property="og:title" content="EMP1R9 — Photography &amp; Films" />
   <meta
     property="og:description"
-    content="Interactive 3D contact-sleeve archive, screening room, and call sheet for @emp1r9.in and @emp1r9."
+    content="Weddings, pre-weddings, portraits, events, and films from @emp1r9.in and @emp1r9."
   />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#EDEBE5" />
+  <meta name="theme-color" content="#FAF9F6" />
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
 
-  <!-- Editorial Poster Typography: Anton + Instrument Serif + Space Grotesk + IBM Plex Mono -->
+  <!-- Refined Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Cinematic Darkroom Shutter Preloader (plays once per load/refresh, ~1.2s) -->
-  <div class="shutter-loader" id="shutter-loader" aria-hidden="true">
-    <div class="shutter-blade top"></div>
-    <div class="shutter-blade bottom"></div>
-    <div class="shutter-core">
-      <svg class="shutter-mark" width="58" height="58" viewBox="0 0 120 120" fill="none">
-        <rect x="14" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
-        <rect x="34" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
-        <rect x="54" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
-        <rect x="74" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
-        <rect x="94" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
-        <rect x="14" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
-        <rect x="34" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
-        <rect x="54" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
-        <rect x="74" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
-        <rect x="94" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.32"/>
-        <path d="M14 27H40V36.5H24V55H37V64.5H24V83.5H40V93H14Z" fill="#F2EFE9"/>
-        <path d="M46 37L55.5 27H64V93H53.5V40.5L46 46.5Z" fill="#F2EFE9"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M89.5 27C100.5 27 106 34.5 106 46.5V72C106 85.5 98 93.5 84.5 93.5H73V83.5H84C91.8 83.5 95.5 79.2 95.5 71V60.2C92.5 63.4 88.2 65.2 83 65.2C73.8 65.2 69.5 58 69.5 46.2C69.5 34.2 76.2 27 89.5 27ZM87.8 36.8C82.4 36.8 79.8 40 79.8 46.2C79.8 52.4 82.4 55.6 87.8 55.6C93.2 55.6 95.8 52.4 95.8 46.2C95.8 40 93.2 36.8 87.8 36.8Z" fill="#F2EFE9"/>
-        <circle cx="87.8" cy="46.2" r="4.6" fill="#D63A1F"/>
-      </svg>
-      <div class="shutter-readout">
-        <span class="shutter-kicker">LOADING ROLL</span>
-        <span class="shutter-count" id="shutter-count">00</span>
-      </div>
-      <div class="shutter-bar"><span id="shutter-bar-fill"></span></div>
-    </div>
-  </div>
-
-  <!-- Subtle Analog 35mm Grain Layer -->
-  <div class="film-grain" aria-hidden="true"></div>
-
-  <!-- Custom Viewfinder Reticle Cursor (Desktop fine pointers only) -->
-  <div class="cursor-reticle" id="cursor-reticle" aria-hidden="true">
-    <div class="cursor-ring"></div>
-    <div class="cursor-dot"></div>
-    <span class="cursor-label" id="cursor-label">OPEN</span>
-  </div>
-
-  <!-- Minimal Architectural Top Bar -->
+  <!-- Minimal Sticky Header -->
   <header class="site-header" id="site-header">
-    <div class="header-row">
-      <a href="#shelf" class="brand-link" aria-label="EMP1R9 Home">
-        <svg class="brand-mark-svg" width="28" height="28" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-          <rect x="14" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
-          <rect x="34" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
-          <rect x="54" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
-          <rect x="74" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
-          <rect x="94" y="11" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
-          <rect x="14" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
-          <rect x="34" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
-          <rect x="54" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
-          <rect x="74" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
-          <rect x="94" y="104" width="11" height="5" rx="0.8" fill="currentColor" opacity="0.34"/>
-          <path d="M14 27H40V36.5H24V55H37V64.5H24V83.5H40V93H14Z" fill="currentColor"/>
-          <path d="M46 37L55.5 27H64V93H53.5V40.5L46 46.5Z" fill="currentColor"/>
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M89.5 27C100.5 27 106 34.5 106 46.5V72C106 85.5 98 93.5 84.5 93.5H73V83.5H84C91.8 83.5 95.5 79.2 95.5 71V60.2C92.5 63.4 88.2 65.2 83 65.2C73.8 65.2 69.5 58 69.5 46.2C69.5 34.2 76.2 27 89.5 27ZM87.8 36.8C82.4 36.8 79.8 40 79.8 46.2C79.8 52.4 82.4 55.6 87.8 55.6C93.2 55.6 95.8 52.4 95.8 46.2C95.8 40 93.2 36.8 87.8 36.8Z" fill="currentColor"/>
-          <circle cx="87.8" cy="46.2" r="4.6" fill="var(--accent)"/>
-        </svg>
-        <span class="brand-word">EMP1R9<span class="brand-dot" aria-hidden="true"></span></span>
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="EMP1R9 Home">
+        <span class="brand-word">EMP1R9</span>
       </a>
 
-      <nav class="nav-pill" id="nav-pill" aria-label="Primary navigation">
-        <span class="nav-pill-slider" id="nav-pill-slider" aria-hidden="true"></span>
+      <nav class="nav" aria-label="Primary navigation">
         <a href="#stories">Stories</a>
-        <a href="#archive">Sheet</a>
-        <a href="#films">Cinema</a>
-        <a href="#about">Monograph</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#films">Films</a>
+        <a href="#about">About</a>
+        <a href="#inquire">Inquire</a>
       </nav>
 
-      <div class="header-actions">
-        <span class="ist-clock" id="ist-clock" title="India Standard Time">IST --:--</span>
-        <button
-          type="button"
-          class="mode-btn"
-          id="safelight-toggle"
-          aria-pressed="false"
-          aria-label="Toggle Darkroom Safelight mode"
-        >
-          <span class="mode-btn-dot" aria-hidden="true"></span>
-          <span id="safelight-label">Safelight</span>
-        </button>
-        <a href="#inquire" class="btn-ink header-book">Book 2027 ↗</a>
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="mobile-drawer"
-        >
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+      <button
+        type="button"
+        class="menu-btn"
+        id="menu-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
 
-  <!-- Full-Screen Mobile Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
-      <a href="#stories">Stories <span>01</span></a>
-      <a href="#archive">Contact Sheet <span>02</span></a>
-      <a href="#films">Screening Room <span>03</span></a>
-      <a href="#about">Monograph <span>04</span></a>
-      <a href="#inquire">Call Sheet <span>05</span></a>
+  <!-- Minimal Mobile Drawer -->
+  <div class="drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="drawer-links" aria-label="Mobile navigation">
+      <a href="#stories">Stories</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#films">Films &amp; Reels</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#inquire">Inquire</a>
     </nav>
-    <div class="mobile-drawer-foot">
-      <div class="mono-lbl">Dhaval Mayavanshi · India &amp; Worldwide</div>
-      <div class="mono-lbl" id="drawer-handles"></div>
+    <div class="drawer-meta">
+      <div>India &amp; Worldwide Destinations</div>
+      <div id="drawer-ig"></div>
     </div>
   </div>
 
-  <main>
-    <!-- 1. HERO — Full-Bleed Editorial Cinema Stage + Film-Strip Selector -->
-    <section class="hero-cinema" id="shelf" aria-label="EMP1R9 featured showcase">
-      <div class="hero-slides" id="hero-slides" aria-hidden="true"></div>
-      <div class="hero-vignette" aria-hidden="true"></div>
-      <div class="hero-frame-ticks" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
+  <main id="top">
+    <!-- 1. Serene Full-Bleed Hero -->
+    <section class="hero" aria-label="Featured photography">
+      <div class="hero-media" id="hero-media" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <p class="hero-kicker" id="hero-kicker">Weddings · Stories · Films</p>
+          <h1 class="hero-title" id="hero-title">Honest, raw &amp; timeless stories.</h1>
+          <p class="hero-sub" id="hero-sub">
+            By Dhaval Mayavanshi — capturing candid weddings, portraits, celebrations, and films from India for destinations worldwide.
+          </p>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn btn-light">View Portfolio</a>
+            <a href="#inquire" class="text-link">Check Availability</a>
+          </div>
+        </div>
+
+        <div class="hero-pager" id="hero-pager" aria-label="Hero slides"></div>
       </div>
+    </section>
 
-      <div class="hero-ui wrap">
-        <div class="hero-bottom-grid">
-          <div class="hero-copy-col">
-            <div class="hero-meta-row mono-lbl">
-              <span class="hero-rec-dot" aria-hidden="true"></span>
-              <span id="hero-index-label">01 / 06</span>
-              <span aria-hidden="true">·</span>
-              <span id="hero-stock-label">THEIR STORY · PORTRA 400</span>
-            </div>
-
-            <div class="hero-title-mask">
-              <h1 class="hero-display-title" id="hero-title">
-                <span class="hero-line">Udaipur Dusk Arches.</span>
-              </h1>
-            </div>
-
-            <p class="hero-sub">
-              Honest, raw &amp; timeless wedding photography, editorial portraits, live events, and cinema by <strong>Dhaval Mayavanshi</strong> — India &amp; worldwide.
-            </p>
-
-            <div class="hero-cta-row">
-              <a href="#inquire" class="btn-accent">Book 2027 ↗</a>
-              <a href="#archive" class="btn-hero-ghost">Explore Sheet ↓</a>
-              <button type="button" class="hero-inspect-link mono-lbl" id="hero-inspect-btn" data-cursor="VIEW">
-                Inspect Frame ↗
-              </button>
-            </div>
-          </div>
-
-          <div class="hero-strip-col">
-            <div class="hero-strip-head mono-lbl">
-              <span>Select Frame</span>
-              <div class="hero-strip-arrows">
-                <button type="button" class="hero-arrow-btn" id="hero-prev" aria-label="Previous hero frame">←</button>
-                <button type="button" class="hero-arrow-btn" id="hero-next" aria-label="Next hero frame">→</button>
-              </div>
-            </div>
-            <div class="hero-thumb-strip" id="hero-thumb-strip" role="tablist" aria-label="Featured frames"></div>
-          </div>
+    <!-- 2. Quiet Editorial Intro -->
+    <section class="intro-section surface-bg">
+      <div class="wrap">
+        <div class="intro-inner reveal">
+          <p class="label">The Studio</p>
+          <p class="intro-quote" id="intro-quote"></p>
+          <p class="intro-note" id="intro-note"></p>
         </div>
       </div>
     </section>
 
-    <!-- Kinetic Editorial Marquee Tape -->
-    <div class="marquee-rail" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-item">Honest <span class="marquee-slash">/</span> Raw <span class="marquee-slash">/</span> Timeless <span class="marquee-slash">/</span> Weddings <span class="marquee-slash">/</span> Portraits <span class="marquee-slash">/</span> Scenes <span class="marquee-slash">/</span> Cinema <span class="marquee-slash">/</span> @EMP1R9.IN <span class="marquee-slash">/</span> @EMP1R9 <span class="marquee-slash">/</span></div>
-        <div class="marquee-item">Honest <span class="marquee-slash">/</span> Raw <span class="marquee-slash">/</span> Timeless <span class="marquee-slash">/</span> Weddings <span class="marquee-slash">/</span> Portraits <span class="marquee-slash">/</span> Scenes <span class="marquee-slash">/</span> Cinema <span class="marquee-slash">/</span> @EMP1R9.IN <span class="marquee-slash">/</span> @EMP1R9 <span class="marquee-slash">/</span></div>
-        <div class="marquee-item">Honest <span class="marquee-slash">/</span> Raw <span class="marquee-slash">/</span> Timeless <span class="marquee-slash">/</span> Weddings <span class="marquee-slash">/</span> Portraits <span class="marquee-slash">/</span> Scenes <span class="marquee-slash">/</span> Cinema <span class="marquee-slash">/</span> @EMP1R9.IN <span class="marquee-slash">/</span> @EMP1R9 <span class="marquee-slash">/</span></div>
-        <div class="marquee-item">Honest <span class="marquee-slash">/</span> Raw <span class="marquee-slash">/</span> Timeless <span class="marquee-slash">/</span> Weddings <span class="marquee-slash">/</span> Portraits <span class="marquee-slash">/</span> Scenes <span class="marquee-slash">/</span> Cinema <span class="marquee-slash">/</span> @EMP1R9.IN <span class="marquee-slash">/</span> @EMP1R9 <span class="marquee-slash">/</span></div>
-      </div>
-    </div>
-
-    <!-- 2. SCROLL-ILLUMINATED MANIFESTO (Words light up ash → bone on scroll) -->
-    <section class="manifesto-band surface-void" id="manifesto" aria-label="Studio manifesto">
+    <!-- 3. Featured Stories (Clean 2x2 Grid) -->
+    <section class="stories-section surface-soft" id="stories">
       <div class="wrap">
-        <div class="manifesto-topbar mono-lbl">
-          <span>[ 01 ] Manifesto</span>
-          <span>@emp1r9.in · @emp1r9</span>
-          <span>India → Worldwide</span>
-        </div>
-
-        <p class="manifesto-statement" id="manifesto-statement"></p>
-
-        <div class="manifesto-foot">
-          <p class="manifesto-note" id="manifesto-note"></p>
-          <div class="manifesto-stats">
-            <div>
-              <div class="m-stat-val">02</div>
-              <div class="m-stat-lbl">IG Worlds</div>
-            </div>
-            <div>
-              <div class="m-stat-val">35mm</div>
-              <div class="m-stat-lbl">Cinema Ethos</div>
-            </div>
-            <div>
-              <div class="m-stat-val">26–27</div>
-              <div class="m-stat-lbl">Booking Open</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. FEATURED STORIES — 4 Alternating Magazine Spreads (Hover to Fan Prints) -->
-    <section class="stories-band surface-paper" id="stories">
-      <div class="wrap">
-        <div class="sec-head reveal-in">
+        <div class="section-header reveal">
           <div>
-            <div class="sec-index">[ 02 ] Four Worlds</div>
-            <h2 class="sec-title">Featured Stories</h2>
+            <p class="label">Featured Stories</p>
+            <h2 class="heading">Curated series</h2>
           </div>
-          <p class="sec-lead">
-            Multi-slide narratives drawn from @emp1r9.in and @emp1r9. Hover any print stack to fan the roll — click to open the full darkroom carousel.
+          <p class="lead">
+            Multi-frame visual stories bringing together weddings, portraits, travel scenes, and candid moments. Select any series to browse.
           </p>
         </div>
 
-        <div class="chapters-list" id="chapters-list"></div>
+        <div class="stories-grid" id="stories-grid"></div>
       </div>
     </section>
 
-    <!-- 4. PORTFOLIO ARCHIVE — 35mm Contact Sheet / Open Spread + Wax-Pencil Shortlist -->
-    <section class="archive-band surface-paper" id="archive">
+    <!-- 4. Portfolio Archive (Simple Filter + Airy Grid) -->
+    <section class="portfolio-section surface-bg" id="portfolio">
       <div class="wrap">
-        <div class="sec-head reveal-in">
+        <div class="section-header reveal">
           <div>
-            <div class="sec-index">[ 03 ] Proof Archive</div>
-            <h2 class="sec-title">Contact Sheet</h2>
+            <p class="label">Portfolio</p>
+            <h2 class="heading">Selected works</h2>
           </div>
-          <p class="sec-lead">
-            Switch between the sprocketed 35mm proof sheet and open editorial spread. Tap <strong>Mark</strong> on any frame to build a shortlist and attach it straight to your booking call sheet.
+          <p class="lead">
+            A unified showcase featuring photography from @emp1r9.in and @emp1r9 across weddings, portraits, and events.
           </p>
         </div>
 
-        <div class="archive-controls">
-          <div class="filter-rail" id="archive-filters" role="tablist" aria-label="Filter archive"></div>
-
-          <div class="view-switch" role="group" aria-label="Switch archive layout">
-            <button type="button" class="view-btn active" id="view-sheet" data-view="sheet" aria-pressed="true">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <rect x="1" y="1" width="5.5" height="5.5"/><rect x="9.5" y="1" width="5.5" height="5.5"/>
-                <rect x="1" y="9.5" width="5.5" height="5.5"/><rect x="9.5" y="9.5" width="5.5" height="5.5"/>
-              </svg>
-              Sheet
-            </button>
-            <button type="button" class="view-btn" id="view-spread" data-view="spread" aria-pressed="false">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <rect x="1" y="2" width="6" height="12"/><rect x="9" y="4" width="6" height="9"/>
-              </svg>
-              Spread
-            </button>
-          </div>
-        </div>
-
-        <div class="archive-grid mode-sheet" id="archive-grid"></div>
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter portfolio"></div>
+        <div class="portfolio-grid" id="portfolio-grid"></div>
       </div>
     </section>
 
-    <!-- 5. SCREENING ROOM — Anamorphic Films & Hanging Darkroom Reels -->
-    <section class="screening-band surface-void" id="films">
+    <!-- 5. Films & Reels (Calm Charcoal Cinema Band) -->
+    <section class="films-section surface-dark" id="films">
       <div class="wrap">
-        <div class="sec-head reveal-in">
+        <div class="section-header reveal">
           <div>
-            <div class="sec-index">[ 04 ] Motion &amp; Sound</div>
-            <h2 class="sec-title">Screening Room</h2>
+            <p class="label">Films &amp; Motion</p>
+            <h2 class="heading">Stories in motion</h2>
           </div>
-          <p class="sec-lead">
-            Anamorphic highlight films and vertical 9:16 cuts hung to dry in the darkroom. Supports local MP4, YouTube, and Vimeo directly from one config file.
+          <p class="lead">
+            Wedding films, event highlights, and vertical reels crafted to preserve the sound, rhythm, and emotion of the day.
           </p>
         </div>
 
-        <div class="featured-cinema reveal-in" id="featured-cinema"></div>
-        <div class="secondary-reels-row reveal-in" id="secondary-films"></div>
+        <div class="featured-film reveal" id="featured-film"></div>
+        <div class="secondary-films reveal" id="secondary-films"></div>
 
-        <div class="wire-head reveal-in">
-          <h3 class="wire-title">Hanging Cuts · 9:16</h3>
-          <span class="mono-lbl" style="color:var(--accent-soft);">Hover to steady · Click to screen</span>
+        <div class="reels-heading-row reveal">
+          <h3>Selected Reels</h3>
+          <a href="#inquire" class="text-link">Commission a Film</a>
         </div>
-
-        <div class="drying-line">
-          <div class="drying-wire-bar" aria-hidden="true"></div>
-          <div class="reels-hanging-grid" id="reels-grid"></div>
-        </div>
+        <div class="reels-grid reveal" id="reels-grid"></div>
       </div>
     </section>
 
-    <!-- 6. MONOGRAPH ABOUT, DUAL WORLDS, TIMELINE & FAQ LEDGER -->
-    <section class="monograph-band surface-paper" id="about">
+    <!-- 6. About the Studio -->
+    <section class="about-section surface-bg" id="about">
       <div class="wrap">
-        <div class="sec-head reveal-in">
-          <div>
-            <div class="sec-index">[ 05 ] The Director</div>
-            <h2 class="sec-title">Monograph</h2>
-          </div>
-          <p class="sec-lead">
-            Quiet observation over stiff choreography — holding weddings, portraits, atmospheric scenes, and films inside one honest visual voice.
-          </p>
-        </div>
+        <div class="about-grid reveal">
+          <img
+            class="about-photo"
+            id="about-photo"
+            src="media/about/founder.jpg"
+            alt="Dhaval Mayavanshi"
+            loading="lazy"
+          />
 
-        <div class="monograph-grid reveal-in">
-          <div class="portrait-frame">
-            <img id="about-img" src="media/about/founder.jpg" alt="Dhaval Mayavanshi holding a 35mm rangefinder camera" loading="lazy" />
-            <div class="portrait-caption">
-              <span>Roll 00 · Self</span>
-              <span>Tri-X 400 · India</span>
-            </div>
-          </div>
-
-          <div class="monograph-body">
+          <div class="about-copy">
+            <p class="label">About</p>
+            <h2 class="heading">Quiet observation,<br />timeless frames.</h2>
             <div id="about-paragraphs"></div>
 
-            <div class="founder-sig">
-              <div class="founder-sig-name" id="founder-name">Dhaval Mayavanshi</div>
-              <div class="founder-sig-role" id="founder-role">Founder &amp; Creative Director · EMP1R9</div>
+            <div class="founder-line">
+              <div class="founder-name" id="founder-name">Dhaval Mayavanshi</div>
+              <div class="founder-role" id="founder-role">Founder &amp; Photographer · EMP1R9</div>
             </div>
 
-            <div class="worlds-pair" id="worlds-pair"></div>
+            <div class="ig-links-row" id="about-ig"></div>
           </div>
-        </div>
-
-        <div class="timeline-block reveal-in">
-          <div class="sec-index" style="margin-bottom:1.1rem;">Process · 01 to 04</div>
-          <div class="timeline-rail" id="timeline-rail"></div>
-        </div>
-
-        <div class="faq-block reveal-in" id="faq">
-          <div>
-            <div class="sec-index">Index · FAQ</div>
-            <h2 class="sec-title" style="font-size:clamp(2.2rem,5vw,4rem);">Good to Know</h2>
-            <p class="sec-lead" style="margin-top:0.85rem;">
-              Planning a multi-day celebration, destination wedding, or editorial campaign? Straight answers below.
-            </p>
-          </div>
-          <div class="faq-ledger" id="faq-ledger"></div>
         </div>
       </div>
     </section>
 
-    <!-- 7. PRODUCTION CALL SHEET (WhatsApp Booking Terminal) -->
-    <section class="callsheet-band surface-void" id="inquire">
+    <!-- 7. Simple Hairline FAQ -->
+    <section class="faq-section surface-bg" id="faq">
       <div class="wrap">
-        <div class="slate-bar">
-          <span><strong>PROD.</strong> EMP1R9 STUDIO</span>
-          <span><strong>SEASON</strong> 2026 / 2027</span>
-          <span><strong>BASE</strong> INDIA · WORLDWIDE</span>
-          <span><strong>STATUS</strong> ACCEPTING BRIEFS</span>
-        </div>
-
-        <div class="callsheet-grid">
+        <div class="faq-grid reveal">
           <div>
-            <div class="sec-index">[ 06 ] Commission</div>
-            <h2 class="sec-title">Call Sheet</h2>
-            <p class="sec-lead" style="margin-top:1rem;">
-              Share your dates, venue, and vision. Submitting formats a crisp director's brief ready to dispatch directly on WhatsApp.
+            <p class="label">Questions</p>
+            <h2 class="heading">Good to know</h2>
+            <p class="lead">
+              Planning a wedding, pre-wedding, portrait session, or live event? Quick answers to common questions below.
+            </p>
+          </div>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Calm Inquiry Section -->
+    <section class="inquire-section surface-soft" id="inquire">
+      <div class="wrap">
+        <div class="inquire-grid reveal">
+          <div>
+            <p class="label">Inquiries</p>
+            <h2 class="heading">Let’s work together</h2>
+            <p class="lead" id="booking-note">
+              Share your event dates, city, and vision — we respond directly via WhatsApp or email.
             </p>
 
-            <div class="cs-contacts">
+            <div class="contact-list">
               <div>
-                <div class="cs-c-lbl">WhatsApp / Direct Line</div>
-                <div class="cs-c-val" id="cs-phone"></div>
+                <div class="contact-label">WhatsApp / Phone</div>
+                <div class="contact-value" id="contact-phone"></div>
               </div>
               <div>
-                <div class="cs-c-lbl">Email</div>
-                <div class="cs-c-val" id="cs-email"></div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value" id="contact-email"></div>
               </div>
               <div>
-                <div class="cs-c-lbl">Coverage</div>
-                <div class="cs-c-val" id="cs-city">India · Worldwide</div>
+                <div class="contact-label">Location</div>
+                <div class="contact-value" id="contact-city">India · Worldwide</div>
               </div>
             </div>
           </div>
 
-          <form class="callsheet-form" id="inquiry-form" novalidate>
-            <div class="cs-field">
-              <label for="inq-name"><em>01</em> Your Name *</label>
+          <form class="inquiry-form" id="inquiry-form" novalidate>
+            <div class="field">
+              <label for="inq-name">Name *</label>
               <input type="text" id="inq-name" name="name" placeholder="Full name" required />
-              <span class="cs-err" id="err-name"></span>
+              <span class="field-error" id="err-name"></span>
             </div>
 
-            <div class="cs-field">
-              <label for="inq-phone"><em>02</em> WhatsApp *</label>
-              <input type="tel" id="inq-phone" name="phone" placeholder="+91 00000 00000" required />
-              <span class="cs-err" id="err-phone"></span>
+            <div class="field">
+              <label for="inq-phone">WhatsApp / Phone *</label>
+              <input type="tel" id="inq-phone" name="phone" placeholder="+91 ..." required />
+              <span class="field-error" id="err-phone"></span>
             </div>
 
-            <div class="cs-field">
-              <label for="inq-email"><em>03</em> Email</label>
-              <input type="email" id="inq-email" name="email" placeholder="you@domain.com" />
-              <span class="cs-err" id="err-email"></span>
+            <div class="field">
+              <label for="inq-email">Email</label>
+              <input type="email" id="inq-email" name="email" placeholder="you@example.com" />
+              <span class="field-error" id="err-email"></span>
             </div>
 
-            <div class="cs-field">
-              <label for="inq-service"><em>04</em> Discipline *</label>
+            <div class="field">
+              <label for="inq-service">Service *</label>
               <select id="inq-service" name="service" required>
-                <option value="">Select commission type</option>
+                <option value="">Select a service</option>
                 <option value="Wedding / Pre-Wedding">Wedding / Pre-Wedding</option>
-                <option value="Editorial, Fashion & Portraits">Editorial, Fashion &amp; Portraits</option>
-                <option value="Wedding Film / Videography / Reels">Wedding Film / Videography / Reels</option>
-                <option value="Events, Concerts & Lifestyle">Events, Concerts &amp; Lifestyle</option>
-                <option value="Full Photo + Film Commission">Full Photo + Film Commission</option>
+                <option value="Editorial & Portraits">Editorial &amp; Portraits</option>
+                <option value="Wedding Film & Reels">Wedding Film &amp; Reels</option>
+                <option value="Events & Celebrations">Events &amp; Celebrations</option>
+                <option value="Full Photo + Film Coverage">Full Photo + Film Coverage</option>
               </select>
-              <span class="cs-err" id="err-service"></span>
+              <span class="field-error" id="err-service"></span>
             </div>
 
-            <div class="cs-field">
-              <label for="inq-dates"><em>05</em> Date(s)</label>
-              <input type="text" id="inq-dates" name="dates" placeholder="e.g., 14–16 Nov 2027" />
+            <div class="field">
+              <label for="inq-dates">Date(s)</label>
+              <input type="text" id="inq-dates" name="dates" placeholder="e.g., 14–16 Nov" />
             </div>
 
-            <div class="cs-field">
-              <label for="inq-location"><em>06</em> City / Venue</label>
-              <input type="text" id="inq-location" name="location" placeholder="Udaipur, Mumbai, Goa, Abroad..." />
+            <div class="field">
+              <label for="inq-location">City / Venue</label>
+              <input type="text" id="inq-location" name="location" placeholder="e.g., Udaipur / Mumbai" />
             </div>
 
-            <div class="cs-field align-top">
-              <label><em>07</em> Selects</label>
-              <div class="cs-shortlist-box" id="cs-shortlist-box">
-                <span class="cs-empty-hint">Mark frames on the Contact Sheet above to attach style references.</span>
-              </div>
+            <div class="field full">
+              <label for="inq-message">Tell us about your event</label>
+              <textarea id="inq-message" name="message" placeholder="Share a few lines about your celebration or shoot..."></textarea>
             </div>
 
-            <div class="cs-field align-top">
-              <label for="inq-message"><em>08</em> Vision Notes</label>
-              <textarea id="inq-message" name="message" placeholder="Tell us about the energy, mood, events, or films you want..."></textarea>
+            <div class="form-foot">
+              <p class="form-note">Prepares a clean message ready to send via WhatsApp or email.</p>
+              <button type="submit" class="btn btn-primary">Send Inquiry</button>
             </div>
 
-            <div class="cs-submit-row">
-              <p class="cs-submit-note">Formats a clean brief directly for WhatsApp instant date confirmation.</p>
-              <button type="submit" class="btn-accent">Dispatch Call Sheet ↗</button>
-            </div>
-            <div class="cs-status" id="form-status" role="status" aria-live="polite"></div>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Monumental Poster Footer -->
+  <!-- Minimal Gallery Footer -->
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-top-cols">
+      <div class="footer-grid">
         <div>
-          <p class="footer-blurb">
-            EMP1R9 is the photography &amp; filmmaking practice of Dhaval Mayavanshi — documenting honest, raw, and timeless weddings, portraits, scenes, and live cinema from India worldwide.
+          <div class="footer-brand">EMP1R9</div>
+          <p class="footer-desc">
+            Photography and filmmaking studio by Dhaval Mayavanshi — weddings, pre-weddings, portraits, events, and films from India worldwide.
           </p>
         </div>
-        <div>
-          <h4 class="footer-col-title">Directory</h4>
-          <div class="footer-col-links">
-            <a href="#shelf">Featured Showcase</a>
-            <a href="#stories">Featured Stories</a>
-            <a href="#archive">Contact Sheet</a>
-            <a href="#films">Screening Room</a>
-            <a href="#inquire">Call Sheet</a>
-            <a href="archive-shelf.html" style="color:var(--accent);">Design 02 · 3D Shelf ↗</a>
+
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <div class="footer-links">
+            <a href="#stories">Stories</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#films">Films &amp; Reels</a>
+            <a href="#about">About</a>
+            <a href="#inquire">Inquire</a>
           </div>
         </div>
-        <div>
-          <h4 class="footer-col-title">Worlds &amp; Brand</h4>
-          <div class="footer-col-links" id="footer-ig-links"></div>
-          <div class="footer-col-links" style="margin-top:0.55rem;">
-            <a href="brand-kit.html" style="color:var(--accent);">Logo &amp; Brand Kit ↗</a>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <div class="footer-links" id="footer-ig"></div>
+          <div class="footer-links" style="margin-top:0.5rem;">
+            <a href="brand-kit.html">Logo &amp; Brand Kit</a>
           </div>
         </div>
       </div>
 
-      <div class="footer-mega-mark" aria-hidden="true">EMP1R9<span>.</span></div>
-
-      <div class="footer-meta-bar">
-        <span>© <span id="footer-year">2026</span> EMP1R9 — All Rights Reserved</span>
-        <span>Photography · Cinema · Editorial</span>
+      <div class="footer-bottom">
+        <span>© <span id="footer-year">2026</span> EMP1R9. All rights reserved.</span>
+        <span>Photography &amp; Films · India &amp; Worldwide</span>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Light-Table Shortlist Bar (shows only when frames are marked!) -->
-  <div class="shortlist-tray" id="shortlist-tray" role="region" aria-label="Marked reference frames">
-    <span class="tray-count"><span class="tray-dot" aria-hidden="true"></span><span id="tray-count-text">0 Selects</span></span>
-    <button type="button" class="tray-clear" id="tray-clear">Clear</button>
-    <a href="#inquire" class="btn-accent tray-go" id="tray-go">Attach to Call Sheet ↗</a>
-  </div>
-
-  <!-- Darkroom Lightbox / Carousel / Cinema Modal -->
-  <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Darkroom preview">
-    <div class="modal-bar">
-      <span class="modal-counter" id="modal-counter">FRAME 01</span>
+  <!-- Clean Gallery Lightbox / Carousel / Video Modal -->
+  <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Media preview">
+    <div class="modal-top">
+      <span class="modal-counter" id="modal-counter">01 / 04</span>
       <button type="button" class="modal-close" id="modal-close" aria-label="Close preview">
         Close
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M18 6L6 18M6 6l12 12"/>
         </svg>
       </button>
     </div>
 
-    <div class="modal-stage" id="modal-stage">
-      <button type="button" class="modal-nav prev" id="modal-prev" aria-label="Previous frame">←</button>
-      <div class="modal-frame" id="modal-frame"></div>
-      <button type="button" class="modal-nav next" id="modal-next" aria-label="Next frame">→</button>
+    <div class="modal-stage">
+      <button type="button" class="modal-nav prev" id="modal-prev" aria-label="Previous">←</button>
+      <div class="modal-media" id="modal-media"></div>
+      <button type="button" class="modal-nav next" id="modal-next" aria-label="Next">→</button>
     </div>
 
-    <div class="modal-bottom">
+    <div class="modal-foot">
       <h3 class="modal-title" id="modal-title"></h3>
-      <p class="modal-cap" id="modal-cap"></p>
-      <div class="modal-rail" id="modal-rail"></div>
+      <p class="modal-caption" id="modal-caption"></p>
+      <div class="modal-dots" id="modal-dots"></div>
     </div>
   </div>
 

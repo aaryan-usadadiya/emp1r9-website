@@ -2,9 +2,9 @@
  * ============================================================================
  * EMP1R9 — CENTRAL SITE & MEDIA CONFIGURATION
  * ============================================================================
- * Every headline, contact detail, photo path, carousel slide, film, and reel
- * lives right here. Replace any image/video path with real exports from
- * @emp1r9.in or @emp1r9 dropped inside `media/`.
+ * All text, contact details, photos, films, and reels are managed here.
+ * When real client folders arrive (Pre-Wedding / Wedding / Events -> Destination),
+ * drop the photos inside `media/` and update the paths below.
  * ============================================================================
  */
 
@@ -20,335 +20,228 @@ window.EMP1R9_CONFIG = {
     whatsappNumber: "917203043955",
     whatsappDisplay: "+91 72030 43955",
     email: "dhavalmayavanshi@gmail.com",
+    bookingNote:
+      "Share your event dates, city, and vision — we respond directly via WhatsApp or email.",
     instagram: [
       {
         handle: "@emp1r9.in",
-        label: "EMP1R9 India · Weddings & Live Events",
+        label: "EMP1R9 India",
         url: "https://www.instagram.com/emp1r9.in/"
       },
       {
         handle: "@emp1r9",
-        label: "EMPIRE · Stories, Portraits & Cinema",
+        label: "EMPIRE · Stories & Films",
         url: "https://www.instagram.com/emp1r9/"
       }
     ]
   },
 
-  /**
-   * 3D Hero Archive Shelf — 8 signature proofs turned in 3D space.
-   * `world` matches the tab filter: "weddings" | "her" | "scenes" | "faces"
-   */
-  shelf: [
-    {
-      id: "01",
-      world: "weddings",
-      title: "Udaipur Dusk Arches",
-      meta: "Their Story · Portra 400",
-      stock: "KODAK PORTRA 400 · 35MM",
-      src: "media/hero/hero-01.jpg",
-      caption: "Couple silhouetted beneath sandstone palace arches at blue-hour dusk."
-    },
-    {
-      id: "02",
-      world: "her",
-      title: "Vermilion in Motion",
-      meta: "Her · Golden Hour",
-      stock: "LEICA M6 · 35MM F/1.4",
-      src: "media/hero/hero-02.jpg",
-      caption: "Sheer silk dupatta caught in shutter-drag wind across lime plaster."
-    },
-    {
-      id: "03",
-      world: "weddings",
-      title: "Sparkler Exit",
-      meta: "Their Story · Direct Flash",
-      stock: "35MM FLASH · ISO 800",
-      src: "media/stories/story-01-their-story.jpg",
-      caption: "Unscripted night laughter framed through a corridor of warm sparklers."
-    },
-    {
-      id: "04",
-      world: "her",
-      title: "Window Chiaroscuro",
-      meta: "Her · Medium Format",
-      stock: "HASSELBLAD · PORTRA 400",
-      src: "media/stories/story-02-her.jpg",
-      caption: "Quiet heirloom portrait shaped by a single timber heritage window."
-    },
-    {
-      id: "05",
-      world: "scenes",
-      title: "Rain-Washed Stepwell",
-      meta: "Scenes · Blue Hour",
-      stock: "CINESTILL 800T · 50MM",
-      src: "media/stories/story-03-scenes.jpg",
-      caption: "Wet stone reflections and brass diyas holding stillness after monsoon dusk."
-    },
-    {
-      id: "06",
-      world: "faces",
-      title: "Backstage Haze",
-      meta: "Faces · Silver Gelatin",
-      stock: "ILFORD HP5 400 · PUSH +1",
-      src: "media/stories/story-04-faces.jpg",
-      caption: "Raw backstage laughter pushed a stop for unmistakable grain and grit."
-    },
-    {
-      id: "07",
-      world: "faces",
-      title: "Venetian Shadow Study",
-      meta: "Faces · Editorial",
-      stock: "MEDIUM FORMAT B&W",
-      src: "media/portfolio/edt-01-mono.jpg",
-      caption: "Geometric afternoon shadows carved across raw handloom silk."
-    },
-    {
-      id: "08",
-      world: "scenes",
-      title: "Crimson Stage Beams",
-      meta: "Scenes · Live Concert",
-      stock: "CINESTILL 800T · 28MM",
-      src: "media/portfolio/evt-01-stage.jpg",
-      caption: "Tungsten and vermilion halation slicing through late-night Mumbai haze."
-    }
-  ],
-
-  /**
-   * Scroll-illuminated manifesto (words fill dim ash -> luminous bone on scroll).
-   * Surround italic vermilion key words with *asterisks*.
-   */
-  manifesto: {
-    statement:
-      "We do not chase perfection or stiff poses. We wait for the *honest* pause, the *raw* laugh, and the light that turns memory into *timeless* cinema.",
-    note:
-      "Bringing together @emp1r9.in and @emp1r9 under one roof — Dhaval Mayavanshi photographs multi-day Indian weddings, editorial portraits, live concerts, and atmospheric films across India and worldwide."
+  hero: {
+    kicker: "Weddings · Stories · Films",
+    title: "Honest, raw & timeless stories.",
+    subtitle:
+      "By Dhaval Mayavanshi — capturing candid weddings, portraits, celebrations, and films from India for destinations worldwide.",
+    slides: [
+      { src: "media/hero/hero-01.jpg", alt: "Couple silhouetted beneath palace arches at dusk" },
+      { src: "media/hero/hero-02.jpg", alt: "Bride portrait in golden afternoon light" },
+      { src: "media/portfolio/wed-01-mandap.jpg", alt: "Evening wedding ceremony reflected in courtyard pool" }
+    ]
   },
 
-  /**
-   * Four Alternating Magazine Chapters (multi-slide carousels)
-   */
+  intro: {
+    quote:
+      "Documenting moments as they naturally unfold — quiet pauses, genuine laughter, and light that lasts beyond the day.",
+    note:
+      "Uniting @emp1r9.in and @emp1r9 into one calm portfolio of weddings, pre-weddings, editorial portraits, events, and films."
+  },
+
   stories: [
     {
-      num: "01",
       id: "STORY-01",
       category: "Weddings & Pre-Weddings",
       location: "Destination · India",
-      title: "Their <em>Story</em>",
-      excerpt:
-        "Intimate couple narratives and multi-day celebrations — unscripted emotion, heritage architecture, and quiet glances held in warm analog light.",
+      title: "Their Story",
+      description:
+        "Intimate couple narratives and multi-day celebrations — unscripted emotion, architecture, and warm evening light.",
       coverSrc: "media/stories/story-01-their-story.jpg",
-      back1: "media/hero/hero-01.jpg",
-      back2: "media/portfolio/wed-01-mandap.jpg",
       slides: [
-        { id: "01·A", src: "media/stories/story-01-their-story.jpg", title: "Their Story — Sparkler Exit", caption: "Direct on-camera flash · Reception night" },
-        { id: "01·B", src: "media/hero/hero-01.jpg", title: "Their Story — Dusk Arches", caption: "Udaipur courtyard silhouette · Portra 400" },
-        { id: "01·C", src: "media/portfolio/wed-01-mandap.jpg", title: "Their Story — The Mandap", caption: "Twilight marigold canopy over reflection pool" },
-        { id: "01·D", src: "media/portfolio/wed-02-detail.jpg", title: "Their Story — Held Hands", caption: "Henna, antique silk & deep crimson velvet" }
+        { src: "media/stories/story-01-their-story.jpg", title: "Reception Exit", caption: "Candid celebration moment under evening sparklers." },
+        { src: "media/hero/hero-01.jpg", title: "Courtyard Dusk", caption: "Quiet portrait beneath sandstone arches." },
+        { src: "media/portfolio/wed-01-mandap.jpg", title: "The Ceremony", caption: "Open-air marigold canopy reflected in twilight water." },
+        { src: "media/portfolio/wed-02-detail.jpg", title: "Quiet Details", caption: "Henna, silk, and embroidery in afternoon light." }
       ]
     },
     {
-      num: "02",
       id: "STORY-02",
       category: "Bridal & Editorial",
-      location: "Natural Light & Heritage",
-      title: "<em>Her</em>",
-      excerpt:
-        "Expressive bridal portraiture and poised fashion studies — sunlit silhouettes, tactile textiles, and unhurried stillness.",
+      location: "Heritage & Studio",
+      title: "Her",
+      description:
+        "Poised bridal portraits and editorial studies shaped by natural window light, rich textiles, and understated grace.",
       coverSrc: "media/stories/story-02-her.jpg",
-      back1: "media/hero/hero-02.jpg",
-      back2: "media/portfolio/wed-02-detail.jpg",
       slides: [
-        { id: "02·A", src: "media/stories/story-02-her.jpg", title: "Her — Window Study", caption: "Natural chiaroscuro beside carved wood shutters" },
-        { id: "02·B", src: "media/hero/hero-02.jpg", title: "Her — Vermilion Veil", caption: "Shutter-drag motion in golden hour shaft" },
-        { id: "02·C", src: "media/portfolio/wed-02-detail.jpg", title: "Her — Heirloom Detail", caption: "Late-afternoon dust-mote study on silk & velvet" }
+        { src: "media/stories/story-02-her.jpg", title: "Window Light Study", caption: "Calm portrait beside carved wooden shutters." },
+        { src: "media/hero/hero-02.jpg", title: "Golden Hour Walk", caption: "Movement and soft sunlight against textured stone." },
+        { src: "media/portfolio/wed-02-detail.jpg", title: "Heirloom Craft", caption: "Intimate close-up of traditional bridal details." }
       ]
     },
     {
-      num: "03",
       id: "STORY-03",
-      category: "Travel & Atmosphere",
-      location: "After Rain & Dusk",
-      title: "<em>Scenes</em>",
-      excerpt:
-        "Quiet courtyards, brass lamp reflections, desert highways, and the fleeting stillness between the main events.",
+      category: "Atmosphere & Spaces",
+      location: "India",
+      title: "Scenes",
+      description:
+        "Quiet courtyards, dusk skies, reflections, and the stillness between the main celebrations.",
       coverSrc: "media/stories/story-03-scenes.jpg",
-      back1: "media/films/film-01-showreel.jpg",
-      back2: "media/portfolio/scn-01-diyas.jpg",
       slides: [
-        { id: "03·A", src: "media/stories/story-03-scenes.jpg", title: "Scenes — Stepwell Blue Hour", caption: "Wet Rajasthani stone lit by brass diyas" },
-        { id: "03·B", src: "media/films/film-01-showreel.jpg", title: "Scenes — Desert Escape", caption: "Vintage open-top run through Jaipur twilight dust" },
-        { id: "03·C", src: "media/portfolio/scn-01-diyas.jpg", title: "Scenes — Colonnade Walk", caption: "Solitary figure crossing quiet arches" }
+        { src: "media/stories/story-03-scenes.jpg", title: "Courtyard Stillness", caption: "Brass lamps glowing across wet stone at dusk." },
+        { src: "media/films/film-01-showreel.jpg", title: "Evening Drive", caption: "Vintage car crossing an open highway at sunset." },
+        { src: "media/portfolio/scn-01-diyas.jpg", title: "Colonnade Light", caption: "Solitary walk beneath heritage arches." }
       ]
     },
     {
-      num: "04",
       id: "STORY-04",
-      category: "Portraits & Live Events",
-      location: "Raw & Unposed",
-      title: "<em>Faces</em>",
-      excerpt:
-        "Character-driven portraits, silver-gelatin backstage grins, and high-voltage concert rooms shot up close without asking anyone to freeze.",
+      category: "Portraits & Events",
+      location: "Live & Unposed",
+      title: "Faces",
+      description:
+        "Expressive portraits, candid smiles, and live music moments photographed closely without stiff posing.",
       coverSrc: "media/stories/story-04-faces.jpg",
-      back1: "media/portfolio/edt-01-mono.jpg",
-      back2: "media/portfolio/evt-01-stage.jpg",
       slides: [
-        { id: "04·A", src: "media/stories/story-04-faces.jpg", title: "Faces — Backstage HP5", caption: "Raw silver-gelatin portrait in side spotlight" },
-        { id: "04·B", src: "media/portfolio/edt-01-mono.jpg", title: "Faces — Blind Shadows", caption: "Sculpted diagonal sunlight on raw concrete" },
-        { id: "04·C", src: "media/portfolio/evt-01-stage.jpg", title: "Faces — Live Pulse", caption: "Mumbai indie stage washed in vermilion halation" }
+        { src: "media/stories/story-04-faces.jpg", title: "Backstage Portrait", caption: "Unposed monochrome moment behind the stage." },
+        { src: "media/portfolio/edt-01-mono.jpg", title: "Shadow & Silk", caption: "Editorial portrait shaped by afternoon shadows." },
+        { src: "media/portfolio/evt-01-stage.jpg", title: "Live Performance", caption: "Concert stage lit by warm beams and crowd energy." }
       ]
     }
   ],
 
-  /**
-   * Filterable 35mm Contact Sheet / Open Spread Archive (9 frames)
-   * Visitors can Mark any frame with red wax pencil to attach to their Call Sheet!
-   */
   portfolio: [
     {
-      id: "01A",
+      id: "wed-01",
       category: "weddings",
       categoryLabel: "Weddings",
-      stock: "PORTRA 400",
-      title: "Twilight Mandap Pool",
+      title: "Evening Ceremony",
       src: "media/portfolio/wed-01-mandap.jpg",
-      caption: "Open-air ceremony framed in marigolds and brass reflections."
+      caption: "Open-air wedding ceremony reflected in courtyard water."
     },
     {
-      id: "02A",
+      id: "edt-01",
       category: "editorial",
       categoryLabel: "Editorial",
-      stock: "ILFORD HP5",
-      title: "Concrete & Venetian Light",
+      title: "Afternoon Shadow",
       src: "media/portfolio/edt-01-mono.jpg",
-      caption: "Monochrome high-fashion study shot in natural afternoon hard light."
+      caption: "Monochrome editorial portrait in natural directional light."
     },
     {
-      id: "03A",
+      id: "evt-01",
       category: "events",
       categoryLabel: "Events",
-      stock: "CINESTILL 800T",
-      title: "Vermilion Spotlight",
+      title: "Concert Stage",
       src: "media/portfolio/evt-01-stage.jpg",
-      caption: "Live Mumbai concert haze cutting through tungsten beams."
+      caption: "Live music performance bathed in warm stage lighting."
     },
     {
-      id: "04A",
+      id: "wed-02",
       category: "weddings",
       categoryLabel: "Weddings",
-      stock: "PORTRA 400",
-      title: "Silk, Henna & Velvet",
+      title: "Bridal Details",
       src: "media/portfolio/wed-02-detail.jpg",
-      caption: "Intimate ceremony hands detail bathed in late-afternoon sun."
+      caption: "Embroidered silk, velvet, and henna in soft sunlight."
     },
     {
-      id: "05A",
+      id: "edt-02",
       category: "editorial",
       categoryLabel: "Editorial",
-      stock: "PORTRA 800",
-      title: "Monsoon Stepwell Diyas",
+      title: "Heritage Courtyard",
       src: "media/portfolio/scn-01-diyas.jpg",
-      caption: "Atmospheric blue-hour detail along wet carved sandstone."
+      caption: "Atmospheric evening detail along carved stone steps."
     },
     {
-      id: "06A",
+      id: "evt-02",
       category: "events",
       categoryLabel: "Events",
-      stock: "ILFORD HP5",
-      title: "Green Room Encore",
+      title: "Backstage Calm",
       src: "media/portfolio/evt-02-backstage.jpg",
-      caption: "Unposed artist portrait minutes before stepping back on stage."
+      caption: "Candid artist portrait before returning to the crowd."
     },
     {
-      id: "07A",
+      id: "wed-03",
       category: "weddings",
       categoryLabel: "Weddings",
-      stock: "PORTRA 400",
-      title: "Udaipur Courtyard Arch",
+      title: "Palace Arches",
       src: "media/portfolio/wed-03-arch.jpg",
-      caption: "Lantern-lit heritage arch framing a quiet post-ceremony breath."
+      caption: "Lantern-lit architecture framing a quiet moment together."
     },
     {
-      id: "08A",
+      id: "edt-03",
       category: "editorial",
       categoryLabel: "Editorial",
-      stock: "HASSELBLAD 120",
-      title: "Quiet Window Grace",
+      title: "Window Study",
       src: "media/stories/story-02-her.jpg",
-      caption: "Soft chiaroscuro portrait study inside an old heritage home."
+      caption: "Intimate natural-light portrait in a heritage room."
     },
     {
-      id: "09A",
+      id: "evt-03",
       category: "events",
       categoryLabel: "Events",
-      stock: "CINESTILL 800T",
-      title: "Sparkler Corridor",
+      title: "Sparkler Exit",
       src: "media/stories/story-01-their-story.jpg",
-      caption: "Raw reception exit movement captured on direct flash."
+      caption: "Joyful night exit surrounded by family and friends."
     }
   ],
 
-  /**
-   * Screening Room — Anamorphic widescreen films & hanging 9:16 Reels
-   */
   films: {
     featured: {
-      id: "FILM-01",
-      title: "Soul, Rhythm & Vermilion Dust",
-      timecode: "TC 00:00:00:00 — 00:03:45:12",
+      title: "Signature Showreel",
+      duration: "03:45",
       description:
-        "2026 Director's Showreel — weddings, open-road twilight runs, raw sound design, and live stage electricity. Paste any MP4 path, YouTube URL, or Vimeo URL in site-config.js to play straight in the theater.",
+        "A curated highlight bringing together vows, candid celebrations, atmosphere, and thoughtful pacing.",
       posterSrc: "media/films/film-01-showreel.jpg",
       videoSrc: ""
     },
     secondary: [
       {
-        id: "FILM-02",
-        title: "Destination Wedding Trailer",
+        title: "Destination Wedding Film",
         duration: "02:30",
         posterSrc: "media/films/film-02-mandap.jpg",
         videoSrc: "",
-        caption: "Wedding film slot — drop an MP4 into media/films/ or paste a YouTube/Vimeo link."
+        caption: "Wedding film preview — supports MP4, YouTube, or Vimeo."
       },
       {
-        id: "FILM-03",
-        title: "Concert & Aftermovie Cut",
+        title: "Event Highlight Film",
         duration: "01:45",
         posterSrc: "media/films/film-03-concert.jpg",
         videoSrc: "",
-        caption: "Live music & event aftermovie slot — supports MP4, YouTube, or Vimeo."
+        caption: "Event highlight preview — supports MP4, YouTube, or Vimeo."
       }
     ]
   },
 
   reels: [
     {
-      id: "REEL-01",
-      tag: "Sangeet · 9:16",
-      title: "Slow-Shutter Spin",
+      tag: "Wedding",
+      title: "Sangeet Dance",
       posterSrc: "media/reels/reel-01-sangeet.jpg",
       videoSrc: "",
       instagramUrl: "https://www.instagram.com/emp1r9.in/"
     },
     {
-      id: "REEL-02",
-      tag: "Studio · 9:16",
-      title: "Red Curtain Shadow",
+      tag: "Editorial",
+      title: "Studio Light",
       posterSrc: "media/reels/reel-02-studio.jpg",
       videoSrc: "",
       instagramUrl: "https://www.instagram.com/emp1r9/"
     },
     {
-      id: "REEL-03",
-      tag: "Live · 9:16",
-      title: "Stage Pulse Cut",
+      tag: "Live Event",
+      title: "Evening Stage",
       posterSrc: "media/reels/reel-03-stage.jpg",
       videoSrc: "",
       instagramUrl: "https://www.instagram.com/emp1r9.in/"
     },
     {
-      id: "REEL-04",
-      tag: "Editorial · 9:16",
-      title: "Golden Hour Veil",
+      tag: "Portrait",
+      title: "Golden Hour",
       posterSrc: "media/reels/reel-04-veil.jpg",
       videoSrc: "",
       instagramUrl: "https://www.instagram.com/emp1r9/"
@@ -357,56 +250,34 @@ window.EMP1R9_CONFIG = {
 
   about: {
     founderName: "Dhaval Mayavanshi",
-    founderRole: "Founder & Creative Director · EMP1R9 (EMPIRE)",
+    founderRole: "Founder & Photographer · EMP1R9",
+    portraitSrc: "media/about/founder.jpg",
     paragraphs: [
-      "EMP1R9 is built on one stubborn rule: photograph how it actually felt, not how a checklist says it should look.",
-      "Working unobtrusively across multi-day Indian weddings, intimate portrait rooms, and loud late-night concert pits, Dhaval brings a calm 35mm documentary eye — letting real shadows, candid motion, and quiet pauses carry every frame."
+      "Founded by Dhaval Mayavanshi, EMP1R9 focuses on honest, unhurried storytelling across weddings, pre-weddings, editorial portraits, live events, and films.",
+      "Working calmly alongside couples, families, and creative teams, the aim is simple — preserve how each moment genuinely felt so the photographs remain meaningful years from now."
     ]
   },
-
-  process: [
-    {
-      num: "01",
-      title: "Date & Brief",
-      desc: "Send your dates, venue, and any shortlisted proof frames straight via the Call Sheet or WhatsApp."
-    },
-    {
-      num: "02",
-      title: "Direction Call",
-      desc: "We align on light, pacing, event schedule, team footprint, and build a custom commission proposal."
-    },
-    {
-      num: "03",
-      title: "On Location",
-      desc: "Quiet documentary coverage blended with effortless editorial direction — never hijacking your day."
-    },
-    {
-      num: "04",
-      title: "Archive Delivery",
-      desc: "Hand-graded high-resolution stills, vertical social cuts, and full-length films delivered online."
-    }
-  ],
 
   faqs: [
     {
       q: "Do you travel across India and internationally?",
-      a: "Yes. EMP1R9 is based in India and travels nationwide and worldwide for destination weddings, pre-weddings, editorial campaigns, and live concerts. Travel and stay logistics are clearly outlined in every proposal."
+      a: "Yes. EMP1R9 is based in India and travels nationwide and worldwide for destination weddings, pre-weddings, portraits, and events. Travel and stay details are shared transparently in every proposal."
     },
     {
-      q: "Can we commission photography and cinema together?",
-      a: "Absolutely. Our stills and film crew shoot under one shared visual direction so your photographs, highlight film, and vertical 9:16 reels feel like pieces of the exact same world."
+      q: "Can we book photography and filmmaking together?",
+      a: "Yes. Our photography and film teams work seamlessly under one visual direction so your stills, full-length film, and reels share a cohesive look."
     },
     {
-      q: "How early should we lock our wedding dates?",
-      a: "Peak Indian wedding dates typically reserve 4 to 9 months in advance. For editorial shoots, portraits, and concerts, drop a message anytime for live availability."
+      q: "How far in advance should we inquire?",
+      a: "Peak wedding dates typically reserve 4 to 9 months ahead. For pre-weddings, portraits, and events, reach out anytime to check current availability."
     },
     {
-      q: "How do @emp1r9.in and @emp1r9 relate?",
-      a: "Both Instagram handles belong to Dhaval Mayavanshi and the EMP1R9 studio — this website unifies the strongest weddings, portraits, atmospheric scenes, and films from both worlds."
+      q: "Are @emp1r9.in and @emp1r9 run by the same studio?",
+      a: "Yes. Both accounts belong to EMP1R9 by Dhaval Mayavanshi, and this website brings both collections together in one place."
     },
     {
-      q: "How is investment / pricing structured?",
-      a: "Every brief is quoted individually around coverage days, city, crew size, film deliverables, and print albums. Send your Call Sheet above to receive a tailored quote on WhatsApp or email."
+      q: "How is pricing shared?",
+      a: "Every commission is tailored to coverage days, location, team size, and deliverables. Send your dates and venue details to receive a custom proposal on WhatsApp or email."
     }
   ]
 };

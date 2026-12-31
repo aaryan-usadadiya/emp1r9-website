@@ -1,16 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="EMP1R9 Favicon">
-  <rect width="120" height="120" rx="18" fill="#0D0D0C"/>
-  <g transform="translate(8,8) scale(0.866)">
-    
-  
-  <!-- E -->
-  <path d="M14 27H40V36.5H24V55H37V64.5H24V83.5H40V93H14Z" fill="#F2EFE9"/>
-  <!-- 1 -->
-  <path d="M46 37L55.5 27H64V93H53.5V40.5L46 46.5Z" fill="#F2EFE9"/>
-  <!-- 9 with Safelight Vermilion Aperture Eye -->
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M89.5 27C100.5 27 106 34.5 106 46.5V72C106 85.5 98 93.5 84.5 93.5H73V83.5H84C91.8 83.5 95.5 79.2 95.5 71V60.2C92.5 63.4 88.2 65.2 83 65.2C73.8 65.2 69.5 58 69.5 46.2C69.5 34.2 76.2 27 89.5 27ZM87.8 36.8C82.4 36.8 79.8 40 79.8 46.2C79.8 52.4 82.4 55.6 87.8 55.6C93.2 55.6 95.8 52.4 95.8 46.2C95.8 40 93.2 36.8 87.8 36.8Z" fill="#F2EFE9"/>
-  <circle cx="87.8" cy="46.2" r="4.6" fill="#D63A1F"/>
-
-  </g>
-  <rect x="18" y="102" width="84" height="5" fill="#D63A1F"/>
+  <rect width="120" height="120" rx="18" fill="#171614"/>
+  <path d="M22 35H44V42H30V56H41V63H30V78H44V85H22Z" fill="#FAF9F6"/>
+  <path d="M50 42L56.5 35H63.5V85H55.5V45L50 49.5Z" fill="#FAF9F6"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M86 35C93.8 35 98.5 40.5 98.5 49.5V69C98.5 79.2 92.2 85.4 82.2 85.4H73V78H81.6C87.6 78 90.6 74.8 90.6 68V59.6C88.5 62 85.2 63.4 81.2 63.4C74.2 63.4 70.6 58.2 70.6 49.6C70.6 40.8 76 35 86 35ZM84.6 41.8C80.5 41.8 78.5 44.4 78.5 49.6C78.5 54.8 80.5 57 84.6 57C88.6 57 90.8 54.6 90.8 49.6C90.8 44.6 88.6 41.8 84.6 41.8Z" fill="#FAF9F6"/>
 </svg>

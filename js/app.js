@@ -1,6 +1,6 @@
 /**
- * EMP1R9 — Interactive Editorial Monograph, 3D Contact-Sleeve Shelf,
- * Scroll-Illuminated Manifesto, Grease-Pencil Shortlist & Screening Room.
+ * EMP1R9 — Minimal Editorial Portfolio Logic
+ * Smooth crossfades, clean lightbox carousel, video embeds, FAQ, and WhatsApp/Email inquiry.
  */
 (function () {
   'use strict';
@@ -8,11 +8,8 @@
   const cfg = window.EMP1R9_CONFIG;
   if (!cfg) return;
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  const esc = (str = '') =>
-    String(str)
+  const esc = (s = '') =>
+    String(s)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -25,818 +22,363 @@
   };
 
   /* ------------------------------------------------------------------
-     0. Header: IST Clock, Safelight Toggle, Sliding Nav Pill & Drawer
+     Header & Mobile Drawer
   ------------------------------------------------------------------ */
-  function initChrome() {
+  function initHeader() {
     const header = document.getElementById('site-header');
-    const clock = document.getElementById('ist-clock');
-    const safeBtn = document.getElementById('safelight-toggle');
-    const safeLbl = document.getElementById('safelight-label');
-    const pill = document.getElementById('nav-pill');
-    const slider = document.getElementById('nav-pill-slider');
-    const toggle = document.getElementById('menu-toggle');
+    const menuBtn = document.getElementById('menu-btn');
     const drawer = document.getElementById('mobile-drawer');
-    const drawerHandles = document.getElementById('drawer-handles');
+    const drawerIg = document.getElementById('drawer-ig');
 
-    // Sticky adaptive header state (bone over full-bleed hero -> crisp paper when scrolled)
-    const heroSec = document.getElementById('shelf');
-    const onScroll = () => {
-      const heroBottom = heroSec ? heroSec.offsetHeight - 86 : 600;
-      const onHero = window.scrollY < heroBottom;
-      header?.classList.toggle('over-hero', onHero);
-      header?.classList.toggle('scrolled', !onHero);
+    const updateHeader = () => {
+      header?.classList.toggle('scrolled', window.scrollY > 48);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
 
-    // Live IST clock
-    function updateClock() {
-      if (!clock) return;
-      try {
-        const now = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false
-        }).format(new Date());
-        clock.textContent = `IST ${now}`;
-      } catch (_) {
-        clock.textContent = 'IST';
-      }
-    }
-    updateClock();
-    window.setInterval(updateClock, 30000);
-
-    // Safelight Darkroom Mode
-    function setSafelight(on) {
-      document.documentElement.dataset.mode = on ? 'safelight' : 'paper';
-      safeBtn?.setAttribute('aria-pressed', String(on));
-      if (safeLbl) safeLbl.textContent = on ? 'Paper' : 'Safelight';
-      try {
-        localStorage.setItem('emp1r9-mode', on ? 'safelight' : 'paper');
-      } catch (_) {}
-    }
-
-    try {
-      if (localStorage.getItem('emp1r9-mode') === 'safelight') setSafelight(true);
-    } catch (_) {}
-
-    safeBtn?.addEventListener('click', () => {
-      setSafelight(document.documentElement.dataset.mode !== 'safelight');
-    });
-
-    // Sliding ink indicator inside top segmented nav pill
-    if (pill && slider) {
-      const links = Array.from(pill.querySelectorAll('a'));
-      const moveSlider = (el) => {
-        if (!el) {
-          slider.style.opacity = '0';
-          links.forEach((a) => a.classList.remove('is-lit'));
-          return;
-        }
-        slider.style.opacity = '1';
-        slider.style.width = `${el.offsetWidth}px`;
-        slider.style.transform = `translateX(${el.offsetLeft - 3}px)`;
-        links.forEach((a) => a.classList.toggle('is-lit', a === el));
-      };
-      links.forEach((a) => {
-        a.addEventListener('mouseenter', () => moveSlider(a));
-        a.addEventListener('focus', () => moveSlider(a));
-      });
-      pill.addEventListener('mouseleave', () => moveSlider(null));
-    }
-
-    // Mobile drawer
-    if (drawerHandles) {
-      drawerHandles.innerHTML = cfg.contact.instagram
+    if (drawerIg) {
+      drawerIg.innerHTML = cfg.contact.instagram
         .map(
           (ig) =>
-            `<a href="${safeHref(ig.url)}" target="_blank" rel="noopener noreferrer">${esc(ig.handle)} ↗</a>`
+            `<a href="${safeHref(ig.url)}" target="_blank" rel="noopener noreferrer">${esc(ig.handle)}</a>`
         )
         .join(' &nbsp;·&nbsp; ');
     }
 
     const setDrawer = (open) => {
-      toggle?.classList.toggle('open', open);
-      toggle?.setAttribute('aria-expanded', String(open));
+      menuBtn?.classList.toggle('open', open);
+      menuBtn?.setAttribute('aria-expanded', String(open));
       drawer?.classList.toggle('open', open);
       drawer?.setAttribute('aria-hidden', String(!open));
       document.body.classList.toggle('modal-open', open);
     };
 
-    toggle?.addEventListener('click', () => {
+    menuBtn?.addEventListener('click', () => {
       setDrawer(!drawer?.classList.contains('open'));
     });
 
-    drawer?.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setDrawer(false));
+    drawer?.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setDrawer(false));
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 820 && drawer?.classList.contains('open')) {
+      if (window.innerWidth > 760 && drawer?.classList.contains('open')) {
         setDrawer(false);
       }
     });
   }
 
   /* ------------------------------------------------------------------
-     1. Custom Viewfinder Reticle Cursor (Smooth Exponential Lerp)
+     Serene Full-Bleed Hero Crossfade
   ------------------------------------------------------------------ */
-  const cursor = {
-    el: document.getElementById('cursor-reticle'),
-    label: document.getElementById('cursor-label'),
-    tx: -100,
-    ty: -100,
-    x: -100,
-    y: -100,
-    mode: 'default',
-    text: ''
-  };
+  function initHero() {
+    const media = document.getElementById('hero-media');
+    const pager = document.getElementById('hero-pager');
+    const kicker = document.getElementById('hero-kicker');
+    const title = document.getElementById('hero-title');
+    const sub = document.getElementById('hero-sub');
 
-  function setCursorState(mode, text = '') {
-    if (!cursor.el || !finePointer) return;
-    cursor.el.classList.remove('is-btn', 'is-spine', 'is-label');
-    if (mode === 'btn') cursor.el.classList.add('is-btn');
-    if (mode === 'spine') cursor.el.classList.add('is-spine');
-    if (mode === 'label') {
-      cursor.el.classList.add('is-label');
-      if (cursor.label) cursor.label.textContent = text;
-    }
-  }
+    if (kicker) kicker.textContent = cfg.hero.kicker;
+    if (title) title.textContent = cfg.hero.title;
+    if (sub) sub.textContent = cfg.hero.subtitle;
 
-  function initCursor() {
-    if (!finePointer || prefersReduced || !cursor.el) return;
-    document.body.classList.add('has-custom-cursor');
-    cursor.el.classList.add('visible');
+    const slides = cfg.hero.slides || [];
+    if (!media || slides.length === 0) return;
 
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        cursor.tx = e.clientX;
-        cursor.ty = e.clientY;
-        const hit = e.target;
-        if (!hit || !hit.closest) return;
-
-        const tagged = hit.closest('[data-cursor]');
-        if (tagged) {
-          setCursorState('label', tagged.getAttribute('data-cursor') || 'VIEW');
-          return;
-        }
-        if (hit.closest('.shelf-spine')) {
-          setCursorState('spine');
-          return;
-        }
-        if (hit.closest('a, button, input, select, textarea')) {
-          setCursorState('btn');
-          return;
-        }
-        setCursorState('default');
-      },
-      { passive: true }
-    );
-  }
-
-  /* ------------------------------------------------------------------
-     1B. Darkroom Shutter Preloader (Plays smoothly on load / refresh)
-  ------------------------------------------------------------------ */
-  function initShutterLoader() {
-    const loader = document.getElementById('shutter-loader');
-    const countEl = document.getElementById('shutter-count');
-    const fillEl = document.getElementById('shutter-bar-fill');
-
-    if (!loader || prefersReduced) {
-      loader?.classList.add('is-done');
-      document.body.classList.add('hero-ready');
-      return;
-    }
-
-    const duration = 680;
-    const t0 = performance.now();
-
-    function tick(now) {
-      const p = Math.min(1, (now - t0) / duration);
-      const eased = 1 - Math.pow(1 - p, 2.2);
-      const frame = Math.round(eased * 19);
-      if (countEl) countEl.textContent = String(frame).padStart(2, '0');
-      if (fillEl) fillEl.style.transform = `scaleX(${eased.toFixed(3)})`;
-
-      if (p < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        window.setTimeout(() => {
-          loader.classList.add('is-opening');
-          document.body.classList.add('hero-ready');
-          window.setTimeout(() => {
-            loader.classList.add('is-done');
-          }, 760);
-        }, 120);
-      }
-    }
-
-    requestAnimationFrame(tick);
-  }
-
-  /* ------------------------------------------------------------------
-     2. Full-Bleed Cinema Hero + Mechanical Aperture Wipe + Film Strip
-  ------------------------------------------------------------------ */
-  function initHeroCinema() {
-    const slidesWrap = document.getElementById('hero-slides');
-    const stripWrap = document.getElementById('hero-thumb-strip');
-    const indexLbl = document.getElementById('hero-index-label');
-    const stockLbl = document.getElementById('hero-stock-label');
-    const titleEl = document.getElementById('hero-title');
-    const prevBtn = document.getElementById('hero-prev');
-    const nextBtn = document.getElementById('hero-next');
-    const inspectBtn = document.getElementById('hero-inspect-btn');
-    const heroSection = document.getElementById('shelf');
-
-    const items = (cfg.shelf || []).slice(0, 6);
-    if (!slidesWrap || !stripWrap || items.length === 0) return;
-
-    // Build full-bleed slide layers
-    slidesWrap.innerHTML = items
+    media.innerHTML = slides
       .map(
-        (item, i) => `
-      <div class="hero-slide-layer ${i === 0 ? 'is-active' : ''}" data-slide="${i}">
-        <img src="${esc(item.src)}" alt="${esc(item.title)}" loading="eager" />
-      </div>`
+        (s, i) =>
+          `<img class="hero-slide ${i === 0 ? 'active' : ''}" src="${esc(s.src)}" alt="${esc(s.alt || 'EMP1R9')}" />`
       )
       .join('');
 
-    // Build clean contact-strip thumbnail selectors
-    stripWrap.innerHTML = items
+    const imgs = Array.from(media.querySelectorAll('.hero-slide'));
+    let active = 0;
+    let timer = null;
+
+    if (pager && slides.length > 1) {
+      pager.innerHTML = slides
+        .map(
+          (_, i) =>
+            `<button type="button" class="hero-dot ${i === 0 ? 'active' : ''}" data-dot="${i}" aria-label="Show slide ${i + 1}"></button>`
+        )
+        .join('');
+    }
+    const dots = pager ? Array.from(pager.querySelectorAll('.hero-dot')) : [];
+
+    const show = (next) => {
+      active = (next + slides.length) % slides.length;
+      imgs.forEach((im, i) => im.classList.toggle('active', i === active));
+      dots.forEach((d, i) => d.classList.toggle('active', i === active));
+    };
+
+    const startAuto = () => {
+      window.clearInterval(timer);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = window.setInterval(() => show(active + 1), 6500);
+    };
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        show(Number(dot.dataset.dot));
+        startAuto();
+      });
+    });
+
+    if (slides.length > 1) startAuto();
+  }
+
+  /* ------------------------------------------------------------------
+     Intro Statement & Featured Stories
+  ------------------------------------------------------------------ */
+  function initIntro() {
+    const q = document.getElementById('intro-quote');
+    const n = document.getElementById('intro-note');
+    if (q) q.textContent = cfg.intro.quote;
+    if (n) n.textContent = cfg.intro.note;
+  }
+
+  function initStories() {
+    const grid = document.getElementById('stories-grid');
+    if (!grid) return;
+
+    grid.innerHTML = cfg.stories
       .map(
-        (item, i) => `
-      <button type="button" class="hero-thumb ${i === 0 ? 'active' : ''}" data-thumb="${i}" role="tab" aria-selected="${i === 0}" aria-label="Show ${esc(item.title)}">
-        <img src="${esc(item.src)}" alt="" loading="eager" />
-        <span class="hero-thumb-num">${String(i + 1).padStart(2, '0')}</span>
-        <span class="hero-thumb-prog"><span></span></span>
+        (s, idx) => `
+      <button type="button" class="story-card reveal" data-story="${idx}" aria-label="Open ${esc(s.title)} gallery">
+        <div class="story-media">
+          <img src="${esc(s.coverSrc)}" alt="${esc(s.title)}" loading="lazy" />
+        </div>
+        <div class="story-meta">
+          <span>${esc(s.category)}</span>
+          <span>${s.slides.length} Frames</span>
+        </div>
+        <h3 class="story-title">${esc(s.title)}</h3>
+        <p class="story-desc">${esc(s.description)}</p>
+        <span class="text-link">View Series</span>
       </button>`
       )
       .join('');
 
-    const layers = Array.from(slidesWrap.querySelectorAll('.hero-slide-layer'));
-    const thumbs = Array.from(stripWrap.querySelectorAll('.hero-thumb'));
-    let activeIdx = 0;
-    let timer = null;
-    let hovered = false;
-
-    function animateTitle(newText) {
-      if (!titleEl) return;
-      titleEl.innerHTML = `<span class="hero-line">${esc(newText)}.</span>`;
-      const line = titleEl.querySelector('.hero-line');
-      if (!prefersReduced && line && line.animate) {
-        line.animate(
-          [
-            { transform: 'translateY(108%)', opacity: 0.15 },
-            { transform: 'translateY(0%)', opacity: 1 }
-          ],
-          { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' }
+    grid.querySelectorAll('[data-story]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const story = cfg.stories[Number(card.dataset.story)];
+        if (!story) return;
+        openModal(
+          story.slides.map((sl) => ({ src: sl.src, title: sl.title, caption: sl.caption })),
+          0
         );
-      }
-    }
-
-    function goTo(nextIdx) {
-      const target = ((nextIdx % items.length) + items.length) % items.length;
-      if (target === activeIdx) {
-        restartAuto();
-        return;
-      }
-
-      const prevLayer = layers[activeIdx];
-      const nextLayer = layers[target];
-
-      layers.forEach((l) => l.classList.remove('is-prev', 'is-active'));
-      prevLayer?.classList.add('is-prev');
-      // Force clean reflow so clip-path aperture wipe triggers smoothly every time
-      if (nextLayer) {
-        void nextLayer.offsetWidth;
-        nextLayer.classList.add('is-active');
-      }
-
-      thumbs.forEach((t, i) => {
-        const isAct = i === target;
-        t.classList.toggle('active', isAct);
-        t.setAttribute('aria-selected', String(isAct));
-        // Restart CSS progress bar animation cleanly
-        const bar = t.querySelector('.hero-thumb-prog span');
-        if (bar && isAct) {
-          bar.style.animation = 'none';
-          void bar.offsetWidth;
-          bar.style.animation = '';
-        }
-      });
-
-      activeIdx = target;
-      const item = items[activeIdx];
-      if (indexLbl) {
-        indexLbl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
-      }
-      if (stockLbl) {
-        stockLbl.textContent = item.meta.toUpperCase();
-      }
-      animateTitle(item.title);
-      restartAuto();
-    }
-
-    function restartAuto() {
-      window.clearInterval(timer);
-      if (prefersReduced || hovered) return;
-      timer = window.setInterval(() => {
-        if (!document.body.classList.contains('modal-open')) {
-          goTo(activeIdx + 1);
-        }
-      }, 6000);
-    }
-
-    thumbs.forEach((t) => {
-      t.addEventListener('click', () => goTo(Number(t.dataset.thumb)));
-    });
-
-    prevBtn?.addEventListener('click', () => goTo(activeIdx - 1));
-    nextBtn?.addEventListener('click', () => goTo(activeIdx + 1));
-    inspectBtn?.addEventListener('click', () => openShelfLightbox(activeIdx));
-
-    stripWrap.addEventListener('mouseenter', () => {
-      hovered = true;
-      window.clearInterval(timer);
-    });
-    stripWrap.addEventListener('mouseleave', () => {
-      hovered = false;
-      restartAuto();
-    });
-
-    // Mobile swipe support on hero
-    let touchX = 0;
-    heroSection?.addEventListener(
-      'touchstart',
-      (e) => {
-        touchX = e.touches[0].clientX;
-      },
-      { passive: true }
-    );
-    heroSection?.addEventListener(
-      'touchend',
-      (e) => {
-        const dx = e.changedTouches[0].clientX - touchX;
-        if (Math.abs(dx) > 52) {
-          goTo(dx < 0 ? activeIdx + 1 : activeIdx - 1);
-        }
-      },
-      { passive: true }
-    );
-
-    // Keyboard navigation when hero is visible & modal closed
-    document.addEventListener('keydown', (e) => {
-      if (document.body.classList.contains('modal-open')) return;
-      if (window.scrollY > (heroSection?.offsetHeight || 600) * 0.65) return;
-      if (e.key === 'ArrowRight') goTo(activeIdx + 1);
-      if (e.key === 'ArrowLeft') goTo(activeIdx - 1);
-    });
-
-    // Dedicated smooth rAF loop for desktop viewfinder reticle cursor
-    if (finePointer && !prefersReduced && cursor.el) {
-      let lastT = performance.now();
-      const cursorLoop = (now) => {
-        const dt = Math.min(0.05, (now - lastT) / 1000);
-        lastT = now;
-        const ck = 1 - Math.exp(-16 * dt);
-        cursor.x += (cursor.tx - cursor.x) * ck;
-        cursor.y += (cursor.ty - cursor.y) * ck;
-        cursor.el.style.transform = `translate3d(${cursor.x}px, ${cursor.y}px, 0)`;
-        requestAnimationFrame(cursorLoop);
-      };
-      requestAnimationFrame(cursorLoop);
-    }
-
-    restartAuto();
-  }
-
-  /* ------------------------------------------------------------------
-     3. Scroll-Illuminated Manifesto (ash -> bone on scroll!)
-  ------------------------------------------------------------------ */
-  function initManifesto() {
-    const el = document.getElementById('manifesto-statement');
-    const note = document.getElementById('manifesto-note');
-    if (note) note.textContent = cfg.manifesto.note;
-    if (!el) return;
-
-    const rawWords = cfg.manifesto.statement.split(/\s+/);
-    const spans = rawWords.map((w) => {
-      const isEm = /^\*.*\*[.,!?]?$/.test(w);
-      const clean = w.replace(/\*/g, '');
-      const sp = document.createElement('span');
-      sp.className = `manifesto-word${isEm ? ' is-em' : ''}`;
-      sp.textContent = `${clean} `;
-      el.appendChild(sp);
-      return sp;
-    });
-
-    if (prefersReduced) {
-      spans.forEach((s) => s.classList.add('is-lit'));
-      return;
-    }
-
-    const section = document.getElementById('manifesto');
-    const update = () => {
-      if (!section) return;
-      const rect = section.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      const start = vh * 0.85;
-      const end = vh * 0.2;
-      const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end + rect.height * 0.25)));
-      const litCount = Math.round(progress * (spans.length + 2));
-      spans.forEach((sp, i) => {
-        sp.classList.toggle('is-lit', i < litCount);
-      });
-    };
-
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-  }
-
-  /* ------------------------------------------------------------------
-     4. Featured Stories — 4 Alternating Print-Fan Chapters
-  ------------------------------------------------------------------ */
-  function initChapters() {
-    const list = document.getElementById('chapters-list');
-    if (!list) return;
-
-    list.innerHTML = cfg.stories
-      .map(
-        (st, idx) => `
-      <article class="chapter-row reveal-in ${idx % 2 === 1 ? 'is-flipped' : ''}">
-        <span class="chapter-bg-num" aria-hidden="true">${esc(st.num)}</span>
-        <button type="button" class="chapter-media-deck" data-chapter-idx="${idx}" data-cursor="FLIP ${String(st.slides.length).padStart(2, '0')}" aria-label="Open ${esc(st.title.replace(/<[^>]+>/g, ''))} carousel">
-          <div class="deck-card deck-back-2"><img src="${esc(st.back2)}" alt="" loading="lazy" /></div>
-          <div class="deck-card deck-back-1"><img src="${esc(st.back1)}" alt="" loading="lazy" /></div>
-          <div class="deck-card deck-front">
-            <img src="${esc(st.coverSrc)}" alt="${esc(st.title.replace(/<[^>]+>/g, ''))}" loading="lazy" />
-            <span class="deck-stamp">${st.slides.length} Frames · Roll ${esc(st.num)}</span>
-          </div>
-        </button>
-        <div class="chapter-copy">
-          <div class="chapter-meta">
-            <span>${esc(st.num)} / ${esc(st.category)}</span>
-            <span>${esc(st.location)}</span>
-          </div>
-          <h3 class="chapter-title">${st.title}</h3>
-          <p class="chapter-excerpt">${esc(st.excerpt)}</p>
-          <button type="button" class="chapter-trigger" data-chapter-idx="${idx}">
-            Open Carousel Spread <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </article>`
-      )
-      .join('');
-
-    list.querySelectorAll('[data-chapter-idx]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        openChapterLightbox(Number(btn.getAttribute('data-chapter-idx')));
       });
     });
   }
 
   /* ------------------------------------------------------------------
-     5. Contact Sheet / Open Spread + Grease-Pencil Shortlist Selects
+     Portfolio Filters & Clean Gallery Grid
   ------------------------------------------------------------------ */
-  const selects = new Set();
-
-  let inCallSheet = false;
-
-  function syncShortlistUI() {
-    const tray = document.getElementById('shortlist-tray');
-    const trayCount = document.getElementById('tray-count-text');
-    const csBox = document.getElementById('cs-shortlist-box');
-
-    const count = selects.size;
-    tray?.classList.toggle('show', count > 0 && !inCallSheet);
-    if (trayCount) {
-      trayCount.textContent = `${String(count).padStart(2, '0')} ${count === 1 ? 'Select' : 'Selects'} Marked`;
-    }
-
-    if (csBox) {
-      if (count === 0) {
-        csBox.innerHTML = `<span class="cs-empty-hint">Mark frames on the Contact Sheet above to attach style references.</span>`;
-      } else {
-        const chips = Array.from(selects)
-          .map((id) => {
-            const f = cfg.portfolio.find((p) => p.id === id);
-            return `<span class="cs-chip">${esc(id)} · ${esc(f?.title || '')}</span>`;
-          })
-          .join('');
-        csBox.innerHTML = chips;
-      }
-    }
-  }
-
-  function initArchive() {
-    const grid = document.getElementById('archive-grid');
-    const filters = document.getElementById('archive-filters');
-    const btnSheet = document.getElementById('view-sheet');
-    const btnSpread = document.getElementById('view-spread');
-    const trayClear = document.getElementById('tray-clear');
+  function initPortfolio() {
+    const bar = document.getElementById('filter-bar');
+    const grid = document.getElementById('portfolio-grid');
     if (!grid) return;
 
-    const counts = {
-      all: cfg.portfolio.length,
-      weddings: cfg.portfolio.filter((p) => p.category === 'weddings').length,
-      editorial: cfg.portfolio.filter((p) => p.category === 'editorial').length,
-      events: cfg.portfolio.filter((p) => p.category === 'events').length
-    };
+    const tabs = [
+      ['all', 'All'],
+      ['weddings', 'Weddings & Pre-Weddings'],
+      ['editorial', 'Editorial & Portraits'],
+      ['events', 'Events & Concerts']
+    ];
 
-    if (filters) {
-      const defs = [
-        ['all', 'All'],
-        ['weddings', 'Weddings'],
-        ['editorial', 'Editorial'],
-        ['events', 'Events']
-      ];
-      filters.innerHTML = defs
+    if (bar) {
+      bar.innerHTML = tabs
         .map(
           ([key, label], i) =>
-            `<button type="button" class="filter-btn ${i === 0 ? 'active' : ''}" data-filter="${key}" role="tab" aria-selected="${i === 0}">${label}<sup>${counts[key]}</sup></button>`
+            `<button type="button" class="filter-tab ${i === 0 ? 'active' : ''}" data-filter="${key}" role="tab" aria-selected="${i === 0}">${label}</button>`
         )
         .join('');
     }
-
-    // Hand-drawn SVG wax-pencil mark around keeper frames (authentic grease-pencil corner frame + subtle loop)
-    const waxSvg = `<svg class="wax-ring" viewBox="0 0 200 150" preserveAspectRatio="none" aria-hidden="true">
-      <rect x="3" y="3" width="194" height="144" fill="none" stroke="#D63A1F" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
-      <path d="M18 14 Q 100 4 182 14 Q 194 75 182 136 Q 100 146 18 136 Q 6 75 18 14 Z"
-            fill="none" stroke="#D63A1F" stroke-width="1.35" stroke-linecap="round" stroke-dasharray="6 4" opacity="0.72" vector-effect="non-scaling-stroke"/>
-    </svg>`;
 
     grid.innerHTML = cfg.portfolio
       .map(
         (item, idx) => `
-      <div class="frame-card" data-category="${esc(item.category)}" data-frame-id="${esc(item.id)}">
-        <div class="frame-edge-top">
-          <span>▸ ${esc(item.id)}</span>
-          <span>${esc(item.stock)}</span>
-        </div>
-        <button type="button" class="frame-media-btn" data-port-idx="${idx}" data-cursor="VIEW" aria-label="View ${esc(item.title)}">
-          ${waxSvg}
+      <button type="button" class="port-card reveal" data-cat="${esc(item.category)}" data-idx="${idx}" aria-label="View ${esc(item.title)}">
+        <div class="port-media">
           <img src="${esc(item.src)}" alt="${esc(item.title)}" loading="lazy" />
-        </button>
-        <div class="frame-edge-bottom">
-          <div>
-            <div class="frame-title">${esc(item.title)}</div>
-            <div class="frame-cat">${esc(item.categoryLabel)}</div>
-          </div>
-          <button type="button" class="select-mark-btn" data-mark-id="${esc(item.id)}" aria-pressed="false" aria-label="Mark ${esc(item.title)} as reference select">
-            <span class="mark-glyph">○</span>
-            <span class="mark-text">Mark</span>
-          </button>
         </div>
-      </div>`
+        <div class="port-caption">
+          <span class="port-title">${esc(item.title)}</span>
+          <span class="port-tag">${esc(item.categoryLabel)}</span>
+        </div>
+      </button>`
       )
       .join('');
 
-    // Open lightbox on photo click
-    grid.querySelectorAll('[data-port-idx]').forEach((btn) => {
+    grid.querySelectorAll('[data-idx]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        openPortfolioLightbox(Number(btn.getAttribute('data-port-idx')));
+        openModal(
+          cfg.portfolio.map((p) => ({ src: p.src, title: p.title, caption: p.caption })),
+          Number(btn.dataset.idx)
+        );
       });
     });
 
-    // Red china-marker select toggle
-    grid.querySelectorAll('[data-mark-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-mark-id');
-        const card = btn.closest('.frame-card');
-        if (selects.has(id)) {
-          selects.delete(id);
-          card?.classList.remove('is-selected');
-          btn.setAttribute('aria-pressed', 'false');
-          btn.querySelector('.mark-glyph').textContent = '○';
-          btn.querySelector('.mark-text').textContent = 'Mark';
-        } else {
-          selects.add(id);
-          card?.classList.add('is-selected');
-          btn.setAttribute('aria-pressed', 'true');
-          btn.querySelector('.mark-glyph').textContent = '●';
-          btn.querySelector('.mark-text').textContent = 'Marked';
-        }
-        syncShortlistUI();
-      });
-    });
-
-    trayClear?.addEventListener('click', () => {
-      selects.clear();
-      grid.querySelectorAll('.frame-card.is-selected').forEach((card) => {
-        card.classList.remove('is-selected');
-        const b = card.querySelector('.select-mark-btn');
-        if (b) {
-          b.setAttribute('aria-pressed', 'false');
-          b.querySelector('.mark-glyph').textContent = '○';
-          b.querySelector('.mark-text').textContent = 'Mark';
-        }
-      });
-      syncShortlistUI();
-    });
-
-    // Category filters
-    filters?.querySelectorAll('.filter-btn').forEach((tab) => {
+    bar?.querySelectorAll('.filter-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
-        const f = tab.getAttribute('data-filter');
-        filters.querySelectorAll('.filter-btn').forEach((t) => {
+        const f = tab.dataset.filter;
+        bar.querySelectorAll('.filter-tab').forEach((t) => {
           const active = t === tab;
           t.classList.toggle('active', active);
           t.setAttribute('aria-selected', String(active));
         });
-        grid.querySelectorAll('.frame-card').forEach((card) => {
-          const show = f === 'all' || card.getAttribute('data-category') === f;
+        grid.querySelectorAll('.port-card').forEach((card) => {
+          const show = f === 'all' || card.dataset.cat === f;
           card.classList.toggle('is-hidden', !show);
         });
       });
     });
-
-    // View mode switch (Contact Sheet vs Open Spread)
-    const setView = (mode) => {
-      grid.classList.toggle('mode-sheet', mode === 'sheet');
-      grid.classList.toggle('mode-spread', mode === 'spread');
-      btnSheet?.classList.toggle('active', mode === 'sheet');
-      btnSpread?.classList.toggle('active', mode === 'spread');
-      btnSheet?.setAttribute('aria-pressed', String(mode === 'sheet'));
-      btnSpread?.setAttribute('aria-pressed', String(mode === 'spread'));
-    };
-
-    btnSheet?.addEventListener('click', () => setView('sheet'));
-    btnSpread?.addEventListener('click', () => setView('spread'));
   }
 
   /* ------------------------------------------------------------------
-     6. Screening Room — Films & Hanging Darkroom Reels
+     Films & Reels
   ------------------------------------------------------------------ */
-  const playSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
+  const playIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
 
-  function initScreeningRoom() {
-    const featEl = document.getElementById('featured-cinema');
-    const secEl = document.getElementById('secondary-films');
-    const reelsEl = document.getElementById('reels-grid');
+  function initFilms() {
+    const feat = document.getElementById('featured-film');
+    const sec = document.getElementById('secondary-films');
+    const reels = document.getElementById('reels-grid');
 
-    if (featEl && cfg.films.featured) {
+    if (feat && cfg.films.featured) {
       const f = cfg.films.featured;
-      featEl.innerHTML = `
-        <button type="button" class="cinema-frame-btn" id="play-featured" data-cursor="PLAY ▸" aria-label="Play ${esc(f.title)}">
-          <div class="gate-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-          <span class="play-disc" aria-hidden="true">${playSvg}</span>
+      feat.innerHTML = `
+        <button type="button" class="film-btn ratio-16-9" id="feat-film-btn" aria-label="Play ${esc(f.title)}">
           <img src="${esc(f.posterSrc)}" alt="${esc(f.title)}" loading="lazy" />
+          <span class="play-circle" aria-hidden="true">${playIcon}</span>
         </button>
-        <div class="cinema-caption-bar">
-          <div>
-            <h3 class="cinema-title">${esc(f.title)}</h3>
-            <p class="cinema-desc">${esc(f.description)}</p>
-          </div>
-          <div class="cinema-tc">${esc(f.timecode)}</div>
-        </div>
-      `;
-      document.getElementById('play-featured')?.addEventListener('click', () => {
-        openVideoLightbox({
-          id: f.id,
-          title: f.title,
-          caption: f.description,
-          posterSrc: f.posterSrc,
-          videoSrc: f.videoSrc
-        });
-      });
+        <div>
+          <p class="label">${esc(f.duration)}</p>
+          <h3 class="film-info-title">${esc(f.title)}</h3>
+          <p class="film-info-desc">${esc(f.description)}</p>
+          <button type="button" class="btn btn-light" id="feat-film-cta">Watch Film</button>
+        </div>`;
+
+      const openFeat = () =>
+        openModal([{ mode: 'video', title: f.title, caption: f.description, posterSrc: f.posterSrc, videoSrc: f.videoSrc }], 0);
+      document.getElementById('feat-film-btn')?.addEventListener('click', openFeat);
+      document.getElementById('feat-film-cta')?.addEventListener('click', openFeat);
     }
 
-    if (secEl) {
-      secEl.innerHTML = (cfg.films.secondary || [])
+    if (sec) {
+      sec.innerHTML = (cfg.films.secondary || [])
         .map(
-          (film, i) => `
-        <button type="button" class="sec-film-card" data-sec-idx="${i}" data-cursor="PLAY ▸" aria-label="Play ${esc(film.title)}">
-          <div class="sec-film-media">
-            <span class="play-disc sm" aria-hidden="true">${playSvg}</span>
-            <img src="${esc(film.posterSrc)}" alt="${esc(film.title)}" loading="lazy" />
+          (f, i) => `
+        <button type="button" data-sec="${i}" aria-label="Play ${esc(f.title)}">
+          <div class="film-btn ratio-16-9">
+            <img src="${esc(f.posterSrc)}" alt="${esc(f.title)}" loading="lazy" />
+            <span class="play-circle sm" aria-hidden="true">${playIcon}</span>
           </div>
           <div class="sec-film-meta">
-            <h4 class="sec-film-title">${esc(film.title)}</h4>
-            <span class="sec-film-dur">${esc(film.duration)}</span>
+            <h4 class="sec-film-title">${esc(f.title)}</h4>
+            <span class="sec-film-dur">${esc(f.duration)}</span>
           </div>
         </button>`
         )
         .join('');
 
-      secEl.querySelectorAll('[data-sec-idx]').forEach((btn) => {
+      sec.querySelectorAll('[data-sec]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const film = cfg.films.secondary[Number(btn.getAttribute('data-sec-idx'))];
-          openVideoLightbox({
-            id: film.id,
-            title: film.title,
-            caption: film.caption,
-            posterSrc: film.posterSrc,
-            videoSrc: film.videoSrc
-          });
+          const f = cfg.films.secondary[Number(btn.dataset.sec)];
+          openModal([{ mode: 'video', title: f.title, caption: f.caption, posterSrc: f.posterSrc, videoSrc: f.videoSrc }], 0);
         });
       });
     }
 
-    if (reelsEl) {
-      reelsEl.innerHTML = (cfg.reels || [])
+    if (reels) {
+      reels.innerHTML = (cfg.reels || [])
         .map(
-          (reel, i) => `
-        <button type="button" class="hanging-reel" data-reel-idx="${i}" data-cursor="PLAY ▸" aria-label="Screen ${esc(reel.title)}">
-          <span class="reel-clip" aria-hidden="true"></span>
-          <div class="hanging-media">
-            <span class="play-disc sm" aria-hidden="true">${playSvg}</span>
-            <img src="${esc(reel.posterSrc)}" alt="${esc(reel.title)}" loading="lazy" />
+          (r, i) => `
+        <button type="button" class="reel-card" data-reel="${i}" aria-label="Preview ${esc(r.title)}">
+          <div class="film-btn ratio-9-16">
+            <img src="${esc(r.posterSrc)}" alt="${esc(r.title)}" loading="lazy" />
+            <span class="play-circle sm" aria-hidden="true">${playIcon}</span>
           </div>
-          <div class="hanging-meta">
-            <div class="hanging-tag">${esc(reel.tag)}</div>
-            <div class="hanging-name">${esc(reel.title)}</div>
+          <div class="reel-meta">
+            <div class="reel-tag">${esc(r.tag)}</div>
+            <div class="reel-title">${esc(r.title)}</div>
           </div>
         </button>`
         )
         .join('');
 
-      reelsEl.querySelectorAll('[data-reel-idx]').forEach((btn) => {
+      reels.querySelectorAll('[data-reel]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const reel = cfg.reels[Number(btn.getAttribute('data-reel-idx'))];
-          openVideoLightbox({
-            id: reel.id,
-            title: reel.title,
-            caption: `${reel.tag} — ready for MP4 or Instagram link.`,
-            posterSrc: reel.posterSrc,
-            videoSrc: reel.videoSrc,
-            instagramUrl: reel.instagramUrl
-          });
+          const r = cfg.reels[Number(btn.dataset.reel)];
+          openModal(
+            [
+              {
+                mode: 'video',
+                title: r.title,
+                caption: `${r.tag} reel.`,
+                posterSrc: r.posterSrc,
+                videoSrc: r.videoSrc,
+                instagramUrl: r.instagramUrl
+              }
+            ],
+            0
+          );
         });
       });
     }
   }
 
   /* ------------------------------------------------------------------
-     7. Monograph, Dual IG Worlds, Process Timeline & FAQ Ledger
+     About, FAQ & Inquiry Form
   ------------------------------------------------------------------ */
-  function initMonograph() {
-    const body = document.getElementById('about-paragraphs');
-    const worlds = document.getElementById('worlds-pair');
-    const tl = document.getElementById('timeline-rail');
-    const faqEl = document.getElementById('faq-ledger');
+  function initAboutAndFaq() {
+    const photo = document.getElementById('about-photo');
+    const paras = document.getElementById('about-paragraphs');
     const fName = document.getElementById('founder-name');
     const fRole = document.getElementById('founder-role');
+    const aboutIg = document.getElementById('about-ig');
+    const faqList = document.getElementById('faq-list');
 
+    if (photo) photo.src = cfg.about.portraitSrc;
     if (fName) fName.textContent = cfg.about.founderName;
     if (fRole) fRole.textContent = cfg.about.founderRole;
-    if (body) body.innerHTML = cfg.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('');
-
-    if (worlds) {
-      worlds.innerHTML = cfg.contact.instagram
+    if (paras) paras.innerHTML = cfg.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('');
+    if (aboutIg) {
+      aboutIg.innerHTML = cfg.contact.instagram
         .map(
-          (ig) => `
-        <a class="world-link" href="${safeHref(ig.url)}" target="_blank" rel="noopener noreferrer">
-          <div class="world-handle">${esc(ig.handle)} <span>↗</span></div>
-          <div class="world-desc">${esc(ig.label)}</div>
-        </a>`
+          (ig) =>
+            `<a class="text-link" href="${safeHref(ig.url)}" target="_blank" rel="noopener noreferrer">${esc(ig.handle)}</a>`
         )
         .join('');
     }
 
-    if (tl) {
-      tl.innerHTML = cfg.process
+    if (faqList) {
+      faqList.innerHTML = cfg.faqs
         .map(
-          (p) => `
-        <div class="tl-step">
-          <div class="tl-num">${esc(p.num)}</div>
-          <h3 class="tl-title">${esc(p.title)}</h3>
-          <p class="tl-desc">${esc(p.desc)}</p>
-        </div>`
-        )
-        .join('');
-    }
-
-    if (faqEl) {
-      faqEl.innerHTML = cfg.faqs
-        .map(
-          (f, idx) => `
-        <div class="faq-row ${idx === 0 ? 'open' : ''}">
-          <button type="button" class="faq-trigger" aria-expanded="${idx === 0}" aria-controls="faq-p-${idx}">
-            <span class="faq-code">Q.0${idx + 1}</span>
-            <span class="faq-q-text">${esc(f.q)}</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
+          (item, idx) => `
+        <div class="faq-item ${idx === 0 ? 'open' : ''}">
+          <button type="button" class="faq-q" aria-expanded="${idx === 0}" aria-controls="faq-a-${idx}">
+            <span>${esc(item.q)}</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
-          <div class="faq-panel" id="faq-p-${idx}">
-            <div class="faq-panel-inner">
-              <p>${esc(f.a)}</p>
-            </div>
+          <div class="faq-a" id="faq-a-${idx}">
+            <div class="faq-a-inner"><p>${esc(item.a)}</p></div>
           </div>
         </div>`
         )
         .join('');
 
-      faqEl.querySelectorAll('.faq-trigger').forEach((btn) => {
+      faqList.querySelectorAll('.faq-q').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const row = btn.closest('.faq-row');
-          const wasOpen = row.classList.contains('open');
-          faqEl.querySelectorAll('.faq-row').forEach((r) => {
-            r.classList.remove('open');
-            r.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+          const item = btn.closest('.faq-item');
+          const wasOpen = item.classList.contains('open');
+          faqList.querySelectorAll('.faq-item').forEach((el) => {
+            el.classList.remove('open');
+            el.querySelector('.faq-q')?.setAttribute('aria-expanded', 'false');
           });
           if (!wasOpen) {
-            row.classList.add('open');
+            item.classList.add('open');
             btn.setAttribute('aria-expanded', 'true');
           }
         });
@@ -844,32 +386,29 @@
     }
   }
 
-  /* ------------------------------------------------------------------
-     8. Call Sheet Contact & WhatsApp Dispatch Form
-  ------------------------------------------------------------------ */
-  function initCallSheet() {
-    const phoneEl = document.getElementById('cs-phone');
-    const emailEl = document.getElementById('cs-email');
-    const cityEl = document.getElementById('cs-city');
-    const footerIg = document.getElementById('footer-ig-links');
+  function initInquiry() {
+    const phoneEl = document.getElementById('contact-phone');
+    const emailEl = document.getElementById('contact-email');
+    const cityEl = document.getElementById('contact-city');
+    const bookingEl = document.getElementById('booking-note');
+    const footerIg = document.getElementById('footer-ig');
     const yearEl = document.getElementById('footer-year');
 
     const cleanPhone = String(cfg.contact.whatsappNumber || '').replace(/\D/g, '');
-    if (phoneEl) {
-      phoneEl.innerHTML = cleanPhone
-        ? `<a href="https://wa.me/${cleanPhone}" target="_blank" rel="noopener noreferrer">${esc(cfg.contact.whatsappDisplay)} ↗</a>`
-        : esc(cfg.contact.whatsappDisplay);
-    }
-    if (emailEl) {
-      emailEl.innerHTML = `<a href="mailto:${esc(cfg.contact.email)}">${esc(cfg.contact.email)}</a>`;
-    }
+    if (bookingEl) bookingEl.textContent = cfg.contact.bookingNote;
     if (cityEl) cityEl.textContent = `${cfg.brand.city} · Worldwide`;
     if (yearEl) yearEl.textContent = cfg.brand.year;
+    if (phoneEl) {
+      phoneEl.innerHTML = `<a href="https://wa.me/${cleanPhone}" target="_blank" rel="noopener noreferrer">${esc(cfg.contact.whatsappDisplay)}</a>`;
+    }
+    if (emailEl) {
+      emailEl.innerHTML = `<a href="mailto:${cfg.contact.email}">${esc(cfg.contact.email)}</a>`;
+    }
     if (footerIg) {
       footerIg.innerHTML = cfg.contact.instagram
         .map(
           (ig) =>
-            `<a href="${safeHref(ig.url)}" target="_blank" rel="noopener noreferrer">${esc(ig.handle)} ↗</a>`
+            `<a href="${safeHref(ig.url)}" target="_blank" rel="noopener noreferrer">${esc(ig.handle)} — ${esc(ig.label)}</a>`
         )
         .join('');
     }
@@ -878,12 +417,12 @@
     const status = document.getElementById('form-status');
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
-      let ok = true;
+      let valid = true;
 
       const setErr = (id, msg) => {
         const el = document.getElementById(id);
         if (el) el.textContent = msg;
-        if (msg) ok = false;
+        if (msg) valid = false;
       };
 
       const name = form.querySelector('#inq-name').value.trim();
@@ -895,53 +434,42 @@
       const message = form.querySelector('#inq-message').value.trim();
 
       setErr('err-name', name.length < 2 ? 'Please enter your name.' : '');
-      setErr('err-phone', phone.length < 7 ? 'Please enter a valid WhatsApp / phone number.' : '');
-      setErr(
-        'err-email',
-        email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Enter a valid email address.' : ''
-      );
-      setErr('err-service', !service ? 'Please select a discipline.' : '');
-      if (!ok) return;
+      setErr('err-phone', phone.length < 7 ? 'Please enter a valid phone number.' : '');
+      setErr('err-email', email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Please enter a valid email.' : '');
+      setErr('err-service', !service ? 'Please select a service.' : '');
+      if (!valid) return;
 
-      const selectLabels = Array.from(selects)
-        .map((id) => {
-          const item = cfg.portfolio.find((p) => p.id === id);
-          return item ? `${id} (${item.title})` : id;
-        })
-        .join(', ');
-
-      const brief = [
-        'EMP1R9 CALL SHEET INQUIRY',
+      const summary = [
+        'EMP1R9 Inquiry',
         `Name: ${name}`,
-        `WhatsApp: ${phone}`,
+        `WhatsApp / Phone: ${phone}`,
         email ? `Email: ${email}` : null,
-        `Discipline: ${service}`,
+        `Service: ${service}`,
         dates ? `Date(s): ${dates}` : null,
         location ? `City / Venue: ${location}` : null,
-        selectLabels ? `Marked Selects: ${selectLabels}` : null,
-        message ? `Vision Notes: ${message}` : null
+        message ? `Details: ${message}` : null
       ]
         .filter(Boolean)
         .join('\n');
 
-      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(brief)}`;
-      const mailUrl = `mailto:${cfg.contact.email}?subject=${encodeURIComponent('EMP1R9 Booking Brief — ' + name)}&body=${encodeURIComponent(brief)}`;
+      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(summary)}`;
+      const mailUrl = `mailto:${cfg.contact.email}?subject=${encodeURIComponent('EMP1R9 Inquiry — ' + name)}&body=${encodeURIComponent(summary)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
+
       if (status) {
         status.innerHTML = `
-          <div>CALL SHEET DISPATCHED — Choose a gateway if WhatsApp didn't open:</div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;margin-top:0.6rem;align-items:center;">
-            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);text-decoration:underline;">Open WhatsApp ↗</a>
-            <a href="${mailUrl}" style="color:var(--bone);text-decoration:underline;">Send via Email ↗</a>
-            <button type="button" id="copy-brief-btn" style="color:var(--bone);border:1px solid var(--rule-dark-strong);padding:0.25rem 0.65rem;font-family:var(--font-mono);font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;">Copy Brief</button>
-          </div>
-        `;
+          <div>Your inquiry is ready. If WhatsApp did not open automatically, choose an option below:</div>
+          <div class="status-actions">
+            <a class="text-link" href="${waUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+            <a class="text-link" href="${mailUrl}">Send via Email</a>
+            <button type="button" class="status-copy-btn" id="copy-brief-btn">Copy Message</button>
+          </div>`;
         status.classList.add('show');
         document.getElementById('copy-brief-btn')?.addEventListener('click', async () => {
           const btn = document.getElementById('copy-brief-btn');
           try {
-            await navigator.clipboard.writeText(brief);
-            if (btn) btn.textContent = 'Copied ✓';
+            await navigator.clipboard.writeText(summary);
+            if (btn) btn.textContent = 'Copied';
           } catch (_) {
             if (btn) btn.textContent = 'Select & Copy';
           }
@@ -951,21 +479,22 @@
   }
 
   /* ------------------------------------------------------------------
-     9. Unified Darkroom Lightbox / Carousel / Video Modal
+     Lightbox / Carousel / Video Modal
   ------------------------------------------------------------------ */
   const modal = document.getElementById('lightbox-modal');
-  const modalFrame = document.getElementById('modal-frame');
-  const modalCounter = document.getElementById('modal-counter');
-  const modalTitle = document.getElementById('modal-title');
-  const modalCap = document.getElementById('modal-cap');
-  const modalRail = document.getElementById('modal-rail');
-  const modalPrev = document.getElementById('modal-prev');
-  const modalNext = document.getElementById('modal-next');
-  const modalClose = document.getElementById('modal-close');
+  const mMedia = document.getElementById('modal-media');
+  const mCounter = document.getElementById('modal-counter');
+  const mTitle = document.getElementById('modal-title');
+  const mCap = document.getElementById('modal-caption');
+  const mDots = document.getElementById('modal-dots');
+  const mPrev = document.getElementById('modal-prev');
+  const mNext = document.getElementById('modal-next');
+  const mClose = document.getElementById('modal-close');
 
-  let modalItems = [];
-  let modalIdx = 0;
+  let items = [];
+  let idx = 0;
   let lastFocus = null;
+  let touchX = 0;
 
   function parseVideo(url) {
     if (!url || !url.trim()) return null;
@@ -977,168 +506,117 @@
   }
 
   function renderModal() {
-    const item = modalItems[modalIdx];
-    if (!item || !modalFrame) return;
+    const it = items[idx];
+    if (!it) return;
+    const multi = items.length > 1;
+    mPrev.style.display = multi ? 'grid' : 'none';
+    mNext.style.display = multi ? 'grid' : 'none';
+    mCounter.textContent = multi
+      ? `${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`
+      : 'PREVIEW';
+    mTitle.textContent = it.title || '';
+    mCap.innerHTML = it.instagramUrl
+      ? `${esc(it.caption || '')}<a href="${safeHref(it.instagramUrl)}" target="_blank" rel="noopener noreferrer">View on Instagram</a>`
+      : esc(it.caption || '');
 
-    const multi = modalItems.length > 1;
-    modalPrev.style.display = multi ? 'grid' : 'none';
-    modalNext.style.display = multi ? 'grid' : 'none';
-
-    modalCounter.textContent = multi
-      ? `FRAME ${String(modalIdx + 1).padStart(2, '0')} / ${String(modalItems.length).padStart(2, '0')} · ${item.id || ''}`
-      : `SCREENING · ${item.id || 'PREVIEW'}`;
-
-    modalTitle.textContent = item.title || '';
-    modalCap.innerHTML = item.instagramUrl
-      ? `${esc(item.caption || '')}<a href="${safeHref(item.instagramUrl)}" target="_blank" rel="noopener noreferrer">Open on Instagram ↗</a>`
-      : esc(item.caption || '');
-
-    if (item.mode === 'video') {
-      const embed = parseVideo(item.videoSrc);
+    if (it.mode === 'video') {
+      const embed = parseVideo(it.videoSrc);
       if (embed?.type === 'iframe') {
-        modalFrame.innerHTML = `<iframe src="${embed.src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(item.title)}"></iframe>`;
+        mMedia.innerHTML = `<iframe src="${embed.src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(it.title)}"></iframe>`;
       } else if (embed?.type === 'video') {
-        modalFrame.innerHTML = `<video src="${esc(embed.src)}" controls autoplay playsinline poster="${esc(item.posterSrc || '')}"></video>`;
+        mMedia.innerHTML = `<video src="${esc(embed.src)}" controls autoplay playsinline poster="${esc(it.posterSrc || '')}"></video>`;
       } else {
-        modalFrame.innerHTML = `<img src="${esc(item.posterSrc)}" alt="${esc(item.title)}" />`;
+        mMedia.innerHTML = `<img src="${esc(it.posterSrc)}" alt="${esc(it.title)}" />`;
       }
     } else {
-      modalFrame.innerHTML = `<img src="${esc(item.src)}" alt="${esc(item.title)}" />`;
+      mMedia.innerHTML = `<img src="${esc(it.src)}" alt="${esc(it.title)}" />`;
     }
 
-    if (modalRail) {
-      modalRail.innerHTML = multi
-        ? modalItems
+    if (mDots) {
+      mDots.innerHTML = multi
+        ? items
             .map(
               (_, i) =>
-                `<button type="button" class="modal-dot ${i === modalIdx ? 'active' : ''}" data-md="${i}" aria-label="Go to slide ${i + 1}"></button>`
+                `<button type="button" class="modal-dot ${i === idx ? 'active' : ''}" data-md="${i}" aria-label="Slide ${i + 1}"></button>`
             )
             .join('')
         : '';
-      modalRail.querySelectorAll('[data-md]').forEach((d) => {
+      mDots.querySelectorAll('[data-md]').forEach((d) => {
         d.addEventListener('click', () => {
-          modalIdx = Number(d.getAttribute('data-md'));
+          idx = Number(d.dataset.md);
           renderModal();
         });
       });
     }
   }
 
-  function openModal(items, startIdx = 0) {
+  function openModal(list, start = 0) {
     lastFocus = document.activeElement;
-    modalItems = items;
-    modalIdx = startIdx;
+    items = list;
+    idx = start;
     renderModal();
     modal?.classList.add('open');
     modal?.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
-    modalClose?.focus();
+    mClose?.focus();
   }
 
   function closeModal() {
     modal?.classList.remove('open');
     modal?.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
-    if (modalFrame) modalFrame.innerHTML = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (mMedia) mMedia.innerHTML = '';
+    lastFocus?.focus?.();
   }
 
-  function openShelfLightbox(idx) {
-    openModal(
-      cfg.shelf.map((s) => ({ id: s.id, title: s.title, src: s.src, caption: `${s.stock} — ${s.caption}` })),
-      idx
-    );
-  }
-
-  function openChapterLightbox(idx) {
-    const ch = cfg.stories[idx];
-    if (!ch) return;
-    openModal(
-      ch.slides.map((sl) => ({ id: sl.id, title: sl.title, src: sl.src, caption: sl.caption })),
-      0
-    );
-  }
-
-  function openPortfolioLightbox(idx) {
-    openModal(
-      cfg.portfolio.map((p) => ({ id: p.id, title: p.title, src: p.src, caption: `${p.stock} — ${p.caption}` })),
-      idx
-    );
-  }
-
-  function openVideoLightbox(item) {
-    openModal([{ ...item, mode: 'video' }], 0);
-  }
-
-  modalClose?.addEventListener('click', closeModal);
-  modalPrev?.addEventListener('click', () => {
-    modalIdx = (modalIdx - 1 + modalItems.length) % modalItems.length;
-    renderModal();
-  });
-  modalNext?.addEventListener('click', () => {
-    modalIdx = (modalIdx + 1) % modalItems.length;
-    renderModal();
-  });
-  modal?.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
+  mClose?.addEventListener('click', closeModal);
+  mPrev?.addEventListener('click', () => { idx = (idx - 1 + items.length) % items.length; renderModal(); });
+  mNext?.addEventListener('click', () => { idx = (idx + 1) % items.length; renderModal(); });
+  modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  modal?.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  modal?.addEventListener('touchend', (e) => {
+    if (items.length <= 1) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 48) {
+      idx = (idx + (dx < 0 ? 1 : -1) + items.length) % items.length;
+      renderModal();
+    }
+  }, { passive: true });
   document.addEventListener('keydown', (e) => {
     if (!modal?.classList.contains('open')) return;
     if (e.key === 'Escape') closeModal();
-    if (e.key === 'ArrowRight' && modalItems.length > 1) {
-      modalIdx = (modalIdx + 1) % modalItems.length;
-      renderModal();
-    }
-    if (e.key === 'ArrowLeft' && modalItems.length > 1) {
-      modalIdx = (modalIdx - 1 + modalItems.length) % modalItems.length;
-      renderModal();
-    }
+    if (e.key === 'ArrowRight' && items.length > 1) { idx = (idx + 1) % items.length; renderModal(); }
+    if (e.key === 'ArrowLeft' && items.length > 1) { idx = (idx - 1 + items.length) % items.length; renderModal(); }
   });
 
-  /* ------------------------------------------------------------------
-     10. Scroll Reveals (IntersectionObserver — graceful fallback!)
-  ------------------------------------------------------------------ */
+  /* Subtle Scroll Reveal */
   function initReveals() {
-    const els = document.querySelectorAll('.reveal-in');
-    const csZone = document.getElementById('inquire');
-    if (csZone && 'IntersectionObserver' in window) {
-      const trayIo = new IntersectionObserver(
-        (entries) => {
-          inCallSheet = entries.some((en) => en.isIntersecting);
-          syncShortlistUI();
-        },
-        { threshold: 0.1 }
-      );
-      trayIo.observe(csZone);
-    }
-    if (prefersReduced || !('IntersectionObserver' in window)) {
+    const els = document.querySelectorAll('.reveal');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
       els.forEach((e) => e.classList.add('is-in'));
       return;
     }
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
-            io.unobserve(entry.target);
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-in');
+            io.unobserve(en.target);
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     els.forEach((e) => io.observe(e));
   }
 
-  /* Boot everything */
-  initChrome();
-  initCursor();
-  initShutterLoader();
-  initHeroCinema();
-  initManifesto();
-  initChapters();
-  initArchive();
-  initScreeningRoom();
-  initMonograph();
-  initCallSheet();
+  initHeader();
+  initHero();
+  initIntro();
+  initStories();
+  initPortfolio();
+  initFilms();
+  initAboutAndFaq();
+  initInquiry();
   initReveals();
 })();

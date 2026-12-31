@@ -1,26 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none" role="img" aria-label="EMP1R9 Instagram Profile Mark">
-  <rect width="280" height="280" fill="#0D0D0C"/>
-  <circle cx="140" cy="140" r="122" stroke="#F2EFE9" stroke-width="1" opacity="0.14"/>
-  <g transform="translate(74, 48) scale(1.1)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none" role="img" aria-label="EMP1R9 Profile Mark">
+  <rect width="280" height="280" fill="#171614"/>
+  <circle cx="140" cy="140" r="120" fill="none" stroke="#FAF9F6" stroke-width="0.9" opacity="0.22"/>
+  <g transform="translate(80, 56) scale(1)">
     
-  <rect x="14" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="34" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="54" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="74" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="94" y="11" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="14" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="34" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="54" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="74" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/><rect x="94" y="104" width="11" height="5" rx="0.8" fill="#F2EFE9" opacity="0.3"/>
-  <path d="M14 27H40V36.5H24V55H37V64.5H24V83.5H40V93H14Z" fill="#F2EFE9"/>
-  <path d="M46 37L55.5 27H64V93H53.5V40.5L46 46.5Z" fill="#F2EFE9"/>
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M89.5 27C100.5 27 106 34.5 106 46.5V72C106 85.5 98 93.5 84.5 93.5H73V83.5H84C91.8 83.5 95.5 79.2 95.5 71V60.2C92.5 63.4 88.2 65.2 83 65.2C73.8 65.2 69.5 58 69.5 46.2C69.5 34.2 76.2 27 89.5 27ZM87.8 36.8C82.4 36.8 79.8 40 79.8 46.2C79.8 52.4 82.4 55.6 87.8 55.6C93.2 55.6 95.8 52.4 95.8 46.2C95.8 40 93.2 36.8 87.8 36.8Z" fill="#F2EFE9"/>
-  <circle cx="87.8" cy="46.2" r="4.6" fill="#D63A1F"/>
+  <rect x="12" y="12" width="96" height="96" fill="none" stroke="#FAF9F6" stroke-width="1" opacity="0.32"/>
+  <path d="M26 37H46V43H33V57H43.5V63H33V77H46V83H26Z" fill="#FAF9F6"/>
+  <path d="M51.5 43.5L57.5 37H63.5V83H56.5V46L51.5 50.2Z" fill="#FAF9F6"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M84.5 37C91.8 37 96 42.2 96 50.5V68C96 77.8 90.2 83.4 81 83.4H73V77H80.6C86.2 77 89 74 89 67.5V59.5C87 61.8 84 63 80.2 63C73.8 63 70.5 58.2 70.5 50.4C70.5 42.2 75.5 37 84.5 37ZM83.2 43.2C79.4 43.2 77.6 45.6 77.6 50.4C77.6 55.2 79.4 57.2 83.2 57.2C87 57.2 89 55 89 50.4C89 45.8 87 43.2 83.2 43.2Z" fill="#FAF9F6"/>
+  <line x1="26" y1="92" x2="94" y2="92" stroke="#B7B1A6" stroke-width="1.2"/>
 
   </g>
-  
-  <g transform="translate(66,190) scale(0.495)">
-    <path d="M0 0H34V11H12.5V26.5H30.5V37.5H12.5V53H34V64H0Z" fill="#F2EFE9"/>
-    <path d="M43 0H58.5L71 38L83.5 0H99V64H87V22L75.5 56H66.5L55 22V64H43Z" fill="#F2EFE9"/>
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M109 0H131.5C142.2 0 147 6.8 147 18.8C147 30.8 142.2 37.5 131.5 37.5H121.5V64H109V0ZM121.5 10.5V27H129.5C133.5 27 135 24.4 135 18.8C135 13.1 133.5 10.5 129.5 10.5H121.5Z" fill="#F2EFE9"/>
-    <path d="M155 11.5L166.5 0H178.5V64H166V15.5L155 22.5Z" fill="#F2EFE9"/>
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M189 0H212C222.8 0 228 6.4 228 18C228 26.8 224.2 32.8 217 34.8L229.5 64H215.5L204.8 36.8H201.5V64H189V0ZM201.5 10.5V26.5H209.8C214 26.5 215.8 24 215.8 18.5C215.8 13 214 10.5 209.8 10.5H201.5Z" fill="#F2EFE9"/>
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M256.5 0C268.2 0 274.5 7.5 274.5 19.5V43.8C274.5 56.8 266.2 64.8 252.5 64.8H240V54H251.5C258.8 54 262.2 50 262.2 42.5V33C259.2 36.2 255 37.8 249.8 37.8C241 37.8 236.5 30.8 236.5 19.2C236.5 7.2 243.5 0 256.5 0ZM255.2 10.5C250.2 10.5 247.8 13.8 247.8 19.2C247.8 24.8 250.2 28 255.2 28C260.2 28 262.6 24.8 262.6 19.2C262.6 13.8 260.2 10.5 255.2 10.5Z" fill="#F2EFE9"/>
-    <circle cx="255.2" cy="19.2" r="4.3" fill="#D63A1F"/>
-    <rect x="284" y="49" width="15" height="15" fill="#D63A1F"/>
-  </g>
-
-  <rect x="112" y="238" width="56" height="2.4" fill="#D63A1F"/>
+  <text x="140" y="206" text-anchor="middle" fill="#FAF9F6" font-family="'Cormorant Garamond', Georgia, serif" font-size="24" font-weight="500" letter-spacing="8">EMP1R9</text>
+  <text x="140" y="226" text-anchor="middle" fill="#B7B1A6" font-family="'Inter', Helvetica, Arial, sans-serif" font-size="7.2" letter-spacing="3.5">PHOTOGRAPHY · FILMS</text>
 </svg>
